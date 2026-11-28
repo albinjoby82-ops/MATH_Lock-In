@@ -9,6 +9,10 @@ window.MYNOTES = [
     '<b>Show the limit does not exist:</b>',
     '1. Sub $y = 0$ into $f$, then let $x \\to 0$.',
     '2. Sub $y = x$ into $f$, then let $x \\to 0$.',
-    '3. If you get two different numbers, write "the limit does not exist".'
+    '3. If you get two different numbers, write "the limit does not exist".',
+    '<b>Plug in gives $\\frac00$:</b> the goal is to <b>factorise the bottom out of the top</b>, cancel it, then plug in.',
+    'Example: $\\displaystyle\\lim_{(x,y)\\to(1,1)}\\frac{xy-y-2x+2}{x-1}$. Plug in → $\\frac00$.',
+    'Group the top in pairs so the bottom $(x-1)$ comes out: $$xy-y-2x+2=y(x-1)-2(x-1)$$$$=(x-1)(y-2)$$',
+    'Cancel and plug in: $$\\frac{(x-1)(y-2)}{x-1}=y-2\\quad\\to\\quad 1-2=-1$$'
   ]}
 ];
