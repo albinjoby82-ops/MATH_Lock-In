@@ -28,10 +28,10 @@ window.MYNOTES = [
     'Just adding would give $10 - 20 = -10$ ✗'
   ]},
   {topic: '3.1 Fastest increase and decrease', items: [
-    '1. Find the gradient at the point: $\\nabla f = \\langle f_x,\\ f_y \\rangle$',
-    '2. Find its length: $\\|\\nabla f\\| = \\sqrt{f_x^2 + f_y^2}$',
-    '!!3. <b>Fastest increase:</b> divide the gradient by its length. <b>Rate</b> $= +$length. $$\\mathbf u = \\frac{\\nabla f}{\\|\\nabla f\\|}$$',
-    '!!4. <b>Fastest decrease:</b> flip the signs ($-\\mathbf u$). <b>Rate</b> $= -$length.',
+    '!!1. Find the gradient.',
+    '!!2. Find its length.',
+    '!!3. Divide the gradient by its length. That\'s the <b>up</b> direction, and its rate is <b>+length</b>.',
+    '!!4. Flip the signs. That\'s the <b>down</b> direction, and its rate is <b>−length</b>.',
     'Example: $f = x^2+xy+y^2$ at $(-1,1)$. $\\nabla f = \\langle -1, 1\\rangle$, length $\\sqrt2$. $$\\text{up: } \\left\\langle -\\tfrac{1}{\\sqrt2}, \\tfrac{1}{\\sqrt2}\\right\\rangle,\\ \\text{rate } \\sqrt2$$$$\\text{down: } \\left\\langle \\tfrac{1}{\\sqrt2}, -\\tfrac{1}{\\sqrt2}\\right\\rangle,\\ \\text{rate } -\\sqrt2$$'
   ]}
 ];
