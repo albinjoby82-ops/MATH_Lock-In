@@ -19,7 +19,7 @@ Two modes:
 
 Progress is saved in your browser.
 
-Every exam-path question has a **Similar question** button (or press S): the same method with new numbers and a full worked solution.
+Every exam-path question has a **Similar question** button (or press S): a different type of question on the same topic, with a full worked solution. The types come from the kinds of examples in the lecture notes, the problem sheets and the sample exam, and stay inside the official exam topic list.
 
 ## Editing
 

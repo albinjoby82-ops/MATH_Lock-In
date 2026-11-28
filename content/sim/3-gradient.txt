@@ -1,122 +1,159 @@
 @sim c-gradient-0
-Find the gradient of $f(x,y)=\ln(2x+y^2)$ at $(1,2)$.
-@s Partial derivatives
-Use $(\ln\text{inside})'=\dfrac{(\text{inside})'}{\text{inside}}$:
-$$f_x=\frac{2}{2x+y^2}\qquad f_y=\frac{2y}{2x+y^2}$$
-@s Plug in $(1,2)$
-The bottom is $2+4=6$.
-$$f_x=\frac26=\frac13\qquad f_y=\frac46=\frac23$$
-@a $\nabla f(1,2)=\left\langle\tfrac13,\ \tfrac23\right\rangle$
+Find the gradient of $f(x,y,z)=x\,e^{yz}+z^2$ at $(1,0,2)$.
+@s Three letters, so three partial derivatives
+$f_x$: $e^{yz}$ is just a number here, and $x\to1$ → $e^{yz}$
+
+$f_y$: $e^{yz}\to e^{yz}\cdot z$ → $xz\,e^{yz}$
+
+$f_z$: $e^{yz}\to e^{yz}\cdot y$, and $z^2\to2z$ → $xy\,e^{yz}+2z$
+$$\nabla f=\left\langle e^{yz},\ xz\,e^{yz},\ xy\,e^{yz}+2z\right\rangle$$
+@s Plug in $(1,0,2)$
+$yz=0$, so $e^{yz}=e^0=1$.
+$$f_x=1\qquad f_y=(1)(2)(1)=2\qquad f_z=0+4=4$$
+@a $\nabla f(1,0,2)=\langle1,\ 2,\ 4\rangle$
 
 @sim c-gradient-1
-Find the directional derivative of $f(x,y)=x^2-3xy$ at $P_0=(2,1)$ in the direction of $\mathbf v=\langle3,-4\rangle$.
-@s Make the direction a unit vector
-Length of $\mathbf v$: $\sqrt{9+16}=5$.
-$$\mathbf u=\left\langle\tfrac35,\ -\tfrac45\right\rangle$$
+Find the rate of change of $f(x,y)=x^2y$ at $P=(1,2)$ in the direction from $P$ towards the point $Q=(4,6)$.
+@s Arrow from $P$ to $Q$
+Subtract $P$ from $Q$:
+$$\mathbf v=\langle4-1,\ 6-2\rangle=\langle3,\ 4\rangle$$
+@s Make it a unit vector
+Length: $\sqrt{9+16}=5$.
+$$\mathbf u=\left\langle\tfrac35,\ \tfrac45\right\rangle$$
 @s Gradient
-$$f_x=2x-3y\qquad f_y=-3x$$
-At $(2,1)$:
-$$\nabla f=\langle4-3,\ -6\rangle=\langle1,\ -6\rangle$$
+$$f_x=2xy\qquad f_y=x^2$$
+At $(1,2)$:
+$$\nabla f=\langle4,\ 1\rangle$$
 @s Dot product
-$$D_{\mathbf u}f=1\cdot\tfrac35+(-6)\cdot\left(-\tfrac45\right)=\tfrac35+\tfrac{24}5=\tfrac{27}5$$
-@a $\dfrac{27}{5}$
+"Rate of change in a direction" is the directional derivative:
+$$D_{\mathbf u}f=4\cdot\tfrac35+1\cdot\tfrac45=\tfrac{12}5+\tfrac45=\tfrac{16}5$$
+@a $\dfrac{16}{5}$ (positive, so $f$ is increasing in that direction).
 
 @sim c-gradient-2
-Find the directional derivative of $f(x,y,z)=x^2+yz$ at $P_0=(1,2,3)$ in the direction of $\mathbf v=\langle2,-1,2\rangle$.
+Find the directional derivative of $f(x,y,z)=xy^2+z\,e^{x}$ at $P_0=(0,1,2)$ in the direction of $\mathbf v=\mathbf i-2\mathbf j+2\mathbf k$. Is $f$ increasing or decreasing in that direction?
+@s Write $\mathbf v$ with brackets
+$\mathbf i,\mathbf j,\mathbf k$ are just the $x,y,z$ slots:
+$$\mathbf v=\langle1,\ -2,\ 2\rangle$$
 @s Unit vector
-Length: $\sqrt{4+1+4}=\sqrt9=3$.
-$$\mathbf u=\left\langle\tfrac23,\ -\tfrac13,\ \tfrac23\right\rangle$$
+Length: $\sqrt{1+4+4}=\sqrt9=3$.
+$$\mathbf u=\left\langle\tfrac13,\ -\tfrac23,\ \tfrac23\right\rangle$$
 @s Gradient
-$$\nabla f=\langle2x,\ z,\ y\rangle$$
-At $(1,2,3)$:
-$$\nabla f=\langle2,\ 3,\ 2\rangle$$
+$$f_x=y^2+z\,e^x\qquad f_y=2xy\qquad f_z=e^x$$
+At $(0,1,2)$, with $e^0=1$:
+$$\nabla f=\langle1+2,\ 0,\ 1\rangle=\langle3,\ 0,\ 1\rangle$$
 @s Dot product
-$$D_{\mathbf u}f=2\cdot\tfrac23+3\cdot\left(-\tfrac13\right)+2\cdot\tfrac23=\tfrac43-1+\tfrac43=\tfrac53$$
-@a $\dfrac53$
+$$D_{\mathbf u}f=3\cdot\tfrac13+0\cdot\left(-\tfrac23\right)+1\cdot\tfrac23=1+\tfrac23=\tfrac53$$
+@a $\dfrac53$. It is positive, so $f$ is increasing in that direction.
 
 @sim c-gradient-3
-For $f(x,y)=x^3+y^2$ at $P_0=(1,2)$, find the directions in which $f$ increases and decreases fastest, and the rates in those directions.
+For $f(x,y)=x^2-xy$ at $P_0=(2,1)$, give as unit vectors: (a) the direction in which $f$ increases fastest, (b) the direction in which $f$ decreases fastest, (c) the directions of zero change.
 @s Gradient
-$$\nabla f=\langle3x^2,\ 2y\rangle$$
-At $(1,2)$:
-$$\nabla f=\langle3,\ 4\rangle$$
-@s Fastest increase = direction of the gradient
-Length: $\sqrt{9+16}=5$. Unit vector:
-$$\mathbf u=\left\langle\tfrac35,\ \tfrac45\right\rangle$$
-@s Fastest decrease = exactly the opposite way
-$$-\mathbf u=\left\langle-\tfrac35,\ -\tfrac45\right\rangle$$
-@s The rates
-Fastest up rate = length of gradient $=5$. Fastest down $=-5$.
-@a Increase fastest along $\left\langle\tfrac35,\tfrac45\right\rangle$ (rate $5$); decrease fastest along $\left\langle-\tfrac35,-\tfrac45\right\rangle$ (rate $-5$).
+$$\nabla f=\langle2x-y,\ -x\rangle$$
+At $(2,1)$:
+$$\nabla f=\langle3,\ -2\rangle\qquad\text{length }\sqrt{9+4}=\sqrt{13}$$
+@s (a) Fastest increase = direction of the gradient
+Divide by the length:
+$$\mathbf u=\left\langle\tfrac{3}{\sqrt{13}},\ -\tfrac{2}{\sqrt{13}}\right\rangle$$
+@s (b) Fastest decrease = exactly the opposite way
+$$-\mathbf u=\left\langle-\tfrac{3}{\sqrt{13}},\ \tfrac{2}{\sqrt{13}}\right\rangle$$
+@s (c) Zero change = at right angles to the gradient
+Swap the numbers and change one sign: $\langle2,\ 3\rangle$.
 
-@sim c-tangent-0
-Find the tangent line to $x^2+y^2=25$ at $(3,4)$.
-@s Name $F$
-$F=x^2+y^2$, and the curve is $F=25$.
-@s Gradient at the point
-$$\nabla F=\langle2x,\ 2y\rangle=\langle6,\ 8\rangle$$
-@s Line formula
-$$6(x-3)+8(y-4)=0$$
-@s Tidy up
-$6x+8y=18+32=50$. Divide by $2$.
-@a $3x+4y=25$
+Check: $3\cdot2+(-2)\cdot3=0$. ✓
 
-@sim c-tangent-1
-Find the tangent plane to $x^2-y^2+z^2=6$ at $(1,2,3)$.
-@s Name $F$
-$F=x^2-y^2+z^2$.
-@s Gradient at the point
-$$\nabla F=\langle2x,\ -2y,\ 2z\rangle=\langle2,\ -4,\ 6\rangle$$
-@s Plane formula
-$$2(x-1)-4(y-2)+6(z-3)=0$$
-@s Tidy up
-$2x-4y+6z=2-8+18=12$. Divide by $2$.
-@a $x-2y+3z=6$
-
-@sim c-tangent-2
-Find the tangent plane to $\cos(\pi y)+xy^2+e^{yz}+xz=4$ at $(2,0,1)$.
-@s Partial derivatives
-$$F_x=y^2+z$$
-$$F_y=-\pi\sin(\pi y)+2xy+z\,e^{yz}\qquad F_z=y\,e^{yz}+x$$
-@s Plug in $(2,0,1)$
-$\sin0=0$ and $e^0=1$:
-$$F_x=0+1=1\qquad F_y=0+0+1=1\qquad F_z=0+2=2$$
-@s Plane formula
-$$1(x-2)+1(y-0)+2(z-1)=0$$
-@a $x+y+2z=4$
+Its length is also $\sqrt{13}$. There are two answers, one each way.
+@a (a) $\left\langle\tfrac{3}{\sqrt{13}},-\tfrac{2}{\sqrt{13}}\right\rangle$ (b) $\left\langle-\tfrac{3}{\sqrt{13}},\tfrac{2}{\sqrt{13}}\right\rangle$ (c) $\left\langle\tfrac{2}{\sqrt{13}},\tfrac{3}{\sqrt{13}}\right\rangle$ and $\left\langle-\tfrac{2}{\sqrt{13}},-\tfrac{3}{\sqrt{13}}\right\rangle$
 
 @sim c-directions-0
-In what directions is the directional derivative of $f(x,y)=x^2+xy$ at $P=(1,3)$ equal to zero?
-@s Gradient
-$$\nabla f=\langle 2x+y,\ x\rangle\ \Longrightarrow\ \nabla f(1,3)=\langle 5,\,1\rangle$$
-@s Right angles to the gradient
-Swap and change one sign: $\mathbf v=\langle 1,-5\rangle$.
-
-Check: $5\cdot1+1\cdot(-5)=0$. ✓
-@s Make it length 1
-$\|\mathbf v\|=\sqrt{1+25}=\sqrt{26}$.
-@a $\mathbf u=\left\langle\dfrac{1}{\sqrt{26}},-\dfrac{5}{\sqrt{26}}\right\rangle$ and $-\mathbf u=\left\langle-\dfrac{1}{\sqrt{26}},\dfrac{5}{\sqrt{26}}\right\rangle$
+At a point $P$, $f$ has directional derivative $3\sqrt2$ in the direction of $\mathbf i+\mathbf j$, and $\sqrt2$ in the direction of $\mathbf i-\mathbf j$. Find $\nabla f$ at $P$. Then find the maximum rate of change of $f$ at $P$.
+@s Unknown gradient
+This time the gradient is the unknown. Write $\nabla f=\langle a,\ b\rangle$ and find $a$ and $b$.
+@s Make the two directions unit vectors
+$\langle1,1\rangle$ and $\langle1,-1\rangle$ both have length $\sqrt2$:
+$$\mathbf u_1=\tfrac{1}{\sqrt2}\langle1,\ 1\rangle\qquad\mathbf u_2=\tfrac{1}{\sqrt2}\langle1,\ -1\rangle$$
+@s Two equations from $D_{\mathbf u}f=\nabla f\cdot\mathbf u$
+$$\frac{a+b}{\sqrt2}=3\sqrt2\ \Longrightarrow\ a+b=6$$
+$$\frac{a-b}{\sqrt2}=\sqrt2\ \Longrightarrow\ a-b=2$$
+(Multiplying by $\sqrt2$: $\ 3\sqrt2\cdot\sqrt2=6$ and $\sqrt2\cdot\sqrt2=2$.)
+@s Solve
+Add the two: $2a=8$, so $a=4$. Then $b=6-4=2$.
+$$\nabla f=\langle4,\ 2\rangle$$
+@s Maximum rate
+The biggest rate is the length of the gradient:
+$$\|\nabla f\|=\sqrt{16+4}=\sqrt{20}=2\sqrt5$$
+@a $\nabla f(P)=\langle4,\ 2\rangle$. The maximum rate of change is $2\sqrt5$ (in the direction of $\langle4,2\rangle$).
 
 @sim c-directions-1
-Is there a direction $\mathbf u$ in which the rate of change of $f(x,y)=x^2+2xy-y^2$ at $P=(2,1)$ equals 6?
+Let $f(x,y)=x^2+3xy$ and $P=(1,1)$. (a) What are the largest and smallest possible rates of change of $f$ at $P$? (b) Is there a direction in which the rate is $6$? (c) Is there a direction in which the rate is $-5$?
 @s Gradient
-$$\nabla f=\langle 2x+2y,\ 2x-2y\rangle\ \Longrightarrow\ \nabla f(2,1)=\langle 6,\,2\rangle$$
-@s Biggest possible rate
-$$\|\nabla f\|=\sqrt{36+4}=\sqrt{40}\approx 6.32$$
-@s Compare
-$6$ is between $-6.32$ and $6.32$, so it is possible.
-@a Yes. The rate can be anything from $-\sqrt{40}$ to $\sqrt{40}\approx6.32$, and $6$ is in that range.
+$$\nabla f=\langle 2x+3y,\ 3x\rangle\ \Longrightarrow\ \nabla f(1,1)=\langle 5,\,3\rangle$$
+@s (a) Largest and smallest rates
+$$\|\nabla f\|=\sqrt{25+9}=\sqrt{34}\approx 5.83$$
+Largest rate $=\sqrt{34}$ (walking along $\nabla f$). Smallest $=-\sqrt{34}$ (the opposite way).
+@s (b) Rate $6$?
+Every rate lies between $-\sqrt{34}$ and $\sqrt{34}$. $\ 6>5.83$, so no.
+@s (c) Rate $-5$?
+$-5.83\le-5\le5.83$, so yes.
+@a (a) $\sqrt{34}$ and $-\sqrt{34}$. (b) No, because $6>\sqrt{34}\approx5.83$. (c) Yes, because $-5$ is between $-\sqrt{34}$ and $\sqrt{34}$.
 
 @sim c-directions-2
-In what direction (unit vector) does the directional derivative of $f(x,y)=x^2+y^2$ at $(0,2)$ equal $-2$? Can it ever equal $5$?
+Find a unit vector $\mathbf u$ so that $g(x,y)=y\,e^{x}$ does not change at $P=(0,3)$ in the direction of $\mathbf u$.
+@s What the question means
+"Does not change" means the directional derivative is zero: $D_{\mathbf u}g=0$. So $\mathbf u$ is at right angles to $\nabla g$.
 @s Gradient
-$$\nabla f=\langle 2x,\,2y\rangle\ \Longrightarrow\ \nabla f(0,2)=\langle 0,\,4\rangle$$
-@s Unknown unit vector
-Let $\mathbf u=\langle a,b\rangle$ with $a^2+b^2=1$.
-$$D_{\mathbf u}f=0a+4b=4b$$
-@s Set it equal to $-2$
-$$4b=-2\ \Longrightarrow\ b=-\tfrac12$$
-$$a^2=1-\tfrac14=\tfrac34\ \Longrightarrow\ a=\pm\tfrac{\sqrt3}{2}$$
-@s Can it be $5$?
-$\|\nabla f\|=4$, so the rate always lies between $-4$ and $4$. $5$ is outside.
-@a $\mathbf u=\left\langle\tfrac{\sqrt3}{2},\ -\tfrac12\right\rangle$ or $\left\langle-\tfrac{\sqrt3}{2},\ -\tfrac12\right\rangle$. It can never be $5$.
+$$\nabla g=\langle y\,e^x,\ e^x\rangle$$
+At $(0,3)$, with $e^0=1$:
+$$\nabla g=\langle3,\ 1\rangle$$
+@s Right angles to the gradient
+Swap and change one sign: $\mathbf w=\langle1,\ -3\rangle$.
+
+Check: $3\cdot1+1\cdot(-3)=0$. ✓
+@s Make it length 1
+$\|\mathbf w\|=\sqrt{1+9}=\sqrt{10}$.
+@a $\mathbf u=\left\langle\dfrac{1}{\sqrt{10}},-\dfrac{3}{\sqrt{10}}\right\rangle$ (the opposite vector $-\mathbf u$ works too).
+
+@sim c-tangent-0
+Find the tangent line to the curve $x^2y+y^3=10$ at $(1,2)$.
+@s Name $F$
+$F=x^2y+y^3$, and the curve is $F=10$. (Check the point: $1\cdot2+8=10$. ✓)
+@s Gradient at the point
+$$\nabla F=\langle2xy,\ x^2+3y^2\rangle$$
+At $(1,2)$:
+$$\nabla F=\langle4,\ 1+12\rangle=\langle4,\ 13\rangle$$
+@s Line formula
+$$4(x-1)+13(y-2)=0$$
+@s Tidy up
+$4x-4+13y-26=0$
+@a $4x+13y=30$
+
+@sim c-tangent-1
+Find the tangent plane to the surface $z=xy^2+x$ at $(2,1,4)$.
+@s Get it into the form $F=\text{constant}$
+Here the surface is given as "$z=\dots$". Move everything to one side:
+$$F=xy^2+x-z=0$$
+Now it is the same recipe as before.
+@s Gradient at the point
+$$\nabla F=\langle y^2+1,\ 2xy,\ -1\rangle$$
+At $(2,1,4)$:
+$$\nabla F=\langle2,\ 4,\ -1\rangle$$
+(The last one is always $-1$ when you start from "$z=\dots$".)
+@s Plane formula
+$$2(x-2)+4(y-1)-1(z-4)=0$$
+@s Tidy up
+$2x-4+4y-4-z+4=0$
+@a $2x+4y-z=4$
+
+@sim c-tangent-2
+Find the tangent plane to the surface $xyz=6$ at $(1,2,3)$.
+@s Name $F$
+$F=xyz$, and the surface is $F=6$.
+@s Gradient
+For each letter, the other two are just numbers:
+$$\nabla F=\langle yz,\ xz,\ xy\rangle$$
+At $(1,2,3)$:
+$$\nabla F=\langle6,\ 3,\ 2\rangle$$
+@s Plane formula
+$$6(x-1)+3(y-2)+2(z-3)=0$$
+@s Tidy up
+$6x-6+3y-6+2z-6=0$
+@a $6x+3y+2z=18$

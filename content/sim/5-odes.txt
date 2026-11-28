@@ -1,110 +1,118 @@
 @sim c-homog-0
-Find the general solution of $y''+5y'+6y=0$.
+Find the general solution of $y''+4y'=0$.
 @s Auxiliary equation
-$$r^2+5r+6=0$$
+There is no $y$ term, so there is no number on the end:
+$$r^2+4r=0$$
 @s Solve
-$$(r+2)(r+3)=0\ \Rightarrow\ r=-2,\ -3$$
+Take out $r$:
+$$r(r+4)=0\ \Rightarrow\ r=0,\ -4$$
 @s Which case?
-Two different real roots.
-@a $y=C_1e^{-2x}+C_2e^{-3x}$
+Two different real roots. One of them is $0$, and $e^{0x}=1$, so that part is just a constant.
+@a $y=C_1+C_2e^{-4x}$
 
 @sim c-homog-1
-Find the general solution of $y''-6y'+9y=0$.
+Find the general solution of $y''+9y=0$.
 @s Auxiliary equation
-$$r^2-6r+9=0$$
+There is no $y'$ term, so there is no $r$ term:
+$$r^2+9=0$$
 @s Solve
-$$(r-3)^2=0\ \Rightarrow\ r=3\ \text{(twice)}$$
+$$r^2=-9\ \Rightarrow\ r=\pm3i$$
 @s Which case?
-Repeated root, so the second part gets an extra $x$.
-@a $y=(C_1+C_2x)\,e^{3x}$
+Complex roots $\alpha\pm\beta i$ with $\alpha=0$ (no real part) and $\beta=3$.
+
+$e^{0x}=1$, so there is no $e$ in front. Just cos and sin.
+@a $y=C_1\cos3x+C_2\sin3x$
 
 @sim c-homog-2
-Find the general solution of $y''+4y'+13y=0$.
+Find the general solution of $2y''-5y'-3y=0$.
 @s Auxiliary equation
-$$r^2+4r+13=0$$
+Keep the $2$ in front:
+$$2r^2-5r-3=0$$
 @s Solve with the quadratic formula
-$$r=\frac{-4\pm\sqrt{16-52}}{2}=\frac{-4\pm\sqrt{-36}}{2}=\frac{-4\pm6i}{2}=-2\pm3i$$
+$$r=\frac{5\pm\sqrt{25+24}}{4}=\frac{5\pm7}{4}$$
+So $r=3$ or $r=-\tfrac12$.
 @s Which case?
-Complex: $\alpha=-2$ (real part), $\beta=3$ (the number with $i$).
-@a $y=e^{-2x}\left(C_1\cos3x+C_2\sin3x\right)$
+Two different real roots.
+@a $y=C_1e^{3x}+C_2e^{-x/2}$
 
 @sim c-homog-3
-Solve $y''-9y=0$ with $y(0)=2$, $y'(0)=12$.
+Solve $y''-4y'+4y=0$ with $y(0)=1$, $y'(0)=5$.
 @s Auxiliary equation
-$$r^2-9=0\ \Rightarrow\ r=3,\ -3$$
-$$y=C_1e^{3x}+C_2e^{-3x}$$
-@s We also need $y'$
-$$y'=3C_1e^{3x}-3C_2e^{-3x}$$
+$$r^2-4r+4=(r-2)^2=0\ \Rightarrow\ r=2\ \text{(twice)}$$
+Repeated root:
+$$y=(C_1+C_2x)\,e^{2x}$$
+@s We also need $y'$ (product rule)
+$$y'=C_2\,e^{2x}+2(C_1+C_2x)\,e^{2x}$$
 @s Use the conditions at $x=0$
-$$y(0)=C_1+C_2=2$$
-$$y'(0)=3C_1-3C_2=12\ \Rightarrow\ C_1-C_2=4$$
+$e^0=1$, and the $x$ terms vanish:
+$$y(0)=C_1=1$$
+$$y'(0)=C_2+2C_1=5$$
 @s Solve
-Add the two: $2C_1=6$, so $C_1=3$. Then $C_2=2-3=-1$.
-@a $y=3e^{3x}-e^{-3x}$
+$C_1=1$, so $C_2=5-2=3$.
+@a $y=(1+3x)\,e^{2x}$
 
 @sim c-undet-0
-Find the general solution of $y''-4y=8x^2$.
-@s Step 1: $y_h$
-$r^2-4=0\Rightarrow r=\pm2$.
-$$y_h=C_1e^{2x}+C_2e^{-2x}$$
-@s Step 2: guess $y_p$
-Right side is a degree 2 polynomial, so:
-$$y_p=Ax^2+Bx+C\qquad y_p''=2A$$
-@s Put it in
-$$2A-4(Ax^2+Bx+C)=8x^2$$
-@s Match coefficients
-$x^2$: $\ -4A=8\Rightarrow A=-2$
-
-$x$: $\ -4B=0\Rightarrow B=0$
-
-number: $\ 2A-4C=0\Rightarrow C=\tfrac A2=-1$
-$$y_p=-2x^2-1$$
-@s Add them
-$$y=y_h+y_p$$
-@a $y=C_1e^{2x}+C_2e^{-2x}-2x^2-1$
-
-@sim c-undet-1
-Find the general solution of $y''+y'-2y=e^{2x}+2x$.
+Find the general solution of $y''+y'-2y=10\sin x$.
 @s Step 1: $y_h$
 $r^2+r-2=(r-1)(r+2)=0\Rightarrow r=1,\ -2$.
 $$y_h=C_1e^{x}+C_2e^{-2x}$$
 @s Step 2: guess $y_p$
-Right side is $e^{2x}$ plus a degree 1 polynomial:
-$$y_p=De^{2x}+Ax+B$$
-No clash: $e^{2x}$ is not in $y_h$.
-@s The $e^{2x}$ part
-$y=De^{2x}$, $\ y'=2De^{2x}$, $\ y''=4De^{2x}$:
-$$4D+2D-2D=4D=1\ \Rightarrow\ D=\tfrac14$$
-@s The polynomial part
-$y=Ax+B$, $\ y'=A$, $\ y''=0$:
-$$0+A-2(Ax+B)=2x$$
-$x$: $\ -2A=2\Rightarrow A=-1$
+The right side is a $\sin$. The guess needs **both** cos and sin, even though only $\sin$ appears:
+$$y_p=A\cos x+B\sin x$$
+$$y_p'=-A\sin x+B\cos x\qquad y_p''=-A\cos x-B\sin x$$
+@s Put it in
+Collect the $\cos x$ terms and the $\sin x$ terms of $y_p''+y_p'-2y_p$:
 
-number: $\ A-2B=0\Rightarrow B=\tfrac A2=-\tfrac12$
-@s Add everything
-$$y=y_h+\tfrac14e^{2x}-x-\tfrac12$$
-@a $y=C_1e^{x}+C_2e^{-2x}+\dfrac{e^{2x}}{4}-x-\dfrac12$
+$\cos x$: $\ -A+B-2A=-3A+B$
+
+$\sin x$: $\ -B-A-2B=-A-3B$
+$$(-3A+B)\cos x+(-A-3B)\sin x=10\sin x$$
+@s Match coefficients
+$\cos x$: $\ -3A+B=0\Rightarrow B=3A$
+
+$\sin x$: $\ -A-3B=10\Rightarrow-A-9A=10\Rightarrow A=-1$, so $B=-3$
+$$y_p=-\cos x-3\sin x$$
+@s Add them
+$$y=y_h+y_p$$
+@a $y=C_1e^{x}+C_2e^{-2x}-\cos x-3\sin x$
+
+@sim c-undet-1
+Find the general solution of $y''-3y'=6$.
+@s Step 1: $y_h$
+$r^2-3r=r(r-3)=0\Rightarrow r=0,\ 3$.
+$$y_h=C_1+C_2e^{3x}$$
+@s Step 2: guess $y_p$ (clash!)
+The right side is a constant, so the normal guess is a constant $A$.
+
+But a constant is already in $y_h$ (the $C_1$). Clash, so multiply by $x$:
+$$y_p=Ax\qquad y_p'=A\qquad y_p''=0$$
+@s Put it in
+$$0-3A=6\ \Rightarrow\ A=-2$$
+$$y_p=-2x$$
+@s Add them
+$$y=y_h+y_p$$
+@a $y=C_1+C_2e^{3x}-2x$
 
 @sim c-undet-2
-Solve $y''+y'-2y=3e^{x}$ with $y(0)=0$, $y'(0)=4$.
+Solve $y''+y=3\cos2x$ with $y(0)=0$, $y'(0)=2$.
 @s Step 1: $y_h$
-$r^2+r-2=(r-1)(r+2)=0$:
-$$y_h=C_1e^{x}+C_2e^{-2x}$$
-@s Step 2: guess $y_p$ (clash!)
-Normal guess would be $Ae^{x}$, but $e^{x}$ is already in $y_h$. Multiply by $x$:
-$$y_p=Axe^{x}$$
-@s Derivatives (product rule)
-$$y_p'=A(1+x)e^{x}\qquad y_p''=A(2+x)e^{x}$$
-@s Put it in and cancel $e^{x}$
-$$A(2+x)+A(1+x)-2Ax=3$$
-The $x$ terms cancel: $3A=3$, so $A=1$.
+$r^2+1=0\Rightarrow r=\pm i$. Complex with $\alpha=0$, $\beta=1$:
+$$y_h=C_1\cos x+C_2\sin x$$
+@s Step 2: guess $y_p$
+Right side is $\cos2x$:
+$$y_p=A\cos2x+B\sin2x$$
+No clash: $\cos2x$ is not $\cos x$.
+@s Put it in
+$y_p''=-4A\cos2x-4B\sin2x$, so
+$$y_p''+y_p=-3A\cos2x-3B\sin2x=3\cos2x$$
+$\cos2x$: $-3A=3\Rightarrow A=-1$. $\quad\sin2x$: $-3B=0\Rightarrow B=0$.
 @s Full solution
-$$y=C_1e^{x}+C_2e^{-2x}+xe^{x}$$
-$$y'=C_1e^{x}-2C_2e^{-2x}+(1+x)e^{x}$$
+$$y=C_1\cos x+C_2\sin x-\cos2x$$
+$$y'=-C_1\sin x+C_2\cos x+2\sin2x$$
 @s Use the conditions
-$y(0)=0$: $\ C_1+C_2=0$
+$\cos0=1$ and $\sin0=0$:
 
-$y'(0)=4$: $\ C_1-2C_2+1=4$
+$y(0)=0$: $\ C_1-1=0\Rightarrow C_1=1$
 
-From the first, $C_2=-C_1$. Then $3C_1=3$, so $C_1=1$, $C_2=-1$.
-@a $y=e^{x}-e^{-2x}+xe^{x}$
+$y'(0)=2$: $\ C_2=2$
+@a $y=\cos x+2\sin x-\cos2x$

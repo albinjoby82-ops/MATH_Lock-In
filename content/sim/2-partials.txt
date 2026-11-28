@@ -1,251 +1,273 @@
 @sim c-partials-0
-Find $f_x$ and $f_y$ for $f(x,y)=x^3+2xy-y^2+4x-5y$.
+Find $f_x$ and $f_y$ for $f(x,y)=x^2y+3y\,e^{x}$. Then find their values at $(0,2)$.
 @s $f_x$: treat $y$ as a number
-$x^3\to3x^2$, $\ 2xy\to2y$, $\ -y^2\to0$, $\ 4x\to4$, $\ -5y\to0$
-$$f_x=3x^2+2y+4$$
+$x^2y\to2xy$ (the $y$ rides along)
+
+$3y\,e^x\to3y\,e^x$ ($e^x$ differentiates to itself)
+$$f_x=2xy+3y\,e^x$$
 @s $f_y$: treat $x$ as a number
-$x^3\to0$, $\ 2xy\to2x$, $\ -y^2\to-2y$, $\ 4x\to0$, $\ -5y\to-5$
-$$f_y=2x-2y-5$$
-@a $f_x=3x^2+2y+4,\qquad f_y=2x-2y-5$
+$x^2y\to x^2$ (like $5y\to5$)
+
+$3y\,e^x\to3e^x$
+$$f_y=x^2+3e^x$$
+@s Plug in $(0,2)$
+$e^0=1$, so:
+$$f_x(0,2)=0+3(2)(1)=6\qquad f_y(0,2)=0+3(1)=3$$
+@a $f_x=2xy+3y\,e^x,\quad f_y=x^2+3e^x$; at $(0,2)$: $f_x=6,\ f_y=3$.
 
 @sim c-partials-1
-Find $f_x$ and $f_y$ for $f(x,y)=y\sin 2x+\cos xy$.
-@s $f_x$, first term
-In $y\sin2x$, the $y$ is just a number. $\sin2x\to2\cos2x$ (inside $2x$ gives $2$).
+Find $f_x$ and $f_y$ for $f(x,y)=e^{x^2-3y}+\sqrt{2x+y^2}$.
+@s Two chain rules to remember
+$$\left(e^{\text{inside}}\right)'=e^{\text{inside}}\times(\text{inside})'\qquad\left(\sqrt{\text{inside}}\right)'=\frac{(\text{inside})'}{2\sqrt{\text{inside}}}$$
+@s $f_x$
+$e^{x^2-3y}$: the inside in $x$ gives $2x$ → $2x\,e^{x^2-3y}$
 
-So it gives $2y\cos2x$.
-@s $f_x$, second term
-$\cos(xy)$: $\cos\to-\sin$, and the inside $xy$ in $x$ gives $y$.
-$$-y\sin(xy)$$
-@s $f_x$ together
-$$f_x=2y\cos2x-y\sin xy$$
+$\sqrt{2x+y^2}$: the inside in $x$ gives $2$ → $\dfrac{2}{2\sqrt{2x+y^2}}=\dfrac{1}{\sqrt{2x+y^2}}$
+$$f_x=2x\,e^{x^2-3y}+\frac{1}{\sqrt{2x+y^2}}$$
 @s $f_y$
-First term: $\sin2x$ is a number now, and $y\to1$. So $\sin2x$.
+$e^{x^2-3y}$: the inside in $y$ gives $-3$ → $-3e^{x^2-3y}$
 
-Second term: $-\sin(xy)\times$ (inside $xy$ in $y$ gives $x$).
-$$f_y=\sin2x-x\sin xy$$
-@a $f_x=2y\cos2x-y\sin xy,\qquad f_y=\sin2x-x\sin xy$
+$\sqrt{2x+y^2}$: the inside in $y$ gives $2y$ → $\dfrac{2y}{2\sqrt{2x+y^2}}=\dfrac{y}{\sqrt{2x+y^2}}$
+$$f_y=-3e^{x^2-3y}+\frac{y}{\sqrt{2x+y^2}}$$
+@a $f_x=2x\,e^{x^2-3y}+\dfrac{1}{\sqrt{2x+y^2}},\qquad f_y=-3e^{x^2-3y}+\dfrac{y}{\sqrt{2x+y^2}}$
 
 @sim c-partials-2
-Find $f_x$ and $f_y$ for $f(x,y)=\dfrac{x-y}{x+y}$.
-@s It's a fraction: quotient rule
-$$\left(\frac uv\right)'=\frac{u'v-uv'}{v^2}\qquad u=x-y,\quad v=x+y$$
-@s $f_x$
-In $x$: $u'=1$, $v'=1$.
-$$f_x=\frac{1\cdot(x+y)-(x-y)\cdot1}{(x+y)^2}=\frac{2y}{(x+y)^2}$$
-@s $f_y$
-In $y$: $u'=-1$, $v'=1$.
-$$f_y=\frac{-1\cdot(x+y)-(x-y)\cdot1}{(x+y)^2}=\frac{-2x}{(x+y)^2}$$
-@a $f_x=\dfrac{2y}{(x+y)^2},\qquad f_y=-\dfrac{2x}{(x+y)^2}$
+Find $f_x$ and $f_y$ for $f(x,y)=\dfrac{x^3}{y^2}+\dfrac{y}{x}$.
+@s Do you need the quotient rule?
+No. You only need it when the letter you are differentiating is on the top **and** the bottom of the same fraction.
+
+Here it is easier to write the fractions as powers:
+$$f=x^3y^{-2}+y\,x^{-1}$$
+@s $f_x$: treat $y$ as a number
+$x^3y^{-2}\to3x^2y^{-2}$
+
+$y\,x^{-1}\to-y\,x^{-2}$
+$$f_x=\frac{3x^2}{y^2}-\frac{y}{x^2}$$
+@s $f_y$: treat $x$ as a number
+$x^3y^{-2}\to-2x^3y^{-3}$
+
+$y\,x^{-1}\to x^{-1}$
+$$f_y=-\frac{2x^3}{y^3}+\frac1x$$
+@a $f_x=\dfrac{3x^2}{y^2}-\dfrac{y}{x^2},\qquad f_y=-\dfrac{2x^3}{y^3}+\dfrac1x$
 
 @sim c-partials-3
-Find $f_x$ and $f_y$ for $f(x,y)=y\ln(x^3+y^2)$.
-@s $f_x$: the $y$ in front is just a number
-Only the $\ln$ changes. Use $(\ln \text{inside})'=\dfrac{(\text{inside})'}{\text{inside}}$. Inside $x^3+y^2$ in $x$ gives $3x^2$.
-$$f_x=y\cdot\frac{3x^2}{x^3+y^2}=\frac{3x^2y}{x^3+y^2}$$
-@s $f_y$: $y$ times something with $y$ in it, so product rule
-$u=y$, $\ v=\ln(x^3+y^2)$.
+Find $f_x$ and $f_y$ for $f(x,y)=xy\,e^{x-2y}$.
+@s $f_x$: product rule
+$x$ appears in two places, so use $(uv)'=u'v+uv'$ with $u=xy$, $v=e^{x-2y}$.
 
-$u'=1$, $\ v'=\dfrac{2y}{x^3+y^2}$.
-@s Put it together
-$$f_y=u'v+uv'=\ln(x^3+y^2)+\frac{2y^2}{x^3+y^2}$$
-@a $f_x=\dfrac{3x^2y}{x^3+y^2},\qquad f_y=\ln(x^3+y^2)+\dfrac{2y^2}{x^3+y^2}$
+In $x$: $u'=y$, and $v'=e^{x-2y}$ (the inside $x-2y$ gives $1$).
+$$f_x=y\,e^{x-2y}+xy\,e^{x-2y}=y(1+x)\,e^{x-2y}$$
+@s $f_y$: product rule again
+$y$ also appears in two places.
+
+In $y$: $u'=x$, and $v'=-2e^{x-2y}$ (the inside gives $-2$).
+$$f_y=x\,e^{x-2y}-2xy\,e^{x-2y}=x(1-2y)\,e^{x-2y}$$
+@a $f_x=y(1+x)\,e^{x-2y},\qquad f_y=x(1-2y)\,e^{x-2y}$
 
 @sim c-partials-4
-Find $f_x$, $f_y$, $f_z$ for $f(x,y,z)=\sin(xz)+\cos(3yz)$.
+Find $f_x$, $f_y$, $f_z$ for $f(x,y,z)=z\,e^{xy}+y^2z$.
 @s $f_x$
-Only $\sin(xz)$ has an $x$. $\sin\to\cos$, inside $xz$ gives $z$.
-$$f_x=z\cos(xz)$$
+Only $z\,e^{xy}$ has an $x$. $z$ is a number. $e^{xy}\to e^{xy}\cdot y$.
+$$f_x=yz\,e^{xy}$$
 @s $f_y$
-Only $\cos(3yz)$ has a $y$. $\cos\to-\sin$, inside $3yz$ gives $3z$.
-$$f_y=-3z\sin(3yz)$$
+Both terms have $y$.
+
+$z\,e^{xy}\to z\,e^{xy}\cdot x$
+
+$y^2z\to2yz$
+$$f_y=xz\,e^{xy}+2yz$$
 @s $f_z$
-Both terms have $z$.
-
-$\sin(xz)\to\cos(xz)\cdot x$
-
-$\cos(3yz)\to-\sin(3yz)\cdot3y$
-$$f_z=x\cos(xz)-3y\sin(3yz)$$
-@a $f_x=z\cos(xz),\quad f_y=-3z\sin(3yz),\quad f_z=x\cos(xz)-3y\sin(3yz)$
+Now $e^{xy}$ and $y^2$ are just numbers (like $5z\to5$).
+$$f_z=e^{xy}+y^2$$
+@a $f_x=yz\,e^{xy},\quad f_y=xz\,e^{xy}+2yz,\quad f_z=e^{xy}+y^2$
 
 @sim c-chain-0
-$w=x^2ye^{z}$ with $x=2t$, $y=t^2+1$, $z=3t$. Find $w'(t)$ in terms of $t$.
+$w=x^2y$ with $x=r+s$, $y=r-s$. Use the chain rule to find $w_r$ and $w_s$ in terms of $r$ and $s$.
 @s Write the chain rule
-$$w'(t)=w_x\,x'(t)+w_y\,y'(t)+w_z\,z'(t)$$
+$x$ and $y$ depend on two things, so do it once for each:
+$$w_r=w_x\,x_r+w_y\,y_r\qquad w_s=w_x\,x_s+w_y\,y_s$$
 @s The partials of $w$
-$$w_x=2xy\,e^{z}\qquad w_y=x^2e^{z}\qquad w_z=x^2y\,e^{z}$$
-@s The $t$-derivatives
-$$x'=2\qquad y'=2t\qquad z'=3$$
-@s Multiply along each branch and add
-$$w'=2xye^{z}\cdot2\ +\ x^2e^{z}\cdot2t\ +\ x^2ye^{z}\cdot3$$
-@s Swap $x,y,z$ for their formulas in $t$
-Use $x=2t$ (so $x^2=4t^2$), $y=t^2+1$, $e^{z}=e^{3t}$.
+$$w_x=2xy\qquad w_y=x^2$$
+@s The four small derivatives
+From $x=r+s$: $\ x_r=1$, $\ x_s=1$.
 
-Branch 1: $4(2t)(t^2+1)=8t(t^2+1)$
-
-Branch 2: $4t^2\cdot2t=8t^3$
-
-Branch 3: $3\cdot4t^2(t^2+1)=12t^2(t^2+1)$
-@a $w'(t)=\left[8t(t^2+1)+8t^3+12t^2(t^2+1)\right]e^{3t}$
+From $y=r-s$: $\ y_r=1$, $\ y_s=-1$.
+@s Put them in
+$$w_r=2xy+x^2\qquad w_s=2xy-x^2$$
+@s Swap $x$ and $y$ for their formulas
+$2xy=2(r+s)(r-s)$ and $x^2=(r+s)^2$. Take out $(r+s)$:
+$$w_r=(r+s)\big[2(r-s)+(r+s)\big]=(r+s)(3r-s)$$
+$$w_s=(r+s)\big[2(r-s)-(r+s)\big]=(r+s)(r-3s)$$
+@a $w_r=(r+s)(3r-s),\qquad w_s=(r+s)(r-3s)$
 
 @sim c-chain-1
-$x=rs$, $y=r^2-s^2$. Find $w_r$, $w_s$ in terms of $w_x,w_y,r,s$. Hence show $w_x=\dfrac{sw_r+rw_s}{r^2+s^2}$ and $w_r^2+w_s^2=(r^2+s^2)(w_x^2+4w_y^2)$.
+Polar coordinates: $x=r\cos\theta$, $y=r\sin\theta$. Find $w_r$ and $w_\theta$ in terms of $w_x,w_y,r,\theta$. Hence show $w_r^2+\dfrac{1}{r^2}\,w_\theta^2=w_x^2+w_y^2$.
 @s Chain rule with two variables underneath
-$$w_r=w_x\,x_r+w_y\,y_r\qquad w_s=w_x\,x_s+w_y\,y_s$$
+$$w_r=w_x\,x_r+w_y\,y_r\qquad w_\theta=w_x\,x_\theta+w_y\,y_\theta$$
 @s The four small derivatives
-From $x=rs$: $\ x_r=s$, $\ x_s=r$.
+From $x=r\cos\theta$: $\ x_r=\cos\theta$, $\ x_\theta=-r\sin\theta$.
 
-From $y=r^2-s^2$: $\ y_r=2r$, $\ y_s=-2s$.
+From $y=r\sin\theta$: $\ y_r=\sin\theta$, $\ y_\theta=r\cos\theta$.
 @s Put them in
-$$w_r=s\,w_x+2r\,w_y$$
-$$w_s=r\,w_x-2s\,w_y$$
-@s Get $w_x$ on its own
-We want the $w_y$ terms to cancel. Multiply the first line by $s$ and the second by $r$, then add:
-$$sw_r+rw_s=s^2w_x+2rs\,w_y+r^2w_x-2rs\,w_y=(r^2+s^2)w_x$$
-Divide:
-$$w_x=\frac{sw_r+rw_s}{r^2+s^2}$$
-@s Square and add
-$$w_r^2=s^2w_x^2+4rs\,w_xw_y+4r^2w_y^2$$
-$$w_s^2=r^2w_x^2-4rs\,w_xw_y+4s^2w_y^2$$
-Adding, the middle terms cancel:
-$$w_r^2+w_s^2=(r^2+s^2)w_x^2+4(r^2+s^2)w_y^2=(r^2+s^2)(w_x^2+4w_y^2)$$
-@a $w_r=s\,w_x+2r\,w_y,\quad w_s=r\,w_x-2s\,w_y$; both identities follow as shown.
+$$w_r=\cos\theta\,w_x+\sin\theta\,w_y$$
+$$w_\theta=-r\sin\theta\,w_x+r\cos\theta\,w_y$$
+That is the first part done.
+@s Square each one
+$$w_r^2=\cos^2\theta\,w_x^2+2\sin\theta\cos\theta\,w_xw_y+\sin^2\theta\,w_y^2$$
+$$\frac{1}{r^2}\,w_\theta^2=\sin^2\theta\,w_x^2-2\sin\theta\cos\theta\,w_xw_y+\cos^2\theta\,w_y^2$$
+(Dividing by $r^2$ removes the $r^2$ that comes from squaring.)
+@s Add them
+The middle terms cancel. Then use $\cos^2\theta+\sin^2\theta=1$:
+$$w_r^2+\frac{1}{r^2}\,w_\theta^2=(\cos^2\theta+\sin^2\theta)\,w_x^2+(\sin^2\theta+\cos^2\theta)\,w_y^2=w_x^2+w_y^2$$
+@a $w_r=\cos\theta\,w_x+\sin\theta\,w_y,\quad w_\theta=-r\sin\theta\,w_x+r\cos\theta\,w_y$; the identity follows as shown.
 
 @sim c-implicit-0
-$z^2+x^2-3y^2+yz=4$ defines $z$ as a function of $x$ and $y$. Find $z_x$ and $z_y$ at $(1,1,2)$. Find the points where $z_x=z_y=0$.
+$x^2+y^2+z^2+\ln z=6$ defines $z$ as a function of $x$ and $y$. Find $z_x$ and $z_y$ at $(1,2,1)$.
 @s Differentiate everything in $x$
-$z^2\to2z\,z_x$, $\ x^2\to2x$, $\ -3y^2\to0$, $\ yz\to y\,z_x$ ($y$ is a constant), $\ 4\to0$.
-$$2z\,z_x+2x+y\,z_x=0$$
+$x^2\to2x$
+
+$y^2\to0$ (constant)
+
+$z^2\to2z\,z_x$
+
+$\ln z\to\dfrac1z\,z_x$ (chain rule: $\ln z\to\frac1z$, then times $z_x$)
+
+$6\to0$
+$$2x+2z\,z_x+\frac{1}{z}\,z_x=0$$
 @s Solve for $z_x$
-$$z_x(2z+y)=-2x\quad\Longrightarrow\quad z_x=\frac{-2x}{2z+y}$$
+$$z_x\left(2z+\frac1z\right)=-2x\quad\Longrightarrow\quad z_x=\frac{-2x}{2z+\frac1z}$$
+Multiply top and bottom by $z$ to tidy up:
+$$z_x=\frac{-2xz}{2z^2+1}$$
 @s Same thing in $y$
-$z^2\to2z\,z_y$, $\ -3y^2\to-6y$, $\ yz\to z+y\,z_y$ (product rule).
-$$2z\,z_y-6y+z+y\,z_y=0\quad\Longrightarrow\quad z_y=\frac{6y-z}{2z+y}$$
-@s Plug in $(1,1,2)$
-Bottom: $4+1=5$.
-$$z_x=\frac{-2}{5}\qquad z_y=\frac{6-2}{5}=\frac45$$
-@s Where are both zero?
-Tops zero: $-2x=0\Rightarrow x=0$, and $6y-z=0\Rightarrow z=6y$.
-@s Put that back into the original equation
-$$(6y)^2+0-3y^2+y(6y)=4\quad\Longrightarrow\quad 39y^2=4\quad\Longrightarrow\quad y=\pm\frac{2}{\sqrt{39}}$$
-Then $z=6y$.
-@a $z_x=-\tfrac25,\ z_y=\tfrac45$. Both are zero at $\left(0,\tfrac{2}{\sqrt{39}},\tfrac{12}{\sqrt{39}}\right)$ and $\left(0,-\tfrac{2}{\sqrt{39}},-\tfrac{12}{\sqrt{39}}\right)$.
+The only change is $y^2\to2y$ in place of $x^2\to2x$:
+$$z_y=\frac{-2yz}{2z^2+1}$$
+@s Plug in $(1,2,1)$
+The bottom is $2(1)+1=3$.
+$$z_x=\frac{-2(1)(1)}{3}=-\frac23\qquad z_y=\frac{-2(2)(1)}{3}=-\frac43$$
+@a $z_x=-\dfrac23,\qquad z_y=-\dfrac43$
 
 @sim c-implicit-1
-$z^3+2xy+xz-x^2-3=0$. Find $z_x$ and $z_y$, their values at $(1,1,1)$, and where $z_x=z_y=0$.
-@s Differentiate in $x$
-$z^3\to3z^2z_x$, $\ 2xy\to2y$, $\ xz\to z+x\,z_x$ (product rule), $\ -x^2\to-2x$.
-$$3z^2z_x+2y+z+x\,z_x-2x=0\quad\Longrightarrow\quad z_x=\frac{2x-2y-z}{3z^2+x}$$
-@s Differentiate in $y$
-$z^3\to3z^2z_y$, $\ 2xy\to2x$, $\ xz\to x\,z_y$, $\ -x^2\to0$.
-$$3z^2z_y+2x+x\,z_y=0\quad\Longrightarrow\quad z_y=\frac{-2x}{3z^2+x}$$
-@s Plug in $(1,1,1)$
-Bottom: $3+1=4$.
-$$z_x=\frac{2-2-1}{4}=-\frac14\qquad z_y=\frac{-2}{4}=-\frac12$$
-@s Where are both zero?
-Tops zero: $-2x=0\Rightarrow x=0$. Then $2x-2y-z=0$ gives $z=-2y$.
-@s Back into the original equation
-With $x=0$ the equation is $z^3-3=0$, so $z=3^{1/3}$. Then $y=-\tfrac z2$.
-@a $z_x=-\tfrac14,\ z_y=-\tfrac12$ at $(1,1,1)$. Both zero at $\left(0,\,-\tfrac{3^{1/3}}{2},\,3^{1/3}\right)$.
+Three resistors $R_1,R_2,R_3$ in parallel make a resistance $R$, where $\dfrac1R=\dfrac1{R_1}+\dfrac1{R_2}+\dfrac1{R_3}$. Find $\dfrac{\partial R}{\partial R_1}$ when $R_1=4$, $R_2=12$, $R_3=6$.
+@s Spot the type
+$R$ is not written as "$R=\dots$". It is hidden inside the equation, so use implicit differentiation.
+
+$R$ depends on $R_1$. Treat $R_2$ and $R_3$ as constants.
+@s Differentiate both sides in $R_1$
+Write the fractions as powers: $R^{-1}=R_1^{-1}+R_2^{-1}+R_3^{-1}$.
+
+Left: $R^{-1}\to-R^{-2}\cdot\dfrac{\partial R}{\partial R_1}$ (chain rule, because $R$ depends on $R_1$)
+
+Right: $R_1^{-1}\to-R_1^{-2}$, and the other two are constants → $0$
+$$-\frac{1}{R^2}\,\frac{\partial R}{\partial R_1}=-\frac{1}{R_1^2}$$
+@s Solve
+$$\frac{\partial R}{\partial R_1}=\frac{R^2}{R_1^2}$$
+@s Find $R$ at the given values
+$$\frac1R=\frac14+\frac1{12}+\frac16=\frac{3+1+2}{12}=\frac12\quad\Longrightarrow\quad R=2$$
+@s Plug in
+$$\frac{\partial R}{\partial R_1}=\frac{2^2}{4^2}=\frac{4}{16}=\frac14$$
+@a $\dfrac{\partial R}{\partial R_1}=\dfrac14$
 
 @sim c-jacobian-0
-$f_1=x_1+2x_2+3x_3$, $f_2=2x_1+x_2+x_3$, $f_3=3x_1+x_2+2x_3$. Find the Jacobian matrix and its determinant.
+Polar coordinates: $x=r\cos\theta$, $y=r\sin\theta$. Find the Jacobian matrix (variables in the order $r,\theta$) and its determinant.
 @s Fill the grid
-Each partial is just the number in front.
-$$J=\begin{pmatrix}1&2&3\\2&1&1\\3&1&2\end{pmatrix}$$
-@s Expand along the top row
-$$\det J=1\begin{vmatrix}1&1\\1&2\end{vmatrix}-2\begin{vmatrix}2&1\\3&2\end{vmatrix}+3\begin{vmatrix}2&1\\3&1\end{vmatrix}$$
-@s Work out each 2×2
-$(1)(2)-(1)(1)=1$
+Each row is one function. Each column is one variable ($r$ first, then $\theta$).
 
-$(2)(2)-(1)(3)=1$
+Row 1 ($x=r\cos\theta$): $\ \dfrac{\partial x}{\partial r}=\cos\theta$, $\ \dfrac{\partial x}{\partial\theta}=-r\sin\theta$.
 
-$(2)(1)-(1)(3)=-1$
-@s Combine
-$$1(1)-2(1)+3(-1)=1-2-3=-4$$
-@a $\det J=-4$
+Row 2 ($y=r\sin\theta$): $\ \dfrac{\partial y}{\partial r}=\sin\theta$, $\ \dfrac{\partial y}{\partial\theta}=r\cos\theta$.
+$$J=\begin{pmatrix}\cos\theta&-r\sin\theta\\ \sin\theta&r\cos\theta\end{pmatrix}$$
+@s Determinant
+$$ad-bc=(\cos\theta)(r\cos\theta)-(-r\sin\theta)(\sin\theta)=r\cos^2\theta+r\sin^2\theta$$
+@s Tidy up
+Take out $r$ and use $\cos^2\theta+\sin^2\theta=1$:
+$$r(\cos^2\theta+\sin^2\theta)=r$$
+@a $J=\begin{pmatrix}\cos\theta&-r\sin\theta\\ \sin\theta&r\cos\theta\end{pmatrix}$; $\det J=r$
 
 @sim c-jacobian-1
-$f_1=x_1^2-x_2^2$, $f_2=x_1x_2$. Find the Jacobian matrix. When is its determinant $0$?
+$f_1=xy$, $f_2=yz$, $f_3=xz$. Find the Jacobian matrix and its determinant at $(1,2,3)$.
 @s Fill the grid
-Row 1: $\dfrac{\partial f_1}{\partial x_1}=2x_1$, $\ \dfrac{\partial f_1}{\partial x_2}=-2x_2$.
+Columns are $x,\ y,\ z$. A function with no $x$ in it gives $0$ in the $x$ column.
 
-Row 2: $\dfrac{\partial f_2}{\partial x_1}=x_2$, $\ \dfrac{\partial f_2}{\partial x_2}=x_1$.
-$$J=\begin{pmatrix}2x_1&-2x_2\\x_2&x_1\end{pmatrix}$$
-@s Determinant
-$$ad-bc=(2x_1)(x_1)-(-2x_2)(x_2)=2x_1^2+2x_2^2$$
-@s Set it to zero
-Two squares added: zero only when both are zero.
-@a $J=\begin{pmatrix}2x_1&-2x_2\\x_2&x_1\end{pmatrix}$; determinant $2x_1^2+2x_2^2$ is $0$ only when $x_1=x_2=0$.
+Row 1 ($xy$): $y,\ x,\ 0$
+
+Row 2 ($yz$): $0,\ z,\ y$
+
+Row 3 ($xz$): $z,\ 0,\ x$
+$$J=\begin{pmatrix}y&x&0\\0&z&y\\z&0&x\end{pmatrix}$$
+@s At $(1,2,3)$
+$$J=\begin{pmatrix}2&1&0\\0&3&2\\3&0&1\end{pmatrix}$$
+@s Expand along the top row
+$$2\begin{vmatrix}3&2\\0&1\end{vmatrix}-1\begin{vmatrix}0&2\\3&1\end{vmatrix}+0$$
+$$=2(3-0)-1(0-6)+0=6+6=12$$
+@a $\det J(1,2,3)=12$
 
 @sim c-approx-0
-$P=\dfrac{ky^2}{w^3}$. Estimate the percentage error in $P$ if $y$ is overestimated by 1% and $w$ is underestimated by 0.5%.
+The period of a pendulum is $T=2\pi\sqrt{\dfrac{L}{g}}$. Estimate the percentage error in $T$ if $L$ is measured 2% too big and $g$ is taken 1% too small.
 @s Write as powers
-$$P=k\,y^{2}w^{-3}$$
+A square root is the power $\tfrac12$. Dividing is a negative power:
+$$T=2\pi\,L^{1/2}\,g^{-1/2}$$
 @s Use the shortcut
-$$\%P\approx2\cdot(\%y)+(-3)\cdot(\%w)$$
+Powers become multipliers ($2\pi$ is a constant, ignore it):
+$$\%T\approx\tfrac12(\%L)-\tfrac12(\%g)$$
 @s Signs
-Overestimated → $\%y=+1$. Underestimated → $\%w=-0.5$.
+Too big → $\%L=+2$. Too small → $\%g=-1$.
 @s Calculate
-$$\%P\approx2(1)+(-3)(-0.5)=2+1.5=3.5$$
-@a About $3.5\%$ (too big).
+$$\%T\approx\tfrac12(2)-\tfrac12(-1)=1+0.5=1.5$$
+@a About $1.5\%$ (too big).
 
 @sim c-approx-1
-$F=\dfrac{kmv^2}{r}$. Find the approximate percentage change in $F$ if $m$ increases by 2%, $v$ decreases by 1% and $r$ increases by 3%.
-@s Write as powers
-$$F=k\,m^{1}v^{2}r^{-1}$$
-@s Use the shortcut
-$$\%F\approx1(\%m)+2(\%v)-1(\%r)$$
+The volume of a cone is $V=\tfrac13\pi r^2h$. Find the approximate percentage change in $V$ if $r$ decreases by 1% and $h$ increases by 3%.
+@s Powers become multipliers
+$\tfrac13\pi$ is a constant. $r$ has power $2$, $h$ has power $1$:
+$$\%V\approx2(\%r)+1(\%h)$$
 @s Put the numbers in
-$\%m=+2$, $\%v=-1$, $\%r=+3$:
-$$\%F\approx2-2-3=-3$$
-@a About $-3\%$ ($F$ goes down by 3%).
+Decrease → $-1$. Increase → $+3$.
+$$\%V\approx2(-1)+3=1$$
+@a About $+1\%$ ($V$ goes up by 1%).
 
 @sim c-approx-2
-Let $f(x,y)=(x^3+y^2)^{1/2}$. Use linear approximation to estimate $\left((3.04)^3+(2.98)^2\right)^{1/2}$ to two decimal places.
-@s Pick an easy nearby point
-$(3.04,\ 2.98)$ is close to $(3,3)$, and there
-$$f(3,3)=\sqrt{27+9}=\sqrt{36}=6$$
+Let $f(x,y)=x^2y-3y$. (a) Find the linearization $L(x,y)$ of $f$ at $(2,1)$. (b) Use the standard linear approximation to estimate $f(2.1,\,0.9)$.
+@s Value at the point
+$$f(2,1)=4(1)-3(1)=1$$
 @s Partial derivatives
-$(\sqrt u)'=\dfrac{u'}{2\sqrt u}$:
-$$f_x=\frac{3x^2}{2\sqrt{x^3+y^2}}\qquad f_y=\frac{2y}{2\sqrt{x^3+y^2}}=\frac{y}{\sqrt{x^3+y^2}}$$
-@s Slopes at $(3,3)$
-$$f_x=\frac{27}{12}=2.25\qquad f_y=\frac36=0.5$$
-@s Steps
-$\Delta x=3.04-3=0.04$, $\quad\Delta y=2.98-3=-0.02$
-@s Linear approximation
-$$f\approx6+2.25(0.04)+0.5(-0.02)=6+0.09-0.01=6.08$$
-@a $\approx6.08$
+$$f_x=2xy\qquad f_y=x^2-3$$
+At $(2,1)$:
+$$f_x=4\qquad f_y=1$$
+@s (a) Linearization formula
+$$L(x,y)=f(2,1)+f_x(2,1)\,(x-2)+f_y(2,1)\,(y-1)$$
+$$L(x,y)=1+4(x-2)+1(y-1)=4x+y-8$$
+@s (b) Estimate
+$(2.1,\,0.9)$ is close to $(2,1)$, so $f\approx L$:
+$$f(2.1,0.9)\approx4(2.1)+0.9-8=1.3$$
+@a $L(x,y)=4x+y-8$, so $f(2.1,0.9)\approx1.3$. (The true value is $1.269$.)
 
 @sim c-approx-3
-Find the linearization $L(x,y)$ of $f(x,y)=\sqrt{x^2+y^2}$ at $(3,4)$. Then use it to estimate $f(3.1,\,3.9)$.
+Find the linearization $L(x,y)$ of $f(x,y)=\ln(x-2y)$ at $(3,1)$. Then use it to estimate $f(3.1,\,0.95)$.
 @s Value at the point
-$$f(3,4)=\sqrt{9+16}=5$$
-@s Partial derivatives
-Chain rule on the root, $(\sqrt u)'=\dfrac{u'}{2\sqrt u}$:
-$$f_x=\frac{x}{\sqrt{x^2+y^2}}\qquad f_y=\frac{y}{\sqrt{x^2+y^2}}$$
-@s Slopes at $(3,4)$
-$$f_x(3,4)=\frac35\qquad f_y(3,4)=\frac45$$
+$$f(3,1)=\ln(3-2)=\ln1=0$$
+@s $f_x$
+Use $(\ln\text{inside})'=\dfrac{(\text{inside})'}{\text{inside}}$. The inside $x-2y$ in $x$ gives $1$:
+$$f_x=\frac{1}{x-2y}\qquad f_x(3,1)=1$$
+@s $f_y$
+The inside in $y$ gives $-2$:
+$$f_y=\frac{-2}{x-2y}\qquad f_y(3,1)=-2$$
 @s Linearization formula
-$$L(x,y)=5+\tfrac35(x-3)+\tfrac45(y-4)$$
-Tidy: $5-\tfrac95-\tfrac{16}5=0$, so $L(x,y)=\tfrac35x+\tfrac45y$.
+$$L(x,y)=0+1\,(x-3)-2\,(y-1)=x-2y-1$$
 @s Estimate
-$$f(3.1,3.9)\approx\tfrac35(3.1)+\tfrac45(3.9)=1.86+3.12=4.98$$
-@a $L(x,y)=\tfrac35x+\tfrac45y$, so $f(3.1,3.9)\approx4.98$. (The true value is $4.982\ldots$)
+$$f(3.1,0.95)\approx L(3.1,0.95)=3.1-1.9-1=0.2$$
+@a $L(x,y)=x-2y-1$, so $f(3.1,0.95)\approx0.2$. (The true value is $\ln1.2=0.182\ldots$)
 
 @sim c-approx-4
-Use linear approximation to estimate $\left((0.9)^2+7(1.1)^3\right)^{1/3}$.
+Use linear approximation to estimate $(1.98)^3\times\sqrt{4.04}$.
 @s Choose the function and easy point
-$f(x,y)=(x^2+7y^3)^{1/3}$. $(0.9,1.1)$ is close to $(1,1)$, and there
-$$f(1,1)=(1+7)^{1/3}=8^{1/3}=2$$
+$f(x,y)=x^3\sqrt y$. $(1.98,\,4.04)$ is close to $(2,4)$, and there
+$$f(2,4)=8\times2=16$$
 @s Partial derivatives
-Power of anything: $u^{1/3}\to\tfrac13u^{-2/3}\cdot u'$.
-$$f_x=\tfrac13\cdot 2x\,(x^2+7y^3)^{-2/3}\qquad f_y=\tfrac13\cdot 21y^2(x^2+7y^3)^{-2/3}$$
-@s Slopes at $(1,1)$
-$8^{-2/3}=\dfrac{1}{2^2}=\dfrac14$.
-$$f_x(1,1)=\frac{2}{3\cdot4}=\frac16\qquad f_y(1,1)=\frac{21}{3\cdot 4}=\frac74$$
+$$f_x=3x^2\sqrt y\qquad f_y=\frac{x^3}{2\sqrt y}$$
+@s Slopes at $(2,4)$
+$$f_x=3(4)(2)=24\qquad f_y=\frac{8}{2(2)}=2$$
 @s Steps
-$\Delta x=0.9-1=-0.1$, $\quad\Delta y=1.1-1=0.1$
+$\Delta x=1.98-2=-0.02$, $\quad\Delta y=4.04-4=0.04$
 @s Linear approximation
-$$f\approx 2+\tfrac16(-0.1)+\tfrac74(0.1)=2-0.0167+0.175=2.158$$
-@a $\approx 2.16$
+$$f\approx16+24(-0.02)+2(0.04)=16-0.48+0.08=15.6$$
+@a $\approx15.6$ (the true value is $15.602\ldots$)

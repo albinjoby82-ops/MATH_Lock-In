@@ -112,7 +112,7 @@ def parse(folder):
     return parts
 
 def parse_sim():
-    """content/sim/*.txt: one similar question (new numbers) per exam-path question, keyed by question id"""
+    """content/sim/*.txt: one similar question (same topic, a different type of question) per exam-path question, keyed by question id"""
     sims = {}; stems = {}; cur = None; mode = None; buf = []
     def flush():
         nonlocal mode, buf
