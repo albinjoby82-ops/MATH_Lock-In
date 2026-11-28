@@ -23,6 +23,8 @@ window.MYNOTES = [
     '1. Find $f_x$ and $f_y$, then plug in the point.',
     '2. Make the direction a <b>unit vector</b>: divide by its length. $$\\langle 3,4\\rangle \\to \\left\\langle \\tfrac35, \\tfrac45 \\right\\rangle$$',
     '3. <b>Multiply each one by its part of the direction, then add</b> (dot product): $$D_{\\mathbf u}f = f_x\\,u_1 + f_y\\,u_2$$',
-    'Not just $f_x + f_y$: each one gets multiplied by its part of $\\mathbf u$ first.'
+    'Not just $f_x + f_y$: each one gets multiplied by its part of $\\mathbf u$ first.',
+    'Example: $f_x = 10$, $f_y = -20$, $\\mathbf u = \\left\\langle \\tfrac45, \\tfrac35 \\right\\rangle$ $$10\\cdot\\tfrac45 + (-20)\\cdot\\tfrac35 = 8 - 12 = -4$$',
+    'Just adding would give $10 - 20 = -10$ ✗'
   ]}
 ];
