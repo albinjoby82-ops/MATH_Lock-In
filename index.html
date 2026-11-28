@@ -65,6 +65,7 @@ nav .sub{color:var(--mute);margin:2px 0 14px}
 .npanel h4{margin:16px 0 6px;font-size:17px;color:var(--acc);border-bottom:1px solid var(--hair);padding-bottom:3px}
 .npanel ul{margin:0;padding-left:1.2em}.npanel li{margin:4px 0}
 .npanel .empty{color:var(--mute);font-style:italic}
+.npanel li.hl{background:#c9f3fa;padding:4px 8px;border-left:3px solid #0aa5c0}
 .cut{font-size:14px;color:var(--mute);margin-top:22px;border-top:1px solid var(--hair);padding-top:10px}
 
 /* ---------- page ---------- */
@@ -194,7 +195,7 @@ details.notes .body{padding:2px 0 14px}
 <button class="nbtn" id="nbtn">✎ Notes</button>
 <div class="npanel" id="npanel"></div>
 <script src="data.js?v=a12b3697"></script>
-<script src="mynotes.js?v=8"></script>
+<script src="mynotes.js?v=9"></script>
 <script>
 (function(){
 var KEY='mathlockin-v1', st={}, mode='core', D, list;
@@ -388,7 +389,7 @@ window.addEventListener('load',render);
 var b=document.getElementById('nbtn'),p=document.getElementById('npanel'),built=false;
 function build(){var n=window.MYNOTES||[],h='<h3>Notes as we go <button id="nclose" aria-label="Close notes">✕ close</button></h3>';
  if(!n.length)h+='<p class="empty">No notes yet. They get added here as you study.</p>';
- n.forEach(function(t){h+='<h4>'+t.topic+'</h4><ul>'+t.items.map(function(i){return '<li>'+i+'</li>'}).join('')+'</ul>'});
+ n.forEach(function(t){h+='<h4>'+t.topic+'</h4><ul>'+t.items.map(function(i){return i.indexOf('!!')===0?'<li class="hl">'+i.slice(2)+'</li>':'<li>'+i+'</li>'}).join('')+'</ul>'});
  p.innerHTML=h;document.getElementById('nclose').onclick=toggle;
  if(window.renderMathInElement)renderMathInElement(p,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false});built=true}
 function toggle(){if(!built)build();p.classList.toggle('open');b.textContent=p.classList.contains('open')?'✕ Close notes':'✎ Notes'}
