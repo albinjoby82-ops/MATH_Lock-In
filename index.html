@@ -193,7 +193,7 @@ details.notes .body{padding:2px 0 14px}
 </div>
 <button class="nbtn" id="nbtn">✎ Notes</button>
 <div class="npanel" id="npanel"></div>
-<script src="data.js?v=afa998c2"></script>
+<script src="data.js?v=a52145ef"></script>
 <script src="mynotes.js?v=2"></script>
 <script>
 (function(){
@@ -294,7 +294,7 @@ function render(){
   }
 
   var pr=el('div','prob');
-  if(sim)pr.appendChild(el('div','simtag','Similar question · same method, new numbers'));
+  if(sim)pr.appendChild(el('div','simtag','Similar question · same topic, a different type of question'));
   pr.appendChild(el('div','qtext','<span class="lead">Problem '+x.num+(sim?'′':'')+'</span> <span class="ref">('+(sim?'like '+o.ref:o.ref).replace('Sample exam · ','Exam 2021/22 · ')+')</span>. '+q.q));
   v.appendChild(pr);
 

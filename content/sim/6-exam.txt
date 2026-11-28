@@ -1,40 +1,46 @@
 @simstem x-q1
-Let $f(x,y)=\dfrac{\ln(y)}{\sqrt{9-x^2-y^2}}$.
+Let $f(x,y)=\dfrac{x^2-y^2}{(x-y)\sqrt{y}}$.
 
 @sim x-q1-0
 Determine the domain of $f$ in set notation.
 @s Spot everything that could break
-$\ln(y)$ → needs $y>0$.
+Two things to check:
 
-Square root → inside $\ge0$.
+Square root $\sqrt y$ → needs $y\ge0$.
 
-Fraction → bottom $\neq0$.
-@s Combine the root and the fraction
-Strictly positive inside:
-$$9-x^2-y^2>0\ \Longleftrightarrow\ x^2+y^2<9$$
-@s Put both conditions together
-Both must be true at the same time ("and").
-@a $\text{dom}(f)=\{(x,y)\in\mathbb{R}^2\mid y>0\ \text{and}\ x^2+y^2<9\}$
+Fraction → bottom $\neq0$, so $(x-y)\sqrt y\neq0$.
+@s When is the bottom zero?
+A product is zero when either part is zero: $x-y=0$ or $\sqrt y=0$.
+
+So we need $x\neq y$ **and** $y\neq0$.
+@s Put the conditions together
+$y\ge0$ and $y\neq0$ together means $y>0$. We also need $x\neq y$.
+@a $\text{dom}(f)=\{(x,y)\in\mathbb{R}^2\mid y>0\ \text{and}\ x\neq y\}$
 
 @sim x-q1-1
 Sketch the domain from part (a).
 @s Draw each condition
-$x^2+y^2<9$: inside the circle, centre $(0,0)$, radius $3$. Not the edge, so **dashed** circle.
+$y>0$: above the $x$-axis. Not the axis itself, so **dashed** along the $x$-axis.
 
-$y>0$: above the $x$-axis. Not the axis itself, so **dashed** along the axis too.
+$x\neq y$: take out the line $y=x$. Draw it **dashed**.
 @s Shade where both are true
-The top half of the disk.
-{{fig:halfdiskup}}
-@a The open half-disk: centre $(0,0)$, radius $3$, above the $x$-axis, with no edges included.
+The top half of the plane, with the line $y=x$ removed.
+{{fig:upperminusdiag}}
+@a The open upper half-plane ($y>0$) with the line $y=x$ taken out. The $x$-axis and the line are both dashed.
 
 @sim x-q1-2
-Determine $\displaystyle\lim_{(x,y)\to(0,e)}f(x,y)$.
+Determine $\displaystyle\lim_{(x,y)\to(1,1)}f(x,y)$.
 @s Is the point allowed?
-$y=e>0$ ✓ and $0^2+e^2\approx7.39<9$ ✓. So $(0,e)$ is in the domain.
-@s So just plug in
-$f$ is continuous where it is defined, so the limit is just the value. Remember $\ln e=1$:
-$$\frac{\ln e}{\sqrt{9-0-e^2}}=\frac{1}{\sqrt{9-e^2}}$$
-@a $\dfrac{1}{\sqrt{9-e^2}}$ (leave it exact).
+At $(1,1)$ we have $x=y$, so the bottom is $0$. The top is $1-1=0$ too.
+
+$\frac00$: the point is **not** in the domain, so we cannot just plug in. Simplify first.
+@s Factorise and cancel
+Difference of two squares: $x^2-y^2=(x-y)(x+y)$.
+$$f(x,y)=\frac{(x-y)(x+y)}{(x-y)\sqrt y}=\frac{x+y}{\sqrt y}$$
+This is allowed: on the way to the point, $x\neq y$.
+@s Now plug in
+$$\frac{1+1}{\sqrt1}=2$$
+@a $2$ (the point is not in the domain, but the limit still exists).
 
 @sim x-q2-0
 Find $f_x$ and $f_y$ for $f(x,y)=\sqrt{\cos(x^3y^2)}$.

@@ -1,130 +1,142 @@
 @sim c-domains-0
-Describe the domain of $f(x,y)=\dfrac{1}{(x-1)^2+y^2}$.
+Describe the domain of $f(x,y)=\dfrac{x^2+y^2}{xy}$.
 @s What could break?
 It is a fraction, so the bottom cannot be zero:
-$$(x-1)^2+y^2\neq 0$$
+$$xy\neq 0$$
 @s When is the bottom zero?
-Two squares added together. Each is $\ge0$, so the sum is $0$ only if both are $0$:
+A product is zero when **either** part is zero. So $xy=0$ when $x=0$ or $y=0$.
 
-$x-1=0$ and $y=0$, so $x=1$, $y=0$.
+To keep the bottom away from zero we need $x\neq0$ **and** $y\neq0$.
 @s Describe it
-Only the point $(1,0)$ is banned. Everything else is fine.
-{{fig:punct10}}
-@a $\text{dom}(f)=\mathbb{R}^2\setminus\{(1,0)\}$, the whole plane except the point $(1,0)$.
+$x=0$ is the $y$-axis. $y=0$ is the $x$-axis.
+
+Remove both axes. Everything else is fine.
+{{fig:noaxes}}
+@a $\text{dom}(f)=\{(x,y)\in\mathbb{R}^2\mid x\neq 0\ \text{and}\ y\neq 0\}$, the plane without the two axes.
 
 @sim c-domains-1
-Describe the domain of $f(x,y)=\sqrt{x+y}$.
+Describe the domain of $f(x,y)=\ln(x^2+y^2-4)$.
 @s What could break?
-A square root. The inside must not be negative:
-$$x+y\ge 0$$
+$\ln$ needs a positive input (not zero, not negative):
+$$x^2+y^2-4>0$$
 @s Rearrange
-$$y\ge -x$$
-@s Describe it
-$y=-x$ is the diagonal line going down to the right. $y\ge-x$ means "on the line, or above it".
-{{fig:halfplaneneg}}
-@a $\text{dom}(f)=\{(x,y)\mid y\ge -x\}$, the half-plane on and above the line $y=-x$.
-
-@sim c-domains-2
-Describe the domain of $f(x,y)=\dfrac{1}{\sqrt{9-x^2-y^2}}$.
-@s What could break?
-Square root: inside $\ge 0$.
-
-Fraction: bottom $\neq 0$.
-@s Combine them
-Together that means strictly positive:
-$$9-x^2-y^2>0\quad\Longleftrightarrow\quad x^2+y^2<9$$
-@s Describe it
-$x^2+y^2=9$ is a circle, centre $(0,0)$, radius $3$ (because $3^2=9$).
-
-$<9$ means strictly inside. The circle itself is not included: an **open disk**.
-{{fig:opendisk3}}
-@a $\text{dom}(f)=\{(x,y)\mid x^2+y^2<9\}$, the inside of the circle of radius 3 (not the edge).
-
-@sim c-limits-0
-Find $\displaystyle\lim_{(x,y)\to(0,0)}\frac{x^2+2y^2-6}{x^2+y^2+3}$.
-@s Try plugging in
-Check the bottom first: $0+0+3=3$. Not zero, so we can just plug in.
-@s Plug in
-$$\frac{0+0-6}{0+0+3}=-2$$
-@a $-2$
-
-@sim c-limits-1
-Find $\displaystyle\lim_{(x,y)\to(2,1)}\frac{xy-2y+3x-6}{x-2}$.
-@s Try plugging in
-Top: $2-2+6-6=0$. Bottom: $2-2=0$.
-
-We get $\frac00$, so simplify first.
-@s Factorise the top by grouping
-$$xy-2y+3x-6=y(x-2)+3(x-2)=(x-2)(y+3)$$
-@s Cancel the matching bracket
-$$\frac{(x-2)(y+3)}{x-2}=y+3$$
-@s Now plug in
-$$1+3=4$$
-@a $4$
-
-@sim c-limits-2
-Show that $f(x,y)=\dfrac{x^2-y^2}{x^2+y^2}$ has no limit as $(x,y)\to(0,0)$.
-@s Plan
-Find two paths into $(0,0)$ that give different answers.
-@s Path 1: along the x-axis
-Put $y=0$:
-$$f(x,0)=\frac{x^2}{x^2}=1$$
-@s Path 2: along the y-axis
-Put $x=0$:
-$$f(0,y)=\frac{-y^2}{y^2}=-1$$
-@s Compare
-$1\neq-1$. Two paths, two different answers, so there is no limit.
-@a The limit does not exist (it is $1$ along the $x$-axis and $-1$ along the $y$-axis).
-
-@sim c-continuity-0
-At what points $(x,y)$ is $f(x,y)=\ln(x^2+y^2-4)$ continuous?
-@s What could break?
-$\ln$ needs a positive input:
-$$x^2+y^2-4>0\ \Longleftrightarrow\ x^2+y^2>4$$
+$$x^2+y^2>4$$
 @s Describe it
 $x^2+y^2=4$ is the circle of radius $2$ (because $2^2=4$).
 
-$>4$ means strictly **outside** it. The circle itself is not included.
+$>4$ means strictly **outside** it. The circle itself is not included, so it is dashed.
 {{fig:outdisk2}}
-@a $\{(x,y)\mid x^2+y^2>4\}$, everything outside the circle of radius 2 (not the circle itself).
+@a $\text{dom}(f)=\{(x,y)\in\mathbb{R}^2\mid x^2+y^2>4\}$, everything outside the circle of radius 2 (not the circle itself).
 
-@sim c-continuity-1
-At what points $(x,y)$ is $f(x,y)=\dfrac{x^2-y^2}{y^2-5y+6}$ continuous?
+@sim c-domains-2
+Describe the domain of $f(x,y)=\dfrac{xy}{x^2+y^2+1}$.
 @s What could break?
-A fraction: the bottom cannot be zero.
-@s Factorise the bottom
-Two numbers that multiply to $6$ and add to $-5$: $-2$ and $-3$.
-$$y^2-5y+6=(y-2)(y-3)$$
-@s Condition
-$(y-2)(y-3)\neq0$, so $y\neq2$ and $y\neq3$.
-@s Describe it
-$y=2$ and $y=3$ are two horizontal lines. Remove them, keep everything else.
-@a $\{(x,y)\mid y\neq 2 \text{ and } y\neq 3\}$, the plane without the lines $y=2$ and $y=3$.
+It is a fraction, so the bottom cannot be zero:
+$$x^2+y^2+1\neq 0$$
+@s When is the bottom zero?
+A square is never negative, so $x^2\ge0$ and $y^2\ge0$.
 
-@sim c-continuity-2
-At what points $(x,y,z)$ is $f(x,y,z)=\sqrt{4-x^2-z^2}$ continuous?
+That makes $x^2+y^2+1\ge1$. It is **never** zero.
+@s Describe it
+Nothing is banned. Every point $(x,y)$ is allowed.
+@a $\text{dom}(f)=\mathbb{R}^2$, the whole plane. (A fraction does not always remove points. Always check when the bottom is zero.)
+
+@sim c-limits-0
+Find $\displaystyle\lim_{(x,y)\to(2,1)}\frac{\ln(x-y)}{\sqrt{x^2+y^2-1}}$.
+@s Is the point allowed?
+$\ln(x-y)$ needs $x-y>0$: $\ 2-1=1>0$ ✓
+
+The root is on the bottom, so it needs $x^2+y^2-1>0$: $\ 4+1-1=4>0$ ✓
+
+So $(2,1)$ is in the domain.
+@s So just plug in
+$f$ is built from continuous pieces. Where it is defined, the limit is just the value:
+$$\frac{\ln(2-1)}{\sqrt{4+1-1}}=\frac{\ln 1}{\sqrt4}=\frac{0}{2}=0$$
+@a $0$
+
+@sim c-limits-1
+Find $\displaystyle\lim_{(x,y)\to(3,1)}\frac{x^2-9y^2}{x-3y}$.
+@s Try plugging in
+Top: $9-9=0$. Bottom: $3-3=0$.
+
+We get $\frac00$, so simplify first.
+@s Factorise the top: difference of two squares
+$a^2-b^2=(a-b)(a+b)$, with $a=x$ and $b=3y$:
+$$x^2-9y^2=(x-3y)(x+3y)$$
+@s Cancel the matching bracket
+$$\frac{(x-3y)(x+3y)}{x-3y}=x+3y$$
+This is allowed: on the way to the point, $x-3y\neq0$.
+@s Now plug in
+$$3+3(1)=6$$
+@a $6$
+
+@sim c-limits-2
+Show that $f(x,y)=\dfrac{3xy}{x^2+2y^2}$ has no limit as $(x,y)\to(0,0)$.
+@s Plan
+Find two paths into $(0,0)$ that give different answers.
+@s Try the axes first
+$x$-axis ($y=0$): $\ f(x,0)=\dfrac{0}{x^2}=0$
+
+$y$-axis ($x=0$): $\ f(0,y)=\dfrac{0}{2y^2}=0$
+
+Same answer both times, so the axes do not settle it. Try a diagonal line.
+@s Path along the line $y=x$
+Put $y=x$:
+$$f(x,x)=\frac{3x\cdot x}{x^2+2x^2}=\frac{3x^2}{3x^2}=1$$
+@s Compare
+$0\neq1$. Two paths, two different answers, so there is no limit.
+@a The limit does not exist (it is $0$ along the $x$-axis and $1$ along the line $y=x$).
+
+@sim c-continuity-0
+At what points $(x,y)$ is $f(x,y)=\sqrt{9-x^2-y^2}$ continuous?
 @s What could break?
 Square root: inside $\ge 0$.
-$$4-x^2-z^2\ge 0\ \Longleftrightarrow\ x^2+z^2\le 4$$
+$$9-x^2-y^2\ge 0\ \Longleftrightarrow\ x^2+y^2\le 9$$
 @s Describe it
-In 3D, $x^2+z^2=4$ is a cylinder of radius $2$ around the $y$-axis (this time $y$ is the free letter).
+$x^2+y^2=9$ is the circle of radius $3$ (because $3^2=9$).
 
-$\le4$ means on the cylinder or inside it.
-@a $\{(x,y,z)\mid x^2+z^2\le 4\}$, the solid cylinder of radius 2 around the $y$-axis, surface included.
+$\le9$ means on the circle or inside it. The edge **is** included (solid line): a **closed disk**.
+
+$f$ is continuous everywhere it is defined.
+{{fig:closeddisk}}
+@a $\{(x,y)\mid x^2+y^2\le 9\}$, the disk of radius 3 with its edge included.
+
+@sim c-continuity-1
+At what points $(x,y)$ is $f(x,y)=\dfrac{x^2+y^2}{y-2x}$ continuous?
+@s What could break?
+A fraction of two polynomials is continuous wherever the bottom is not zero.
+@s Condition
+$$y-2x\neq0\ \Longleftrightarrow\ y\neq 2x$$
+@s Describe it
+$y=2x$ is a straight line through the origin with slope $2$.
+
+Remove that line, keep everything else.
+@a $\{(x,y)\mid y\neq 2x\}$, the plane without the line $y=2x$.
+
+@sim c-continuity-2
+At what points $(x,y,z)$ is $f(x,y,z)=\dfrac{1}{x^2+y^2+z^2-4}$ continuous?
+@s What could break?
+A fraction: the bottom cannot be zero.
+$$x^2+y^2+z^2\neq 4$$
+@s Describe it
+All **three** letters are squared and added, so $x^2+y^2+z^2=4$ is a **sphere**: centre $(0,0,0)$, radius $2$. (If one letter were missing it would be a cylinder.)
+
+Only the points on the surface of the sphere are banned. Inside it and outside it are both fine.
+@a $\{(x,y,z)\mid x^2+y^2+z^2\neq 4\}$, all of space except the surface of the sphere of radius 2.
 
 @sim c-continuity-3
-Find the continuous extension $g$ of $f(x,y)=\dfrac{x^3-3x^2-xy^2+3y^2}{x^3-3x^2+xy^2-3y^2+2x-6}$ at $(3,1)$.
-@s Check the point
-At $(3,1)$: top $=27-27-3+3=0$, bottom $=27-27+3-3+6-6=0$.
+Let $f(x,y)=\dfrac{x^3+xy^2+2x^2+2y^2}{x^2+y^2}$. (a) Explain why $f$ is not continuous at $(0,0)$. (b) Find the continuous extension $g$ of $f$ at $(0,0)$.
+@s (a) Check the point
+At $(0,0)$: top $=0$, bottom $=0$.
 
-$\frac00$, so $f(3,1)$ is not defined. There is a hole.
-@s Factorise the top
+$\frac00$, so $f(0,0)$ is not defined. To be continuous at a point, $f$ must first be **defined** there. So $f$ is not continuous at $(0,0)$.
+@s (b) Factorise the top
 Group in pairs:
-$$x^2(x-3)-y^2(x-3)=(x-3)(x^2-y^2)$$
-@s Factorise the bottom
-$$x^2(x-3)+y^2(x-3)+2(x-3)=(x-3)(x^2+y^2+2)$$
+$$x(x^2+y^2)+2(x^2+y^2)=(x^2+y^2)(x+2)$$
 @s Cancel and take the limit
-$$\lim_{(x,y)\to(3,1)}\frac{x^2-y^2}{x^2+y^2+2}=\frac{9-1}{9+1+2}=\frac{8}{12}=\frac23$$
+$$\frac{(x^2+y^2)(x+2)}{x^2+y^2}=x+2$$
+This is allowed: on the way to the point, $(x,y)\neq(0,0)$, so $x^2+y^2\neq0$.
+$$\lim_{(x,y)\to(0,0)}(x+2)=2$$
 @s Fill the hole
-$g=f$ everywhere else, and $g(3,1)=\tfrac23$.
-@a $g(x,y)=f(x,y)$ for $(x,y)\neq(3,1)$, and $g(3,1)=\dfrac23$. (Same as $g=\dfrac{x^2-y^2}{x^2+y^2+2}$.)
+$g=f$ everywhere else, and $g(0,0)=2$.
+@a (a) $f(0,0)=\frac00$ is not defined. (b) $g(x,y)=f(x,y)$ for $(x,y)\neq(0,0)$, and $g(0,0)=2$. (Same as $g=x+2$.)
