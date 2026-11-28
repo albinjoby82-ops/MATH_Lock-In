@@ -26,5 +26,12 @@ window.MYNOTES = [
     'Not just $f_x + f_y$: each one gets multiplied by its part of $\\mathbf u$ first.',
     'Example: $f_x = 10$, $f_y = -20$, $\\mathbf u = \\left\\langle \\tfrac45, \\tfrac35 \\right\\rangle$ $$10\\cdot\\tfrac45 + (-20)\\cdot\\tfrac35 = 8 - 12 = -4$$',
     'Just adding would give $10 - 20 = -10$ ✗'
+  ]},
+  {topic: '3.1 Fastest increase and decrease', items: [
+    '1. Find the gradient at the point: $\\nabla f = \\langle f_x,\\ f_y \\rangle$',
+    '2. Find its length: $\\|\\nabla f\\| = \\sqrt{f_x^2 + f_y^2}$',
+    '!!3. <b>Fastest increase:</b> divide the gradient by its length. <b>Rate</b> $= +$length. $$\\mathbf u = \\frac{\\nabla f}{\\|\\nabla f\\|}$$',
+    '!!4. <b>Fastest decrease:</b> flip the signs ($-\\mathbf u$). <b>Rate</b> $= -$length.',
+    'Example: $f = x^2+xy+y^2$ at $(-1,1)$. $\\nabla f = \\langle -1, 1\\rangle$, length $\\sqrt2$. $$\\text{up: } \\left\\langle -\\tfrac{1}{\\sqrt2}, \\tfrac{1}{\\sqrt2}\\right\\rangle,\\ \\text{rate } \\sqrt2$$$$\\text{down: } \\left\\langle \\tfrac{1}{\\sqrt2}, -\\tfrac{1}{\\sqrt2}\\right\\rangle,\\ \\text{rate } -\\sqrt2$$'
   ]}
 ];
