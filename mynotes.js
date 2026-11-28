@@ -18,5 +18,11 @@ window.MYNOTES = [
     'Example: $\\displaystyle\\lim_{(x,y)\\to(1,1)}\\frac{xy-y-2x+2}{x-1}$. Plug in → $\\frac00$.',
     'Group the top in pairs so the bottom $(x-1)$ comes out: $$xy-y-2x+2=y(x-1)-2(x-1)$$$$=(x-1)(y-2)$$',
     'Cancel and plug in: $$\\frac{(x-1)(y-2)}{x-1}=y-2\\quad\\to\\quad 1-2=-1$$'
+  ]},
+  {topic: '3.1 Directional derivative', items: [
+    '1. Find $f_x$ and $f_y$, then plug in the point.',
+    '2. Make the direction a <b>unit vector</b>: divide by its length. $$\\langle 3,4\\rangle \\to \\left\\langle \\tfrac35, \\tfrac45 \\right\\rangle$$',
+    '3. <b>Multiply each one by its part of the direction, then add</b> (dot product): $$D_{\\mathbf u}f = f_x\\,u_1 + f_y\\,u_2$$',
+    'Not just $f_x + f_y$: each one gets multiplied by its part of $\\mathbf u$ first.'
   ]}
 ];
