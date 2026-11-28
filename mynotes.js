@@ -5,7 +5,9 @@ window.MYNOTES = [
     'Rules: bottom of a fraction $\\neq 0$, inside $\\ln$ $> 0$, inside $\\sqrt{\\;}$ $\\geq 0$',
     'The sketch is often just a circle: $$4 - x^2 - y^2 > 0 \\;\\Rightarrow\\; x^2 + y^2 < 4$$ inside a circle of radius 2 (dashed edge for $<$, solid for $\\leq$)',
     '<b>Dashed line = exclude the edge</b> ($>$, $<$, $\\neq$). <b>Solid line = edge included</b> ($\\geq$, $\\leq$).',
-    '<b>Sketch method:</b> draw each condition on its own, then shade only where <b>all</b> of them are true.'
+    '<b>Sketch method:</b> draw each condition on its own, then shade only where <b>all</b> of them are true.',
+    '$y = x$ is the straight line through the origin at $45^\\circ$. <b>$x \\neq y$ means remove that line</b> (draw it dashed).',
+    'Don\'t mix it up: $y \\neq 0$ removes the <b>$x$-axis</b>, and $x \\neq 0$ removes the <b>$y$-axis</b>.'
   ]},
   {topic: '1.2 Limits', items: [
     '<b>Show the limit does not exist:</b>',
