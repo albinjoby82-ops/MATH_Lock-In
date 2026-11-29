@@ -23,6 +23,8 @@ window.MYNOTES = [
     '!!<b>"Where is $f$ continuous?" = "find the domain".</b> Same rules: bottom $\\neq 0$, inside $\\ln$ $> 0$, inside $\\sqrt{\\;}$ $\\geq 0$.',
     'Works because polynomials, fractions, roots, $\\ln$, $\\sin$, $\\cos$, $e^x$ are continuous everywhere they are defined.',
     'Example: $f = \\dfrac{1}{x-y}$ → continuous everywhere except the line $y = x$.',
+    '!!<b>Square root: the edge works.</b> $\\sqrt{0} = 0$ is fine, so $\\geq 0$ (solid line). Only <b>negative</b> inside fails. Example: $\\sqrt{x^2+y^2-1}$ works on $x^2+y^2=1$ and outside it, fails inside.',
+    '!!<b>$\\ln$: the edge fails.</b> $\\ln 0$ is undefined, so $> 0$ (dashed line).',
     '<b>Exception, one point:</b> if $f$ gives $\\frac00$ there (a hole), find the limit (factorise, cancel, plug in). Filling the hole with that number = the <b>continuous extension</b>.'
   ]},
   {topic: '3.1 Directional derivative', items: [
