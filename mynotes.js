@@ -36,6 +36,11 @@ window.MYNOTES = [
     'Example: $\\dfrac{d}{dx}\\ln(x^2+1) = \\dfrac{2x}{x^2+1}$',
     'Partials: same inside, differentiate it with respect to the letter you\'re on. $$\\frac{\\partial}{\\partial x}\\ln(x^2+y^3) = \\frac{2x}{x^2+y^3},\\qquad \\frac{\\partial}{\\partial y}\\ln(x^2+y^3) = \\frac{3y^2}{x^2+y^3}$$'
   ]},
+  {topic: '2.2 Chain rule', items: [
+    '!!<b>Last step: sub the formulas back in.</b> After multiplying and adding the branches, the answer still has $x$, $y$, $z$ in it. Swap each one for its formula in $t$, so the final answer is <b>only in $t$</b>.',
+    'Example: $w = x^2$, $x = 3t$. $$\\frac{dw}{dt} = 2x \\cdot 3 = 6x \\;\\to\\; 6(3t) = 18t$$',
+    'Stopping at $6x$ is not finished ✗'
+  ]},
   {topic: '3.1 Directional derivative', items: [
     '1. Find $f_x$ and $f_y$, then plug in the point.',
     '2. Make the direction a <b>unit vector</b>: divide by its length. $$\\langle 3,4\\rangle \\to \\left\\langle \\tfrac35, \\tfrac45 \\right\\rangle$$',
