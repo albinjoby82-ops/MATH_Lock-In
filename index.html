@@ -66,6 +66,7 @@ nav .sub{color:var(--mute);margin:2px 0 14px}
 .npanel ul{margin:0;padding-left:1.2em}.npanel li{margin:4px 0}
 .npanel .empty{color:var(--mute);font-style:italic}
 .npanel li.hl{background:#c9f3fa;padding:4px 8px;border-left:3px solid #0aa5c0}
+.npanel li.red{background:#fde0e0;padding:4px 8px;border-left:3px solid #d32f2f}
 .cut{font-size:14px;color:var(--mute);margin-top:22px;border-top:1px solid var(--hair);padding-top:10px}
 
 /* ---------- page ---------- */
@@ -389,7 +390,7 @@ window.addEventListener('load',render);
 var b=document.getElementById('nbtn'),p=document.getElementById('npanel'),built=false;
 function build(){var n=window.MYNOTES||[],h='<h3>Notes as we go <button id="nclose" aria-label="Close notes">✕ close</button></h3>';
  if(!n.length)h+='<p class="empty">No notes yet. They get added here as you study.</p>';
- n.forEach(function(t){h+='<h4>'+t.topic+'</h4><ul>'+t.items.map(function(i){return i.indexOf('!!')===0?'<li class="hl">'+i.slice(2)+'</li>':'<li>'+i+'</li>'}).join('')+'</ul>'});
+ n.forEach(function(t){h+='<h4>'+t.topic+'</h4><ul>'+t.items.map(function(i){return i.indexOf('!!')===0?'<li class="hl">'+i.slice(2)+'</li>':i.indexOf('!r')===0?'<li class="red">'+i.slice(2)+'</li>':'<li>'+i+'</li>'}).join('')+'</ul>'});
  p.innerHTML=h;document.getElementById('nclose').onclick=toggle;
  if(window.renderMathInElement)renderMathInElement(p,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false});built=true}
 function toggle(){if(!built)build();p.classList.toggle('open');b.textContent=p.classList.contains('open')?'✕ Close notes':'✎ Notes'}

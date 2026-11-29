@@ -27,6 +27,12 @@ window.MYNOTES = [
     '!!<b>$\\ln$: the edge fails.</b> $\\ln 0$ is undefined, so $> 0$ (dashed line).',
     '<b>Exception, one point:</b> if $f$ gives $\\frac00$ there (a hole), find the limit (factorise, cancel, plug in). Filling the hole with that number = the <b>continuous extension</b>.'
   ]},
+  {topic: '2.1 Partial derivatives', items: [
+    '!r<b>ln rule:</b> derivative of the inside on top, inside on the bottom. $$\\frac{d}{dx}\\ln(\\text{inside}) = \\frac{(\\text{inside})\'}{\\text{inside}}$$',
+    '!rComes from $\\frac{d}{dx}\\ln x = \\frac1x$ plus the chain rule: $\\frac{1}{\\text{inside}} \\times (\\text{inside})\'$',
+    'Example: $\\dfrac{d}{dx}\\ln(x^2+1) = \\dfrac{2x}{x^2+1}$',
+    'Partials: same inside, differentiate it with respect to the letter you\'re on. $$\\frac{\\partial}{\\partial x}\\ln(x^2+y^3) = \\frac{2x}{x^2+y^3},\\qquad \\frac{\\partial}{\\partial y}\\ln(x^2+y^3) = \\frac{3y^2}{x^2+y^3}$$'
+  ]},
   {topic: '3.1 Directional derivative', items: [
     '1. Find $f_x$ and $f_y$, then plug in the point.',
     '2. Make the direction a <b>unit vector</b>: divide by its length. $$\\langle 3,4\\rangle \\to \\left\\langle \\tfrac35, \\tfrac45 \\right\\rangle$$',
