@@ -19,6 +19,12 @@ window.MYNOTES = [
     'Group the top in pairs so the bottom $(x-1)$ comes out: $$xy-y-2x+2=y(x-1)-2(x-1)$$$$=(x-1)(y-2)$$',
     'Cancel and plug in: $$\\frac{(x-1)(y-2)}{x-1}=y-2\\quad\\to\\quad 1-2=-1$$'
   ]},
+  {topic: '1.3 Continuity', items: [
+    '!!<b>"Where is $f$ continuous?" = "find the domain".</b> Same rules: bottom $\\neq 0$, inside $\\ln$ $> 0$, inside $\\sqrt{\\;}$ $\\geq 0$.',
+    'Works because polynomials, fractions, roots, $\\ln$, $\\sin$, $\\cos$, $e^x$ are continuous everywhere they are defined.',
+    'Example: $f = \\dfrac{1}{x-y}$ → continuous everywhere except the line $y = x$.',
+    '<b>Exception, one point:</b> if $f$ gives $\\frac00$ there (a hole), find the limit (factorise, cancel, plug in). Filling the hole with that number = the <b>continuous extension</b>.'
+  ]},
   {topic: '3.1 Directional derivative', items: [
     '1. Find $f_x$ and $f_y$, then plug in the point.',
     '2. Make the direction a <b>unit vector</b>: divide by its length. $$\\langle 3,4\\rangle \\to \\left\\langle \\tfrac35, \\tfrac45 \\right\\rangle$$',
