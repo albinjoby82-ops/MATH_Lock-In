@@ -30,6 +30,9 @@ window.MYNOTES = [
   {topic: '2.1 Partial derivatives', items: [
     '!r<b>ln rule:</b> derivative of the inside on top, inside on the bottom. $$\\frac{d}{dx}\\ln(\\text{inside}) = \\frac{(\\text{inside})\'}{\\text{inside}}$$',
     '!rComes from $\\frac{d}{dx}\\ln x = \\frac1x$ plus the chain rule: $\\frac{1}{\\text{inside}} \\times (\\text{inside})\'$',
+    '!r<b>Root rule:</b> derivative of the inside on top, $2\\sqrt{\\text{inside}}$ on the bottom. $$\\frac{d}{dx}\\sqrt{\\text{inside}} = \\frac{(\\text{inside})\'}{2\\sqrt{\\text{inside}}}$$',
+    '!rComes from $\\sqrt u = u^{1/2}$ and the power rule: $\\tfrac12 u^{-1/2} = \\dfrac{1}{2\\sqrt u}$, then times $(\\text{inside})\'$ (chain rule).',
+    'Example: $\\dfrac{d}{dx}\\sqrt{x^2+1} = \\dfrac{2x}{2\\sqrt{x^2+1}} = \\dfrac{x}{\\sqrt{x^2+1}}$',
     'Example: $\\dfrac{d}{dx}\\ln(x^2+1) = \\dfrac{2x}{x^2+1}$',
     'Partials: same inside, differentiate it with respect to the letter you\'re on. $$\\frac{\\partial}{\\partial x}\\ln(x^2+y^3) = \\frac{2x}{x^2+y^3},\\qquad \\frac{\\partial}{\\partial y}\\ln(x^2+y^3) = \\frac{3y^2}{x^2+y^3}$$'
   ]},
