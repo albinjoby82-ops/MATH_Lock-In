@@ -134,6 +134,15 @@ Check in (i): $8=8-\tfrac\pi4w_y$, so $w_y=0$. ✓
 **This question uses:** Implicit differentiation, Jacobian matrix, Linearization and % change.
 
 Three separate mini-questions. Each one is a recipe you can learn.
+
+$\textcolor{#c62828}{\textbf{Learn these two for Q3}}$
+
+**Linearization** of $f$ at $(a,b)$ (also called the **standard linear approximation**):
+$$\color{#c62828}{L(x,y)=f(a,b)+f_x(a,b)\,(x-a)+f_y(a,b)\,(y-b)}$$
+
+**Percentage change shortcut** for products and powers, $Q=k\,a^m b^n$:
+$$\color{#c62828}{\%\,Q\approx m\,(\%\,a)+n\,(\%\,b)}$$
+
 @check Percentage error shortcut for $Q=k\,a^2b^3$?
 @checka $\%Q\approx2(\%a)+3(\%b)$.
 
