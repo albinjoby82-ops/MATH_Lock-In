@@ -55,6 +55,13 @@ window.MYNOTES = [
     'Solve those for what you can, then put them back into the <b>original equation</b> to find the last letter.',
     'Example (Sheet 2 Q8): tops $-y = 0$ and $-x + z + 3y^2 = 0$ give $y = 0$ and $x = z$. Back in: $$z^3 - 2 = 0 \\;\\Rightarrow\\; z = \\sqrt[3]{2}$$ Point: $(\\sqrt[3]{2},\\ 0,\\ \\sqrt[3]{2})$'
   ]},
+  {topic: '2.5 Linearization and % change', items: [
+    '!r<b>Linearization</b> (also called the standard linear approximation): $$L(x,y) = f(a,b) + f_x(a,b)\\,(x-a) + f_y(a,b)\\,(y-b)$$',
+    '$(a,b)$ = the easy point where you know everything. $(x,y)$ = the new point you want to estimate.',
+    '1. Find $f(a,b)$. 2. Find $f_x$ and $f_y$, then plug in $(a,b)$. 3. Fill the formula. 4. Put the new point into $L$: $f(x,y) \\approx L(x,y)$.',
+    '<b>Estimate an awkward number</b> (Sheet 2 Q11, Q12): swap the awkward numbers for $x$ and $y$ to get $f$, round to a nearby easy point where $f$ is a whole number, then use $L$.',
+    '!r<b>% change shortcut</b>, for $Q = k\\,a^m b^n$: $$\\%\\,Q \\approx m\\,(\\%\\,a) + n\\,(\\%\\,b)$$'
+  ]},
   {topic: '3.1 Directional derivative', items: [
     '1. Find $f_x$ and $f_y$, then plug in the point.',
     '2. Make the direction a <b>unit vector</b>: divide by its length. $$\\langle 3,4\\rangle \\to \\left\\langle \\tfrac35, \\tfrac45 \\right\\rangle$$',
