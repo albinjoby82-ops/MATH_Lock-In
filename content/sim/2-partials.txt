@@ -271,3 +271,55 @@ $\Delta x=1.98-2=-0.02$, $\quad\Delta y=4.04-4=0.04$
 @s Linear approximation
 $$f\approx16+24(-0.02)+2(0.04)=16-0.48+0.08=15.6$$
 @a $\approx15.6$ (the true value is $15.602\ldots$)
+
+@sim c-approx-5
+Find the tangent plane to the surface $z=\dfrac{x}{x+y}$ at the point $(1,1,\tfrac12)$. Use it to estimate $z$ at $(1.04,\,0.98)$.
+@s Tangent plane = linearization
+For a surface $z=f(x,y)$, the tangent plane at $(a,b)$ is just $z=L(x,y)$:
+$$z=f(a,b)+f_x(a,b)\,(x-a)+f_y(a,b)\,(y-b)$$
+(Same answer as the gradient way with $F=f(x,y)-z$, $\nabla F=\langle f_x,f_y,-1\rangle$.)
+@s $f_x$: quotient rule
+Top $x$ gives $1$, bottom $x+y$ gives $1$:
+$$f_x=\frac{(x+y)-x}{(x+y)^2}=\frac{y}{(x+y)^2}\qquad f_x(1,1)=\frac14$$
+@s $f_y$
+Top $x$ gives $0$, bottom gives $1$:
+$$f_y=\frac{0-x}{(x+y)^2}=\frac{-x}{(x+y)^2}\qquad f_y(1,1)=-\frac14$$
+@s Tangent plane
+$$z=\tfrac12+\tfrac14(x-1)-\tfrac14(y-1)$$
+Times by 4 and tidy: $4z=x-y+2$.
+@s Estimate
+$$z\approx\frac{1.04-0.98+2}{4}=\frac{2.06}{4}=0.515$$
+@a Tangent plane $z=\dfrac{x-y+2}{4}$, so $z(1.04,0.98)\approx0.515$. (The true value is $0.5149\ldots$)
+
+@sim c-approx-6
+Use linear approximation to estimate $\sqrt{0.98}\;e^{0.03}$.
+@s Choose the function and easy point
+$f(x,y)=\sqrt x\,e^{y}$. $(0.98,\,0.03)$ is close to $(1,0)$, and there
+$$f(1,0)=1\cdot e^0=1$$
+@s Partial derivatives
+Root rule for $x$; $e^{y}$ stays $e^{y}$ for $y$:
+$$f_x=\frac{e^{y}}{2\sqrt x}\qquad f_y=\sqrt x\,e^{y}$$
+@s Slopes at $(1,0)$
+$$f_x=\frac12\qquad f_y=1$$
+@s Steps
+$\Delta x=0.98-1=-0.02$, $\quad\Delta y=0.03-0=0.03$
+@s Linear approximation
+$$f\approx1+\tfrac12(-0.02)+1(0.03)=1-0.01+0.03=1.02$$
+@a $\approx1.02$ (the true value is $1.0201\ldots$)
+
+@sim c-approx-7
+A cylinder has $V=\pi r^2h$. At first $r=2$ cm and $h=5$ cm. Use linear approximation to estimate $V$ when $r=2.05$ cm and $h=4.9$ cm.
+@s Value at the start
+$$V(2,5)=\pi(4)(5)=20\pi$$
+@s Partial derivatives
+$$V_r=2\pi rh\qquad V_h=\pi r^2$$
+At $(2,5)$:
+$$V_r=20\pi\qquad V_h=4\pi$$
+@s Steps
+$\Delta r=2.05-2=0.05$, $\quad\Delta h=4.9-5=-0.1$
+@s Linear approximation
+$$\Delta V\approx20\pi(0.05)+4\pi(-0.1)=\pi-0.4\pi=0.6\pi$$
+$$V\approx20\pi+0.6\pi=20.6\pi\approx64.7\text{ cm}^3$$
+@s Check with the % shortcut
+$r$ up $2.5\%$, $h$ down $2\%$: $\%V\approx2(2.5)+1(-2)=3\%$, and $20\pi\times1.03=20.6\pi$ ✓
+@a $V\approx20.6\pi\approx64.7$ cm³ (the true value is $64.69\ldots$ cm³)

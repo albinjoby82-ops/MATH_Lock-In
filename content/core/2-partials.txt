@@ -376,3 +376,57 @@ $\Delta x=3.8-4=-0.2$, $\quad\Delta y=2.1-2=0.1$
 @s Linear approximation
 $$f\approx 2+\tfrac1{10}(-0.2)+\tfrac3{10}(0.1)=2-0.02+0.03=2.01$$
 @a $\approx 2.01$
+
+@q Extra · Linearization (trig)
+Find the linearization $L(x,y)$ of $f(x,y)=\sin(\pi xy)$ at $(1,1)$. Then use it to estimate $f(1.02,\,0.99)$.
+@s Value at the point
+$$f(1,1)=\sin\pi=0$$
+@s $f_x$: chain rule
+$\sin(\text{inside})\to\cos(\text{inside})\times(\text{inside})'$. The inside $\pi xy$ in $x$ gives $\pi y$:
+$$f_x=\pi y\cos(\pi xy)\qquad f_x(1,1)=\pi\cos\pi=-\pi$$
+@s $f_y$
+The inside in $y$ gives $\pi x$:
+$$f_y=\pi x\cos(\pi xy)\qquad f_y(1,1)=\pi\cos\pi=-\pi$$
+@s Linearization formula
+$$L(x,y)=0-\pi\,(x-1)-\pi\,(y-1)=\pi\,(2-x-y)$$
+@s Estimate
+$$f(1.02,0.99)\approx L(1.02,0.99)=\pi\,(2-2.01)=-0.01\pi\approx-0.0314$$
+@a $L(x,y)=\pi(2-x-y)$, so $f(1.02,0.99)\approx-0.01\pi\approx-0.031$. (The true value is $-0.0308\ldots$)
+
+@q Extra · Estimate a number
+Use linear approximation to estimate $\ln\!\left((1.03)^2+(0.98)^2-1\right)$.
+@s Choose the function and easy point
+$f(x,y)=\ln(x^2+y^2-1)$. $(1.03,\,0.98)$ is close to $(1,1)$, and there
+$$f(1,1)=\ln(1+1-1)=\ln1=0$$
+@s Partial derivatives
+$\ln$ rule: derivative of the inside on top, inside on the bottom.
+$$f_x=\frac{2x}{x^2+y^2-1}\qquad f_y=\frac{2y}{x^2+y^2-1}$$
+@s Slopes at $(1,1)$
+The bottom is $1$:
+$$f_x(1,1)=2\qquad f_y(1,1)=2$$
+@s Steps
+$\Delta x=1.03-1=0.03$, $\quad\Delta y=0.98-1=-0.02$
+@s Linear approximation
+$$f\approx0+2(0.03)+2(-0.02)=0.06-0.04=0.02$$
+@a $\approx0.02$ (the true value is $0.0211\ldots$)
+
+@q Extra · Change in a formula
+Two resistors in parallel give $R=\dfrac{R_1R_2}{R_1+R_2}$. At first $R_1=6\,\Omega$ and $R_2=3\,\Omega$. Use linear approximation to estimate $R$ when $R_1$ rises to $6.18\,\Omega$ and $R_2$ rises to $3.045\,\Omega$. What is the approximate percentage change in $R$?
+@s Value at the start
+$$R(6,3)=\frac{6\cdot3}{6+3}=\frac{18}{9}=2\,\Omega$$
+@s $\partial R/\partial R_1$: quotient rule
+$R_2$ is a constant. Top $R_1R_2$ gives $R_2$, bottom $R_1+R_2$ gives $1$:
+$$\frac{\partial R}{\partial R_1}=\frac{R_2(R_1+R_2)-R_1R_2(1)}{(R_1+R_2)^2}=\frac{R_2^2}{(R_1+R_2)^2}$$
+@s $\partial R/\partial R_2$
+Same again with the roles swapped:
+$$\frac{\partial R}{\partial R_2}=\frac{R_1^2}{(R_1+R_2)^2}$$
+@s Slopes at $(6,3)$
+$$\frac{\partial R}{\partial R_1}=\frac{9}{81}=\frac19\qquad\frac{\partial R}{\partial R_2}=\frac{36}{81}=\frac49$$
+@s Steps
+$\Delta R_1=6.18-6=0.18$, $\quad\Delta R_2=3.045-3=0.045$
+@s Linear approximation
+$$\Delta R\approx\tfrac19(0.18)+\tfrac49(0.045)=0.02+0.02=0.04$$
+$$R\approx2+0.04=2.04\,\Omega$$
+@s Percentage change
+$$\frac{\Delta R}{R}\times100=\frac{0.04}{2}\times100=2\%$$
+@a $R\approx2.04\,\Omega$, an increase of about $2\%$. (The true value is $2.0399\ldots\,\Omega$.)
