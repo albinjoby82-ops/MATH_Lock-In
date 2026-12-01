@@ -39,7 +39,10 @@ window.MYNOTES = [
   {topic: '2.2 Chain rule', items: [
     '!!<b>Last step: sub the formulas back in.</b> After multiplying and adding the branches, the answer still has $x$, $y$, $z$ in it. Swap each one for its formula in $t$, so the final answer is <b>only in $t$</b>.',
     'Example: $w = x^2$, $x = 3t$. $$\\frac{dw}{dt} = 2x \\cdot 3 = 6x \\;\\to\\; 6(3t) = 18t$$',
-    'Stopping at $6x$ is not finished ✗'
+    'Stopping at $6x$ is not finished ✗',
+    '<b>Two variables underneath</b> ($x$ and $y$ both depend on $r$ and $s$). Always write these two lines first:',
+    '!!$$w_r = w_x\\,x_r + w_y\\,y_r \\qquad\\qquad w_s = w_x\\,x_s + w_y\\,y_s$$',
+    'Then find the 4 small partials $x_r$, $x_s$, $y_r$, $y_s$ and put them in. Leave $w_x$ and $w_y$ as letters.'
   ]},
   {topic: '3.1 Directional derivative', items: [
     '1. Find $f_x$ and $f_y$, then plug in the point.',
