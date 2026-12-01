@@ -49,8 +49,9 @@ $f_x$ has no $x$ in it: $f_{xx}=0$.
 $(2x-1)$ is a number. $(y+2)^{-2}\to -2(y+2)^{-3}$.
 $$f_{yy}=-\frac{2(2x-1)}{(y+2)^3}$$
 @s $f_{xy}$
-Differentiate $f_y$ in $x$:
-$$f_{xy}=\frac{2}{(y+2)^2}$$
+$f_{xy}$ = differentiate in $x$ first, then in $y$. So take $f_x=\dfrac{y}{y+2}$ and differentiate it in $y$. $y$ is on the top and bottom, so use the quotient rule ($u=y$, $u'=1$, $v=y+2$, $v'=1$):
+$$f_{xy}=\frac{(1)(y+2)-(y)(1)}{(y+2)^2}=\frac{2}{(y+2)^2}$$
+Check: $f_{yx}$ (differentiate $f_y$ in $x$) gives the same, $\dfrac{2}{(y+2)^2}$, since $f_{xy}=f_{yx}$.
 @a $f_{xx}=0,\quad f_{yy}=-\dfrac{2(2x-1)}{(y+2)^3},\quad f_{xy}=\dfrac{2}{(y+2)^2}$
 
 @q Sheet 4 · Q2
