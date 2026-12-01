@@ -76,5 +76,18 @@ window.MYNOTES = [
     '!!3. Divide the gradient by its length. That\'s the <b>up</b> direction, and its rate is <b>+length</b>.',
     '!!4. Flip the signs. That\'s the <b>down</b> direction, and its rate is <b>−length</b>.',
     'Example: $f = x^2+xy+y^2$ at $(-1,1)$. $\\nabla f = \\langle -1, 1\\rangle$, length $\\sqrt2$. $$\\text{up: } \\left\\langle -\\tfrac{1}{\\sqrt2}, \\tfrac{1}{\\sqrt2}\\right\\rangle,\\ \\text{rate } \\sqrt2$$$$\\text{down: } \\left\\langle \\tfrac{1}{\\sqrt2}, -\\tfrac{1}{\\sqrt2}\\right\\rangle,\\ \\text{rate } -\\sqrt2$$'
+  ]},
+  {topic: '3.2 Direction problems', items: [
+    '<b>Type 1: "In which directions is the rate zero?"</b>',
+    '1. Find $\\nabla f$ at the point.',
+    '!!2. Swap the numbers and change one sign: $$\\langle a,\\ b\\rangle \\;\\to\\; \\langle b,\\ -a\\rangle$$',
+    '3. Divide by its length. Give <b>both</b> answers: $\\mathbf u$ and $-\\mathbf u$.',
+    'Example (Sheet 3 Q4): $\\nabla f = \\langle 2, 7\\rangle \\to \\langle 7, -2\\rangle$, length $\\sqrt{53}$. $$\\pm\\left\\langle \\tfrac{7}{\\sqrt{53}},\\ -\\tfrac{2}{\\sqrt{53}}\\right\\rangle$$',
+    '<b>Type 2: "Can the rate be $k$?"</b> Yes only if $-\\|\\nabla f\\| \\le k \\le \\|\\nabla f\\|$.',
+    '<b>Type 3: "Find the direction where the rate is $k$"</b>',
+    '1. Find $\\nabla f = \\langle p, q\\rangle$ at the point. Call the direction $\\mathbf u = \\langle a, b\\rangle$.',
+    '!!2. Write two equations: $$pa + qb = k \\qquad\\qquad a^2 + b^2 = 1$$',
+    '3. Get $a$ on its own from the first, put it into the second, solve for $b$, then find $a$. Usually 2 answers.',
+    'Example: $\\nabla f = \\langle 3, 4\\rangle$, rate 3 gives $\\langle 1, 0\\rangle$ and $\\left\\langle -\\tfrac{7}{25},\\ \\tfrac{24}{25}\\right\\rangle$'
   ]}
 ];
