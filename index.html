@@ -62,6 +62,12 @@ nav .sub{color:var(--mute);margin:2px 0 14px}
 .npanel.open{display:block}
 .npanel h3{margin:0 0 10px;font-size:21px;display:flex;justify-content:space-between;align-items:baseline}
 .npanel h3 button{font-size:15px;color:var(--mute)}
+.npanel h3 .nbtns{display:flex;gap:14px}
+.npanel.full{inset:0;width:auto;max-height:none;border:0;padding:28px max(24px,calc((100vw - 900px)/2)) 120px;font-size:19px}
+.npanel.full h3{position:sticky;top:-28px;background:#fff;padding:14px 0 10px;margin-top:-14px;border-bottom:1px solid var(--rule);z-index:1}
+.npanel.full h4{font-size:19px}
+body.nfull{overflow:hidden}
+body.nfull .nbtn{z-index:9998}
 .npanel h4{margin:16px 0 6px;font-size:17px;color:var(--acc);border-bottom:1px solid var(--hair);padding-bottom:3px}
 .npanel ul{margin:0;padding-left:1.2em}.npanel li{margin:4px 0}
 .npanel .empty{color:var(--mute);font-style:italic}
@@ -388,14 +394,15 @@ window.addEventListener('load',render);
 <script>
 (function(){
 var b=document.getElementById('nbtn'),p=document.getElementById('npanel'),built=false;
-function build(){var n=window.MYNOTES||[],h='<h3>Notes as we go <button id="nclose" aria-label="Close notes">✕ close</button></h3>';
+function build(){var n=window.MYNOTES||[],h='<h3>Notes as we go <span class="nbtns"><button id="nfull" aria-label="Full screen notes">⛶ Full screen</button><button id="nclose" aria-label="Close notes">✕ close</button></span></h3>';
  if(!n.length)h+='<p class="empty">No notes yet. They get added here as you study.</p>';
  n.forEach(function(t){h+='<h4>'+t.topic+'</h4><ul>'+t.items.map(function(i){return i.indexOf('!!')===0?'<li class="hl">'+i.slice(2)+'</li>':i.indexOf('!r')===0?'<li class="red">'+i.slice(2)+'</li>':'<li>'+i+'</li>'}).join('')+'</ul>'});
- p.innerHTML=h;document.getElementById('nclose').onclick=toggle;
+ p.innerHTML=h;document.getElementById('nclose').onclick=toggle;document.getElementById('nfull').onclick=full;
  if(window.renderMathInElement)renderMathInElement(p,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false});built=true}
-function toggle(){if(!built)build();p.classList.toggle('open');b.textContent=p.classList.contains('open')?'✕ Close notes':'✎ Notes'}
+function full(on){if(typeof on!=='boolean')on=!p.classList.contains('full');p.classList.toggle('full',on);document.body.classList.toggle('nfull',on);var f=document.getElementById('nfull');if(f)f.textContent=on?'⤡ Shrink':'⛶ Full screen'}
+function toggle(){if(!built)build();p.classList.toggle('open');if(!p.classList.contains('open'))full(false);b.textContent=p.classList.contains('open')?'✕ Close notes':'✎ Notes'}
 b.onclick=toggle;
-document.addEventListener('keydown',function(e){if(e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA'||e.metaKey||e.ctrlKey||e.altKey)return;if(e.key==='n'||e.key==='N')toggle();else if(e.key==='Escape'&&p.classList.contains('open'))toggle()});
+document.addEventListener('keydown',function(e){if(e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA'||e.metaKey||e.ctrlKey||e.altKey)return;if(e.key==='n'||e.key==='N')toggle();else if(e.key==='Escape'&&p.classList.contains('full'))full(false);else if(e.key==='Escape'&&p.classList.contains('open'))toggle()});
 })();
 </script>
 </body>
