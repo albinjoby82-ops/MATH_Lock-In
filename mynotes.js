@@ -44,6 +44,15 @@ window.MYNOTES = [
     '!!$$w_r = w_x\\,x_r + w_y\\,y_r \\qquad\\qquad w_s = w_x\\,x_s + w_y\\,y_s$$',
     'Then find the 4 small partials $x_r$, $x_s$, $y_r$, $y_s$ and put them in. Leave $w_x$ and $w_y$ as letters.'
   ]},
+  {topic: '2.3 Implicit differentiation', items: [
+    'When $z$ isn\'t given as "$z = \\ldots$" but is mixed into one equation with $x$ and $y$. You never solve for $z$.',
+    '1. Move everything to one side and call it $F$: $$F(x,y,z) = 0$$',
+    '2. Find $F_x$, $F_y$, $F_z$ the usual way. Treat $x$, $y$, $z$ as normal, separate letters.',
+    '!!3. Use the formula: $$z_x = -\\frac{F_x}{F_z} \\qquad\\qquad z_y = -\\frac{F_y}{F_z}$$',
+    '!!<b>Don\'t forget the minus sign.</b> It\'s the most common mistake.',
+    '4. Plug in the point, if the question gives one.',
+    '"Where is $z_x = z_y = 0$?" Set the tops $F_x = 0$ and $F_y = 0$, then put those back into the original equation.'
+  ]},
   {topic: '3.1 Directional derivative', items: [
     '1. Find $f_x$ and $f_y$, then plug in the point.',
     '2. Make the direction a <b>unit vector</b>: divide by its length. $$\\langle 3,4\\rangle \\to \\left\\langle \\tfrac35, \\tfrac45 \\right\\rangle$$',
