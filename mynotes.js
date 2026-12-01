@@ -51,7 +51,9 @@ window.MYNOTES = [
     '!!3. Use the formula: $$z_x = -\\frac{F_x}{F_z} \\qquad\\qquad z_y = -\\frac{F_y}{F_z}$$',
     '!!<b>Don\'t forget the minus sign.</b> It\'s the most common mistake.',
     '4. Plug in the point, if the question gives one.',
-    '"Where is $z_x = z_y = 0$?" Set the tops $F_x = 0$ and $F_y = 0$, then put those back into the original equation.'
+    '!!<b>"Where is $z_x = z_y = 0$?" Set the tops to 0:</b> $F_x = 0$ and $F_y = 0$. (A fraction is 0 when its top is 0.)',
+    'Solve those for what you can, then put them back into the <b>original equation</b> to find the last letter.',
+    'Example (Sheet 2 Q8): tops $-y = 0$ and $-x + z + 3y^2 = 0$ give $y = 0$ and $x = z$. Back in: $$z^3 - 2 = 0 \\;\\Rightarrow\\; z = \\sqrt[3]{2}$$ Point: $(\\sqrt[3]{2},\\ 0,\\ \\sqrt[3]{2})$'
   ]},
   {topic: '3.1 Directional derivative', items: [
     '1. Find $f_x$ and $f_y$, then plug in the point.',
