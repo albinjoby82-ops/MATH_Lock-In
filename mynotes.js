@@ -55,6 +55,13 @@ window.MYNOTES = [
     'Solve those for what you can, then put them back into the <b>original equation</b> to find the last letter.',
     'Example (Sheet 2 Q8): tops $-y = 0$ and $-x + z + 3y^2 = 0$ give $y = 0$ and $x = z$. Back in: $$z^3 - 2 = 0 \\;\\Rightarrow\\; z = \\sqrt[3]{2}$$ Point: $(\\sqrt[3]{2},\\ 0,\\ \\sqrt[3]{2})$'
   ]},
+  {topic: '2.4 Jacobian matrix', items: [
+    '!!<b>2×2 determinant:</b> top-left × bottom-right, minus top-right × bottom-left. $$\\begin{vmatrix}a&b\\\\c&d\\end{vmatrix} = ad - bc$$',
+    'Example: $$\\begin{vmatrix}2&1\\\\3&4\\end{vmatrix} = 2\\cdot4 - 1\\cdot3 = 5$$',
+    '<b>Jacobian:</b> each row is one function, each column is one variable. Fill it with the partial derivatives, then take the determinant.',
+    'Example: $f_1 = x^2+y^2$, $f_2 = 2xy$. $$J = \\begin{pmatrix}2x&2y\\\\2y&2x\\end{pmatrix}$$$$\\det J = 2x\\cdot2x - 2y\\cdot2y = 4x^2 - 4y^2$$',
+    'Same rule for the Hessian in the $D$ test: $$D = f_{xx}\\,f_{yy} - (f_{xy})^2$$'
+  ]},
   {topic: '2.5 Linearization and % change', items: [
     '!r<b>Linearization</b> (also called the standard linear approximation): $$L(x,y) = f(a,b) + f_x(a,b)\\,(x-a) + f_y(a,b)\\,(y-b)$$',
     '$(a,b)$ = the easy point where you know everything. $(x,y)$ = the new point you want to estimate.',
@@ -89,5 +96,15 @@ window.MYNOTES = [
     '!!2. Write two equations: $$pa + qb = k \\qquad\\qquad a^2 + b^2 = 1$$',
     '3. Get $a$ on its own from the first, put it into the second, solve for $b$, then find $a$. Usually 2 answers.',
     'Example: $\\nabla f = \\langle 3, 4\\rangle$, rate 3 gives $\\langle 1, 0\\rangle$ and $\\left\\langle -\\tfrac{7}{25},\\ \\tfrac{24}{25}\\right\\rangle$'
+  ]},
+  {topic: '3.3 Tangent lines and planes', items: [
+    'Write it as $F(x,y,z) = $ constant.',
+    '!!1. <b>Find the partial derivatives first:</b> $$\\nabla F = \\langle F_x,\\ F_y,\\ F_z \\rangle$$',
+    '2. Plug in the point. The three numbers you get are $A$, $B$, $C$.',
+    '!r3. Put them into the plane formula: $$A(x-a) + B(y-b) + C(z-c) = 0$$',
+    '<b>$A, B, C$</b> (capitals) = the partials at the point. <b>$a, b, c$</b> (lowercase) = the point itself. $x, y, z$ stay as letters.',
+    'Tangent <b>line</b> (2D curve): same steps, just drop the $z$ part. $$A(x-a) + B(y-b) = 0$$',
+    'Example (Sheet 3 Q10c): at $(0,1,2)$ the partials give $A=2,\\ B=2,\\ C=1$. $$2(x-0) + 2(y-1) + 1(z-2) = 0 \;\\Rightarrow\; 2x + 2y + z = 4$$',
+    '!!<b>Check:</b> put the point back into your answer. $0 + 2 + 2 = 4$ ✓'
   ]}
 ];

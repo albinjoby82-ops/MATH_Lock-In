@@ -147,7 +147,16 @@ Write the surface as $F(x,y,z)=\text{constant}$.
 A plane through $(a,b,c)$ with normal $\langle A,B,C\rangle$ is
 $$A(x-a)+B(y-b)+C(z-c)=0$$
 
-**Recipe:** find $\nabla F$, plug in the point to get $A,B,C$, then use the formula.
+**Recipe:**
+
+**1. Find the partial derivatives first.** Differentiate $F$ with respect to each letter in turn, treating the others as constants.
+$$\nabla F=\left\langle \frac{\partial F}{\partial x},\ \frac{\partial F}{\partial y},\ \frac{\partial F}{\partial z}\right\rangle$$
+
+**2. Plug in the point.** The three numbers you get are $A$, $B$, $C$.
+
+**3. Put them into the formula above.**
+
+$A,B,C$ (capitals) = the partial derivatives at the point. $a,b,c$ (lowercase) = the point itself. $x,y,z$ stay as letters.
 
 For a **curve** in 2D it's the same idea with a line:
 $$A(x-a)+B(y-b)=0$$
