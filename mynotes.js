@@ -106,5 +106,10 @@ window.MYNOTES = [
     'Tangent <b>line</b> (2D curve): same steps, just drop the $z$ part. $$A(x-a) + B(y-b) = 0$$',
     'Example (Sheet 3 Q10c): at $(0,1,2)$ the partials give $A=2,\\ B=2,\\ C=1$. $$2(x-0) + 2(y-1) + 1(z-2) = 0 \;\\Rightarrow\; 2x + 2y + z = 4$$',
     '!!<b>Check:</b> put the point back into your answer. $0 + 2 + 2 = 4$ ✓'
+  ]},
+  {topic: '4.1 Critical points and the D test', items: [
+    '!!<b>$f_{xy}$ = differentiate in $x$ first, then in $y$.</b> Take $f_x$ and differentiate it in $y$.',
+    'Example (Sheet 4 Q1d): $f_x = \\dfrac{y}{y+2}$. $y$ is on the top and bottom, so use the quotient rule: $$f_{xy} = \\frac{(1)(y+2) - (y)(1)}{(y+2)^2} = \\frac{2}{(y+2)^2}$$',
+    'Check: $f_{yx}$ (take $f_y$, differentiate in $x$) gives the same answer, because $f_{xy} = f_{yx}$.'
   ]}
 ];
