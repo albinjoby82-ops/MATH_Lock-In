@@ -111,5 +111,11 @@ window.MYNOTES = [
     '!!<b>$f_{xy}$ = differentiate in $x$ first, then in $y$.</b> Take $f_x$ and differentiate it in $y$.',
     'Example (Sheet 4 Q1d): $f_x = \\dfrac{y}{y+2}$. $y$ is on the top and bottom, so use the quotient rule: $$f_{xy} = \\frac{(1)(y+2) - (y)(1)}{(y+2)^2} = \\frac{2}{(y+2)^2}$$',
     'Check: $f_{yx}$ (take $f_y$, differentiate in $x$) gives the same answer, because $f_{xy} = f_{yx}$.'
+,
+    '!!<b>Tricky critical points: mirror-image equations</b> (swap $x$ and $y$ in one and you get the other). Multiply the first by $x$, the second by $y$, then <b>subtract</b>. You get $y^2 = x^2$, so $y = x$ or $y = -x$.',
+    'Example (Sheet 4 Q13): halve both. $$2y - x - xy^2 = 0 \\qquad 2x - y - x^2y = 0$$ $\\times x$ and $\\times y$: $$2xy - x^2 - x^2y^2 = 0 \\qquad 2xy - y^2 - x^2y^2 = 0$$ Subtract: $y^2 - x^2 = 0$.',
+    'Put each case back in. Now it is one letter only. $y = x$: $\;-x^3 + x = 0 \\Rightarrow x = 0,\\ 1,\\ -1$. $\\quad y = -x$: $\;-x^3 - 3x = 0 \\Rightarrow x = 0$ only.',
+    'Points: $(0,0),\\ (1,1),\\ (-1,-1)$',
+    '!r<b>Calculator:</b> it can\'t solve two non-linear equations at once. Get it to one letter first, then <b>Equation → Polynomial → degree 3</b> (ignore complex answers). Check each point with <b>CALC</b>: both equations should give 0.'
   ]}
 ];
