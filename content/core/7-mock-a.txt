@@ -1,4 +1,4 @@
-@@part 7 · Mock exam A
+@@part Mock exam A
 
 @@topic mka-q1 | Mock A · Q1: domain, sketch, limit | Mock exam A · Q1
 @learn
@@ -8,7 +8,7 @@
 
 **Sit it like the real thing:** 2 hours, 6 questions, about **20 minutes each**. No notes, no formula sheet. Leave answers **exact** ($\tfrac{\ln3}{2}$, $-6\pi$), and show all working.
 
-**Then mark it here:** each part below shows the whole question as printed, with the worked solution one step at a time.
+**Then mark it here:** each page is one whole question as printed, with the worked solution of every part underneath.
 
 **This question uses:** Domains, Limits.
 @check $\ln(\text{stuff})$ is on top and $\sqrt{\text{stuff}}$ is on the bottom. What are the two conditions?
@@ -28,10 +28,10 @@ Square root → inside $\ge0$.
 
 Fraction → bottom $\neq0$.
 @s Combine the root and the fraction
-"$\ge0$" and "$\neq0$" together means "$>0$":
+“$\ge0$” and “$\neq0$” together means “$>0$”:
 $$9-x^2-y^2>0\ \Longleftrightarrow\ x^2+y^2<9$$
 @s Put both conditions together
-Both must be true at the same time, so join them with "and".
+Both must be true at the same time, so join them with “and”.
 @a $\text{dom}(f)=\{(x,y)\in\mathbb{R}^2\mid x+y>0\ \text{and}\ x^2+y^2<9\}$
 
 @q Mock A · Q1(b)

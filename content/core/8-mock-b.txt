@@ -1,4 +1,4 @@
-@@part 8 · Mock exam B
+@@part Mock exam B
 
 @@topic mkb-q1 | Mock B · Q1: domain, limits, continuity | Mock exam B · Q1
 @learn
@@ -139,7 +139,7 @@ $$w_r^2+w_s^2=e^{2r}\left[(\cos^2\!s+\sin^2\!s)\,w_x^2+(\sin^2\!s+\cos^2\!s)\,w_
 
 Part (c) uses the two exam words from the topic list. **Learn the formula**, it is not given:
 $$L(x,y)=f(a,b)+f_x(a,b)\,(x-a)+f_y(a,b)\,(y-b)$$
-"Standard linear approximation" just means: use $f(x,y)\approx L(x,y)$ near $(a,b)$.
+“Standard linear approximation” just means: use $f(x,y)\approx L(x,y)$ near $(a,b)$.
 @check What three numbers do you need to write down $L(x,y)$ at $(a,b)$?
 @checka $f(a,b)$, $f_x(a,b)$ and $f_y(a,b)$.
 

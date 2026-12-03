@@ -1,8 +1,8 @@
-@@part 9 · Mock exam C
+@@part Mock exam C
 
 @@topic mkc-q1 | Mock C · Q1: domain, sketch, limit, continuity | Mock exam C · Q1
 @learn
-**Mock exam C** covers what A and B did not: a ring-shaped domain, continuity in space, the quotient rule, "find the points where $z_x=z_y=0$", a $2\times2$ Jacobian, estimating a number, a second derivatives test with three critical points, one constraint, and an initial value problem with $\cos$.
+**Mock exam C** covers what A and B did not: a ring-shaped domain, continuity in space, the quotient rule, “find the points where $z_x=z_y=0$”, a $2\times2$ Jacobian, estimating a number, a second derivatives test with three critical points, one constraint, and an initial value problem with $\cos$.
 
 {{pdf:mocks/mock-exam-c.pdf|Open Mock exam C as a PDF (print it or keep it beside you)}}
 
@@ -10,9 +10,9 @@
 
 **This question uses:** Domains, Limits, Continuity.
 
-**Solid or dashed?** "$\ge$" or "$\le$" → the edge is included → **solid**. "$>$" or "$<$" → the edge is not included → **dashed**.
+**Solid or dashed?** “$\ge$” or “$\le$” → the edge is included → **solid**. “$>$” or “$<$” → the edge is not included → **dashed**.
 @check Where is a function made of roots, $\ln$ and fractions continuous?
-@checka Everywhere it is defined. So "where is it continuous?" is the same job as "find the domain".
+@checka Everywhere it is defined. So “where is it continuous?” is the same job as “find the domain”.
 @stem
 Denote the natural logarithm by $\ln$ and consider the function
 $$f(x,y)=\sqrt{x^2+y^2-1}+\ln\!\left(9-x^2-y^2\right).$$
@@ -28,7 +28,7 @@ $\ln$ → inside $>0$: $\ 9-x^2-y^2>0\ \Longleftrightarrow\ x^2+y^2<9$.
 @s Put both conditions together
 Both must be true at the same time:
 $$1\le x^2+y^2<9$$
-@a $\text{dom}(f)=\{(x,y)\in\mathbb{R}^2\mid 1\le x^2+y^2<9\}$ (the same as "$x^2+y^2\ge1$ and $x^2+y^2<9$").
+@a $\text{dom}(f)=\{(x,y)\in\mathbb{R}^2\mid 1\le x^2+y^2<9\}$ (the same as “$x^2+y^2\ge1$ and $x^2+y^2<9$”).
 
 @q Mock C · Q1(b)
 Make a sketch of the domain you found in part (a).
@@ -132,9 +132,9 @@ $$w_r=(1)(2)+(5)(2)=12\qquad w_s=(1)(4)+(5)(1)=9$$
 
 Four short recipes. Two things to remember:
 
-**"Find the points where $z_x=z_y=0$"** (Sheet 2, Q7 and Q8): a fraction is zero when its **top** is zero. Set both tops to zero, then put what you get back into the **original equation**.
+**“Find the points where $z_x=z_y=0$”** (Sheet 2, Q7 and Q8): a fraction is zero when its **top** is zero. Set both tops to zero, then put what you get back into the **original equation**.
 
-**"Use linear approximation to find an approximate value of..."**: you choose the function and a nearby easy point yourself.
+**“Use linear approximation to find an approximate value of...”**: you choose the function and a nearby easy point yourself.
 $$f(a+\Delta x,\ b+\Delta y)\approx f(a,b)+f_x(a,b)\,\Delta x+f_y(a,b)\,\Delta y$$
 @check Percentage error shortcut for $Q=\dfrac{k}{\sqrt{ab}}$?
 @checka $Q=k\,a^{-1/2}b^{-1/2}$, so $\%Q\approx-\tfrac12(\%a)-\tfrac12(\%b)$.

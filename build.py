@@ -50,6 +50,7 @@ FIGS = {
  'halfdiskdiag': svg('<path d="M44.64,44.64 A50,50 0 0,1 115.36,115.36 Z" class="in"/>'+AX+'<path d="M44.64,44.64 A50,50 0 0,1 115.36,115.36" class="out"/><line x1="18" y1="18" x2="142" y2="142" class="out"/><text x="133" y="94" class="lb">3</text><text x="94" y="152" class="lb">y = −x</text>', 'Shaded = domain: the half of the disk above the line y = −x. Dashed edges NOT included.'),
  'twodiags': svg('<rect x="10" y="10" width="140" height="140" class="in"/>'+AX+'<line x1="10" y1="150" x2="150" y2="10" class="out"/><line x1="10" y1="10" x2="150" y2="150" class="out"/><text x="96" y="24" class="lb">y = x</text><text x="92" y="142" class="lb">y = −x</text>', 'Shaded = domain. The two dashed lines are removed.'),
  'annulus': svg('<circle cx="80" cy="80" r="60" class="in"/><circle cx="80" cy="80" r="20" fill="#fff"/>'+AX+'<circle cx="80" cy="80" r="60" class="out"/><circle cx="80" cy="80" r="20" class="edge"/><text x="103" y="93" class="lb">1</text><text x="143" y="93" class="lb">3</text>', 'Shaded = domain: the ring. Inner circle solid (included), outer circle dashed (NOT included).'),
+ 'halfdisksolid': svg('<path d="M80,30 A50,50 0 0,1 80,130 Z" class="in"/>'+AX+'<path d="M80,30 A50,50 0 0,1 80,130" class="out"/><line x1="80" y1="30" x2="80" y2="130" class="edge"/><circle cx="80" cy="30" r="3" class="hole"/><circle cx="80" cy="130" r="3" class="hole"/><text x="133" y="94" class="lb">2</text>', 'Shaded = domain. Solid straight edge included, dashed arc NOT included.'),
  'halfdiskup': svg('<path d="M30,80 A50,50 0 0,1 130,80 Z" class="in"/>'+AX+'<path d="M30,80 A50,50 0 0,1 130,80" class="out"/><line x1="30" y1="80" x2="130" y2="80" class="out"/><text x="133" y="94" class="lb">3</text><text x="14" y="94" class="lb">−3</text>', 'Shaded = domain: top half of the disk. Dashed edges NOT included.'),
 }
 
@@ -91,7 +92,9 @@ def parse(folder):
         elif kind == 'q': q['q'] = fmt(text)
         elif kind == 's': q['steps'].append({'t': html.escape(arg, quote=False), 'b': fmt(text)})
         elif kind == 'a': q['a'] = fmt(arg + ('\n' + text if text.strip() else ''))
-    for f in sorted(glob.glob(os.path.join(here, 'content', folder, '*.txt'))):
+    def order(f):
+        m = re.match(r'(\d+)', os.path.basename(f)); return (int(m.group(1)) if m else 0, f)
+    for f in sorted(glob.glob(os.path.join(here, 'content', folder, '*.txt')), key=order):
         for line in open(f, encoding='utf-8').read().split('\n'):
             if line.startswith('@@part '):
                 flush(); parts.append({'title': line[7:].strip(), 'topics': []})
@@ -169,12 +172,32 @@ n_core_hw = sum(1 for r in core_refs if r.startswith('Sheet'))
 assert n_off + n_core_hw + n_skip == n_full, (n_off, n_core_hw, n_skip, n_full)
 print('off the exam path', n_off)
 # Mock exams (topic ids mk*): full papers written in the sample exam's style. They have no
-# "similar question", and every part shows the whole exam question as printed.
+# "similar question". On the site each mock topic is ONE page: the shared opening of the
+# question (t['stemh']), then every part in order, each with its own worked solution.
 def is_mock(t): return t['id'].startswith('mk')
+# Quick start (topic ids qs-*): a recap page per exam-path topic (qs-domains recaps c-domains),
+# one or two exam-level questions each. Same page layout as a mock question, no similar questions.
+def is_quick(t): return t['id'].startswith('qs-')
+def quick_topic(t, num_of):
+    src = 'c-' + t['id'][3:]; assert src in num_of, src
+    t['quick'] = True; t['of'] = src; t['tnum'] = num_of[src]
+    for k, q in enumerate(t['qs']):
+        q['lbl'] = f'Question {k + 1}' if len(t['qs']) > 1 else 'Question'
+def mock_topic(t, stem):
+    for k, q in enumerate(t['qs']):
+        m = re.search(r'Q\d+(\(\w\))$', q['ref']); l = m.group(1) if m else ''
+        txt = q['q'].strip(); assert txt.startswith('<p>'), q['ref']
+        if l: txt = txt.replace('<p>', f'<p><span class="pl">{l}</span> ', 1)
+        # a merged part like "(d) ... (e) ..." carries its own labels in the text: bold those
+        else: txt = re.sub(r'((?<=<p>)|(?<=[.?] ))(\([a-e]\))', r'<span class="pl">\2</span>', txt)
+        q['lbl'] = l or re.sub(r'^.*Q\d+', '', q['ref'])
+        q['q'] = txt
+    t['mock'] = True
+    t['stemh'] = stem   # the shared opening of the question ('' if the parts are unrelated)
 sims, sim_stems = parse_sim(); used = set()
 for p in data['core']:
     for t in p['topics']:
-        if is_mock(t): continue
+        if is_mock(t) or is_quick(t): continue
         for qq in t['qs']:
             sm = sims.get(qq['id'])
             assert sm and sm['q'] and sm['steps'] and sm['a'], 'no similar question for ' + qq['id']
@@ -196,12 +219,12 @@ def whole(stem, qs):
         out.append(stem + f'<div class="qparts">{parts}</div>')
     return out
 stemmed = set()
+num_of = {t['id']: f'{pi + 1}.{ti + 1}' for pi, p in enumerate(data['core']) for ti, t in enumerate(p['topics'])}
 for p in data['core']:
     for t in p['topics']:
         stem = t.pop('stem')
-        if is_mock(t):
-            for q, w in zip(t['qs'], whole(stem, t['qs'])): q['q'] = w
-            continue
+        if is_mock(t): mock_topic(t, stem); continue
+        if is_quick(t): quick_topic(t, num_of); continue
         if not stem: continue
         assert t['id'] in sim_stems, 'no @simstem for ' + t['id']
         qs = t['qs']
@@ -225,7 +248,11 @@ exam_qs = {q['id']: q for p in data['core'] for t in p['topics'] for q in t['qs'
 assert set(exam_qs) == set(EXAM_IN_TOPIC), set(exam_qs) ^ set(EXAM_IN_TOPIC)
 for qid, tid in EXAM_IN_TOPIC.items():
     core_topics[tid]['qs'].append(exam_qs[qid])
-data = {'core': data['core'], 'off': off}
+# Site order: parts 1 to 6, then Quick start (a recap to do before the mocks), then the mock exams.
+core = data['core']
+core = [p for p in core if not is_quick(p['topics'][0])][:6] + [p for p in core if is_quick(p['topics'][0])] + [p for p in core if is_mock(p['topics'][0])]
+assert len(core) == len(data['core'])
+data = {'core': core, 'off': off}
 open(os.path.join(here, 'data.js'), 'w', encoding='utf-8').write('window.DATA=' + json.dumps(data, ensure_ascii=False) + ';\n')
 for k, v in data.items():
     print(k, 'topics', sum(len(p['topics']) for p in v), 'questions', sum(len(t['qs']) for p in v for t in p['topics']))

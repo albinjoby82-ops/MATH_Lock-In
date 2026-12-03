@@ -180,11 +180,53 @@ details.notes .body{padding:2px 0 14px}
 a.pdfl{display:inline-block;border:1px solid var(--acc);color:var(--acc);background:#fff;padding:5px 14px;text-decoration:none;font-weight:700}
 a.pdfl:hover{background:#eef3fd}
 .xq .lk a.pdfl{font-weight:400;padding:0 8px;font-size:16px}
-.mk{display:flex;align-items:stretch;border:1px solid var(--rule);margin-bottom:10px;font-size:14.5px}
-.mk span{padding:6px 8px;flex:1.5;white-space:nowrap}
-.mk button{flex:1;padding:6px 4px;border-left:1px solid var(--rule);font-weight:700}
-.mk button:hover{background:var(--tint)}
-.mk button.on{background:var(--acc);color:#fff}
+
+/* ---------- quick start and mock exams: collapsible groups in the contents ---------- */
+.grps{margin-bottom:18px}
+.grp{display:flex;align-items:baseline;gap:8px;width:100%;text-align:left;font-weight:700;color:var(--c);border:1px solid var(--c);padding:6px 9px;margin-top:6px;background:#fff;font-size:15.5px}
+.grp:hover,.grp.open{background:var(--ct)}
+.grp .car{width:.9em;font-weight:400}
+.grp .gt{flex:1}
+.grp .gp{font-weight:400;font-size:14px;color:var(--mute);white-space:nowrap}
+.grpb{border:1px solid var(--c);border-top:0;padding:5px 0 8px 4px}
+.grpb .qlink .num{min-width:2.7em;padding-left:.5em;color:var(--c)}
+.grpb .qlink.on .num{color:#fff}
+.grpb a.pdfl{display:block;margin:7px 8px 0 6px;padding:3px 10px;font-size:14.5px;font-weight:400;text-align:center;border-color:var(--c);color:var(--c)}
+.grpb a.pdfl:hover{background:var(--ct)}
+
+/* ---------- one page per whole question (mock exams) or per topic (quick start) ---------- */
+.qbar{display:grid;gap:6px;background:#fff;padding:8px 0 7px;border-bottom:1px solid var(--hair);margin-top:4px;font-size:15.5px}
+.qbar.stick{position:sticky;top:0;z-index:3}
+.qbar .qr{display:flex;flex-wrap:wrap;align-items:center;gap:5px 6px}
+.qbar .lab{color:var(--mute);min-width:5.4em}
+.qbar button{border:1px solid var(--c);color:var(--c);padding:1px 10px;background:#fff;min-width:2.9em;text-align:center}
+.qbar button:hover{background:var(--ct)}
+.qbar button.pc{border-color:#bbb;color:var(--ink)}
+.qbar button.pc:hover{border-color:var(--c)}
+.qbar button.done{border-color:var(--ok);color:var(--ok)}
+.qbar button.again{border-color:var(--warn);color:var(--warn)}
+.qbar button.on,.qbar button.on.done,.qbar button.on.again{background:var(--c);border-color:var(--c);color:#fff}
+.qbar a.pdfl{margin-left:auto;padding:1px 10px;font-weight:400;font-size:15px;border-color:var(--c);color:var(--c)}
+.qbar a.pdfl:hover{background:var(--ct)}
+.pgp h2{margin-top:20px}
+.qpart p{margin:2px 0}
+.sh{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:21px;font-weight:700;color:var(--c);border-bottom:1px solid var(--c);padding-bottom:5px;margin:32px 0 0}
+.sh .b{font-size:15.5px;font-weight:400;color:var(--ink)}
+.psec{border:1px solid var(--hair);border-left:3px solid var(--c);padding:12px 18px 14px;margin-top:16px;scroll-margin-top:100px}
+.psec.done{border-left-color:var(--ok)}.psec.again{border-left-color:var(--warn)}
+.psec .ph{display:flex;gap:12px;align-items:flex-start}
+.psec .pq{flex:1;min-width:0;font-size:20px}
+.psec .pq p{margin:2px 0}
+.psec .pl{font-weight:700;color:var(--c)}
+.psec .pm{font-size:15px;white-space:nowrap;font-weight:700}
+.psec.done .pm{color:var(--ok)}.psec.again .pm{color:var(--warn)}.psec.skip .pm{color:#b3261e}
+.psec .sol{margin-top:12px;border-top:1px solid var(--hair)}
+.psec .row{margin-top:14px}
+.psec .ans{margin-top:16px}
+.row.wq{border-top:1px solid var(--hair);padding-top:18px;margin-top:28px}
+.recipe{border-left:3px solid var(--acc);background:#f3f6fd;padding:10px 18px 12px;margin:6px 0 8px}
+.recipe .h{font-weight:700;color:var(--acc)}
+.recipe .lk{display:inline-block;margin-top:6px;color:var(--acc);text-decoration:underline;text-underline-offset:3px}
 
 #menu{display:none}
 @media (max-width:860px){
@@ -196,6 +238,12 @@ a.pdfl:hover{background:#eef3fd}
   h2{font-size:25px}
   .head{font-size:14px}.head .sc{display:none}
   .step{grid-template-columns:1.8em 1fr}
+  .qbar{gap:5px;padding:6px 0 5px}
+  .qbar .lab,.qbar .w{display:none}
+  .qbar button{padding:1px 7px;min-width:2.5em}
+  .qbar a.pdfl{padding:1px 8px}
+  .psec{padding:10px 12px 12px;scroll-margin-top:84px}
+  .sh{font-size:19px}
 }
 </style>
 </head>
@@ -209,7 +257,7 @@ a.pdfl:hover{background:#eef3fd}
 </div>
 <button class="nbtn" id="nbtn">✎ Notes</button>
 <div class="npanel" id="npanel"></div>
-<script src="data.js?v=39d8777e"></script>
+<script src="data.js?v=bdbb4468"></script>
 <script src="mynotes.js?v=19"></script>
 <script>
 (function(){
@@ -218,11 +266,14 @@ try{mode=localStorage.getItem(KEY+'-mode')||'core'}catch(e){}
 if(!window.DATA[mode])mode='core';
 function strip(s){return s.replace(/^\d+\s*·\s*/,'')}
 // flatten every question into one numbered list: part.topic.question
+// Quick start topics and mock exam questions are ONE page each (x.pg): all their questions / parts on the same page
 function load(){
   D=window.DATA[mode];list=[];
-  D.forEach(function(p,pi){p.topics.forEach(function(t,ti){t.qs.forEach(function(q,qi){
-    list.push({p:p,t:t,q:q,pi:pi+1,ti:ti+1,qi:qi+1,num:(pi+1)+'.'+(ti+1)+'.'+(qi+1),first:qi===0});
-  })})});
+  D.forEach(function(p,pi){p.topics.forEach(function(t,ti){
+    if(t.mock||t.quick){list.push({p:p,t:t,q:t.qs[0],pg:true,pi:pi+1,ti:ti+1,qi:1,num:(pi+1)+'.'+(ti+1),first:true});return}
+    t.qs.forEach(function(q,qi){
+      list.push({p:p,t:t,q:q,pi:pi+1,ti:ti+1,qi:qi+1,num:(pi+1)+'.'+(ti+1)+'.'+(qi+1),first:qi===0});
+    })})});
 }
 load();
 try{st=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
@@ -230,6 +281,7 @@ function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
 var notes={};try{notes=JSON.parse(localStorage.getItem(KEY+'-notes'))||{}}catch(e){}
 function saveNotes(){try{localStorage.setItem(KEY+'-notes',JSON.stringify(notes))}catch(e){}}
 var cur=0, shown=0, sim=false, page=location.hash==='#exam'?'info':'q';
+var msh={}, mfocus=null;   // one-page questions: steps shown per part, and what to scroll to after a redraw
 // Official exam info (MATH20290, Autumn 2026-27). Exam: Sat 5 Dec 2026, 13:00 Dublin time (GMT in winter).
 var EXAM=Date.UTC(2026,11,5,13,0);
 function countdown(full){var ms=EXAM-Date.now();if(ms<=0)return full?'The exam has started or is over.':'done';
@@ -243,7 +295,7 @@ var XQ=[
   ['Q4','Directional derivatives, gradients',['c-gradient','c-directions','x-q4','mka-q4','mkb-q4','mkc-q4']],
   ['Q5','Tangent planes to level surfaces, finding critical points, classifying critical points (leading principal minors test, second derivatives test)',['c-tangent','c-critical','c-critical3','x-q5','mka-q5','mkb-q5','mkc-q5']],
   ['Q6','Lagrange multipliers; second order linear ODEs and IVPs with constant coefficients',['c-lagrange','c-homog','c-undet','x-q6','mka-q6','mkb-q6','mkc-q6']]];
-// Three mock exams (parts 7 to 9 of the exam path): [letter, first topic id, what it covers]
+// Three mock exams: [letter, first topic id, what it covers]
 var MOCKS=[['A','mka-q1','Closest to the sample exam: the same question types with new numbers.'],
   ['B','mkb-q1','The other problem sheet types: a 0/0 limit, a limit that does not exist, a hence-show identity, a linearization, direction problems, a saddle point, two real constraints, an initial value problem.'],
   ['C','mkc-q1','What A and B leave out: a ring domain, continuity in space, the quotient rule, where both partial derivatives are zero, a 2 by 2 Jacobian, estimating a number, three critical points, one constraint, an initial value problem with cos.']];
@@ -252,56 +304,108 @@ function goTopic(id){if(mode!=='core'){mode='core';try{localStorage.setItem(KEY+
 var XSKIP=[['§4.3','Taylor series and polynomials in several variables'],['§5.4','Inverse functions'],['§7.3','The bordered Hessian test'],['§8.3','First order ODEs and IVPs (taken off this site)'],['§8.4.3','Variation of parameters (taken off this site)'],['§8.6','n-th order linear ODEs (taken off this site)']];
 function showInfo(){page='info';try{history.replaceState(null,'','#exam')}catch(e){}document.getElementById('nav').classList.remove('open');render();window.scrollTo(0,0)}
 function hideInfo(){page='q';try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
-function restore(){cur=0;try{var h=localStorage.getItem(KEY+'-at-'+mode),k=+localStorage.getItem(KEY+'-ati-'+mode);if(list[k]&&list[k].q.id===h){cur=k;return}for(var i=0;i<list.length;i++)if(list[i].q.id===h){cur=i;break}}catch(e){}}
+// a list entry is one question, or (x.pg) a whole page of questions / parts
+function partsOf(x){return x.pg?x.t.qs:[x.q]}
+function stOf(x){var a=partsOf(x).map(function(q){return st[q.id]||''});
+  if(a.every(function(v){return v==='done'}))return 'done';
+  if(a.every(function(v){return v==='skip'}))return 'skip';
+  return a.indexOf('again')>=0?'again':''}
+function setAll(x,v){partsOf(x).forEach(function(q){if(v)st[q.id]=v;else delete st[q.id]});save()}
+function toggleEntry(x,v){setAll(x,stOf(x)===v?'':v);render()}
+// Quick start and the mock exams are collapsible groups at the top of the contents
+function grpKey(p){var t=p.topics[0];return t.mock?t.id.charAt(2).toUpperCase():t.quick?'QS':''}
+function pdfOf(p){var k=grpKey(p);return k==='QS'?'mocks/quick-start.pdf':'mocks/mock-exam-'+k.toLowerCase()+'.pdf'}
+var gopen={};try{gopen=JSON.parse(localStorage.getItem(KEY+'-gopen'))||{}}catch(e){}
+function saveG(){try{localStorage.setItem(KEY+'-gopen',JSON.stringify(gopen))}catch(e){}}
+function openCur(){var x=list[cur];if(x&&x.pg){var k=grpKey(x.p);if(!gopen[k]){gopen[k]=true;saveG()}}}
+function restore(){cur=0;try{var h=localStorage.getItem(KEY+'-at-'+mode),k=+localStorage.getItem(KEY+'-ati-'+mode);
+  var has=function(x){return partsOf(x).some(function(q){return q.id===h})};
+  if(list[k]&&has(list[k])){cur=k;return}for(var i=0;i<list.length;i++)if(has(list[i])){cur=i;break}}catch(e){}}
 restore();
 function el(tag,cls,html){var e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e}
 function math(node){if(window.renderMathInElement)renderMathInElement(node,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false})}
-function short(ref){if(ref.indexOf('Sample exam · ')===0)return 'Exam '+ref.slice(14);if(/^Mock [ABC] · /.test(ref))return ref.slice(9);if(ref.indexOf('Exam style · ')===0)return 'Exam-style '+ref.slice(13);return ref.replace(/^(Sheet \d+|Sample exam) · /,'').replace(/^Sheet (\d+)$/,'Sheet $1')}
+function short(ref){if(ref.indexOf('Sample exam · ')===0)return 'Exam '+ref.slice(14);if(ref.indexOf('Exam style · ')===0)return 'Exam-style '+ref.slice(13);return ref.replace(/^(Sheet \d+|Sample exam) · /,'').replace(/^Sheet (\d+)$/,'Sheet $1')}
 function sheet(ref){var m=ref.match(/^Sheet (\d+)/);return m?'S'+m[1]+' ':''}
-function mark(id){return st[id]==='again'?'↺':''}
+function tshort(t){return t.quick?t.title:t.title.replace(/^.*?:\s*/,'')}
+function tnum(x){return x.t.quick?x.t.tnum:'Q'+x.ti}
 function toggleSkip(id){if(st[id]==='skip')delete st[id];else st[id]='skip';save();render()}
-function toggleDone(id){if(st[id]==='done')delete st[id];else st[id]='done';save();render()}
-function toggleSim(){if(!list[cur].q.sim)return;sim=!sim;shown=0;render();window.scrollTo(0,0)}
-function go(i){if(page==='info')hideInfo();cur=Math.max(0,Math.min(list.length-1,i));shown=0;sim=false;document.getElementById('nav').classList.remove('open');render();window.scrollTo(0,0)}
+function toggleSim(){if(list[cur].pg||!list[cur].q.sim)return;sim=!sim;shown=0;render();window.scrollTo(0,0)}
+function go(i){if(page==='info')hideInfo();cur=Math.max(0,Math.min(list.length-1,i));shown=0;sim=false;msh={};mfocus=null;openCur();document.getElementById('nav').classList.remove('open');render();window.scrollTo(0,0)}
+function jump(id){var e=document.getElementById(id);if(e&&e.scrollIntoView)e.scrollIntoView({block:'start',behavior:'smooth'})}
 
-function nav(){
+function nav(stay){
   var n=document.getElementById('nav');var keep=n.scrollTop;n.innerHTML='';
-  var ids={},done=0;list.forEach(function(x){if(!ids[x.q.id]){ids[x.q.id]=1;if(st[x.q.id]==='done')done++}});var total=Object.keys(ids).length;
+  var ids={},done=0;list.forEach(function(x){partsOf(x).forEach(function(q){if(!ids[q.id]){ids[q.id]=1;if(st[q.id]==='done')done++}})});var total=Object.keys(ids).length;
   n.appendChild(el('h1','','MATH Lock-In'));
   n.appendChild(el('div','sub sc','math20290 · multivariable calculus'));
   var xb=el('button','xbtn'+(page==='info'?' on':''),'<span>Exam info · Sat 5 Dec, 13:00</span><span class="cd">'+countdown(false)+'</span>');
   xb.onclick=function(){page==='info'?(hideInfo(),render()):showInfo()};n.appendChild(xb);
-  var mk=el('div','mk','<span>Mock exams</span>');
-  MOCKS.forEach(function(m){var on=page==='q'&&mode==='core'&&list[cur]&&list[cur].t.id.slice(0,3)===m[1].slice(0,3);
-    var b=el('button',on?'on':'',m[0]);b.title='Mock exam '+m[0];b.onclick=function(){goTopic(m[1])};mk.appendChild(b)});
-  n.appendChild(mk);
+  // collapsible groups: Quick start, then Mock exam A, B, C. Tap a banner to open or close it.
+  n.appendChild(el('div','toc-h sc','quick start and mock exams'));
+  var gs=el('div','grps');
+  window.DATA.core.forEach(function(p,pi){var k=grpKey(p);if(!k)return;
+    var ci=pi%6+1,open=!!gopen[k];
+    var nd=p.topics.filter(function(t){return t.qs.every(function(q){return st[q.id]==='done'})}).length;
+    var h=el('button','grp c'+ci+(open?' open':''),'<span class="car">'+(open?'▾':'▸')+'</span><span class="gt">'+strip(p.title)+'</span><span class="gp">'+nd+' / '+p.topics.length+(nd===p.topics.length?' ✓':'')+'</span>');
+    h.setAttribute('aria-expanded',open?'true':'false');
+    h.onclick=function(){gopen[k]=!open;saveG();nav(true)};gs.appendChild(h);
+    if(!open)return;
+    var bx=el('div','grpb c'+ci);
+    p.topics.forEach(function(t,ti){
+      var x={t:t,ti:ti+1,pg:true,q:t.qs[0]},s=stOf(x),on=page==='q'&&mode==='core'&&list[cur]&&list[cur].t===t;
+      var b=el('button','qlink'+(on?' on':'')+(s?' '+s:''),'<span class="num">'+tnum(x)+'</span><span class="r">'+tshort(t)+'</span>'+(notes[t.id]?'<span class="nt" title="You wrote a note">✎</span>':'')+'<span class="m">'+(s==='again'?'↺':'')+'</span><span class="tk" title="Mark as got it (click again to clear)">✓</span><span class="xk" title="Mark as not studied (click again to clear)">✗</span>');
+      b.onclick=function(ev){var c=ev.target.classList;if(c.contains('xk')){ev.stopPropagation();toggleEntry(x,'skip');return}if(c.contains('tk')){ev.stopPropagation();toggleEntry(x,'done');return}goTopic(t.id)};
+      bx.appendChild(b)});
+    var a=el('a','pdfl',(k==='QS'?'Quick start':'Paper')+' (PDF)');a.href=pdfOf(p);a.target='_blank';a.rel='noopener';bx.appendChild(a);
+    gs.appendChild(bx)});
+  n.appendChild(gs);
   var ms=el('div','mode');
   [['core','Exam path'],['off','Off the exam path']].forEach(function(m){
     var b=el('button',mode===m[0]?'on':'',m[1]);
-    b.onclick=function(){if(mode===m[0]&&page==='q')return;if(page==='info')hideInfo();mode=m[0];sim=false;try{localStorage.setItem(KEY+'-mode',mode)}catch(e){}load();restore();shown=0;render();window.scrollTo(0,0)};
+    b.onclick=function(){if(mode===m[0]&&page==='q')return;if(page==='info')hideInfo();mode=m[0];sim=false;msh={};try{localStorage.setItem(KEY+'-mode',mode)}catch(e){}load();restore();shown=0;render();window.scrollTo(0,0)};
     ms.appendChild(b)});
   n.appendChild(ms);
   n.appendChild(el('div','prog','<span>'+done+' / '+total+'</span><span class="bar"><i style="width:'+(100*done/total)+'%"></i></span>'));
   n.appendChild(el('div','toc-h sc','contents'));
   var lastP=null,lastT=null;
   list.forEach(function(x,i){
+    if(x.pg)return;   // Quick start and the mocks live in the groups at the top
     if(x.p!==lastP){lastP=x.p;n.appendChild(el('div','part c'+((x.pi-1)%6+1),'<span class="num">'+x.pi+'</span><span>'+strip(x.p.title)+'</span>'))}
     if(x.t!==lastT){lastT=x.t;n.appendChild(el('div','topic c'+((x.pi-1)%6+1),'<span class="num">'+x.pi+'.'+x.ti+'</span><span>'+x.t.title+'</span>'))}
-    var b=el('button','qlink c'+((x.pi-1)%6+1)+(/^(Sample exam|Mock [ABC])/.test(x.q.ref)?' ex':'')+' '+(page==='q'&&i===cur?' on':'')+(st[x.q.id]?' '+st[x.q.id]:''),'<span class="num">'+x.num+'</span><span class="r">'+short(x.q.ref)+'</span>'+(notes[x.q.id]?'<span class="nt" title="You wrote a note">✎</span>':'')+'<span class="m">'+mark(x.q.id)+'</span><span class="tk" title="Mark as got it (click again to clear)">✓</span><span class="xk" title="Mark as not studied (click again to clear)">✗</span>');
-    b.onclick=function(ev){var c=ev.target.classList;if(c.contains('xk')){ev.stopPropagation();toggleSkip(x.q.id);return}if(c.contains('tk')){ev.stopPropagation();toggleDone(x.q.id);return}go(i)};
+    var b=el('button','qlink c'+((x.pi-1)%6+1)+(x.q.ref.indexOf('Sample exam')===0?' ex':'')+' '+(page==='q'&&i===cur?' on':'')+(st[x.q.id]?' '+st[x.q.id]:''),'<span class="num">'+x.num+'</span><span class="r">'+short(x.q.ref)+'</span>'+(notes[x.q.id]?'<span class="nt" title="You wrote a note">✎</span>':'')+'<span class="m">'+(st[x.q.id]==='again'?'↺':'')+'</span><span class="tk" title="Mark as got it (click again to clear)">✓</span><span class="xk" title="Mark as not studied (click again to clear)">✗</span>');
+    b.onclick=function(ev){var c=ev.target.classList;if(c.contains('xk')){ev.stopPropagation();toggleEntry(x,'skip');return}if(c.contains('tk')){ev.stopPropagation();toggleEntry(x,'done');return}go(i)};
     n.appendChild(b);
   });
-  if(mode==='core')n.appendChild(el('div','cut','<i>Matched to the official exam topics</i> (see Exam info). Not on the final, so taken off the site: first order ODEs, variation of parameters, 3rd/4th order ODEs. More practice is in <b>Off the exam path</b>. Parts 7 to 9 are three full mock exams with worked solutions.'));
+  if(mode==='core')n.appendChild(el('div','cut','<i>Matched to the official exam topics</i> (see Exam info). Not on the final, so taken off the site: first order ODEs, variation of parameters, 3rd/4th order ODEs. More practice is in <b>Off the exam path</b>. Quick start and the three mock exams are at the top of the contents.'));
   else n.appendChild(el('div','cut','<i>Only if you have time.</i> Finish the exam path first. This is extra practice on the same exam topics, by chapter. Level curves are last: they are not named on the exam sheet.'));
   n.scrollTop=keep;
   var on=n.querySelector('.qlink.on');
-  if(on){var r=on.getBoundingClientRect(),nr=n.getBoundingClientRect();if(r.top<nr.top+40||r.bottom>nr.bottom-20)n.scrollTop+=r.top-nr.top-nr.height/3}
+  if(on&&!stay){var r=on.getBoundingClientRect(),nr=n.getBoundingClientRect();if(r.top<nr.top+40||r.bottom>nr.bottom-20)n.scrollTop+=r.top-nr.top-nr.height/3}
 }
+
+function plbl(i){var y=list[i];
+  if(y.pg)return '<span>'+strip(y.p.title)+' · '+tnum(y)+'</span><small>'+tshort(y.t)+'</small>';
+  return '<span>'+y.num+' · '+y.t.title+'</span><small>'+short(y.q.ref)+'</small>'}
+function pager(v){
+  var pg=el('div','pager');
+  var pv=el('button','pv'+(cur>0?' c'+((list[cur-1].pi-1)%6+1):''),cur>0?'<small>← Previous</small>'+plbl(cur-1):'');pv.disabled=cur===0;pv.onclick=function(){go(cur-1)};pg.appendChild(pv);
+  var nx=el('button','nx'+(cur<list.length-1?' c'+((list[cur+1].pi-1)%6+1):''),cur<list.length-1?'<small>Next →</small>'+plbl(cur+1):'');nx.disabled=cur===list.length-1;nx.onclick=function(){go(cur+1)};pg.appendChild(nx);
+  v.appendChild(pg)}
+function noteBox(v,id,label){
+  var nb=el('div','mynotes','<label for="note">✎ '+label+'</label>');
+  var ta=document.createElement('textarea');ta.id='note';ta.rows=3;ta.placeholder='Type anything you want to remember here. It saves by itself.';ta.value=notes[id]||'';
+  function grow(){ta.style.height='auto';ta.style.height=(ta.scrollHeight+2)+'px'}
+  ta.oninput=function(){var had=!!notes[id];if(ta.value.trim())notes[id]=ta.value;else delete notes[id];saveNotes();grow();if(had!==!!notes[id])nav(true)};
+  nb.appendChild(ta);v.appendChild(nb);setTimeout(grow,0)}
+function checkBox(t,db){var c=el('div','check','<span class="h">Check.</span> '+t.check.q.replace(/^<p>|<\/p>$/g,''));
+  var cb=el('button','b','Show answer');var ca=el('div','ca',t.check.a);ca.style.display='none';
+  cb.onclick=function(){ca.style.display='block';cb.style.display='none'};c.appendChild(cb);c.appendChild(ca);db.appendChild(c)}
 
 function render(){
   if(page==='info'){info();return}
   try{localStorage.setItem(KEY+'-at-'+mode,list[cur].q.id);localStorage.setItem(KEY+'-ati-'+mode,cur)}catch(e){}
   nav();
+  if(list[cur].pg){renderPg(list[cur]);return}
   var x=list[cur], t=x.t, o=x.q, q=(sim&&o.sim)?o.sim:o, v=document.getElementById('view');v.innerHTML='';v.className='c'+((x.pi-1)%6+1);
   v.appendChild(el('div','head','<span class="sc">'+x.pi+' · '+strip(x.p.title).toLowerCase()+'</span><span>Problem <b>'+(cur+1)+'</b> of '+list.length+'</span>'));
   v.appendChild(el('h2','','<span class="num">'+x.pi+'.'+x.ti+'</span>'+t.title));
@@ -312,9 +416,7 @@ function render(){
   if(body){
     var d=el('details','notes','<summary>'+(t.learn?'Notes — learn it first':'Method')+'</summary>');
     var db=el('div','body',body);d.appendChild(db);
-    if(t.check){var c=el('div','check','<span class="h">Check.</span> '+t.check.q.replace(/^<p>|<\/p>$/g,''));
-      var cb=el('button','b','Show answer');var ca=el('div','ca',t.check.a);ca.style.display='none';
-      cb.onclick=function(){ca.style.display='block';cb.style.display='none'};c.appendChild(cb);c.appendChild(ca);db.appendChild(c)}
+    if(t.check)checkBox(t,db);
     if(x.first&&!sim)d.open=true;
     v.appendChild(d);
   }
@@ -346,19 +448,85 @@ function render(){
   if(o.sim){var sb=el('button','b simb',sim?'← Back to original':'Similar question ↻');sb.onclick=toggleSim;row.appendChild(sb)}
   v.appendChild(row);
 
-  var nb=el('div','mynotes','<label for="note">✎ My notes on this question</label>');
-  var ta=document.createElement('textarea');ta.id='note';ta.rows=3;ta.placeholder='Type anything you want to remember here. It saves by itself.';ta.value=notes[o.id]||'';
-  function grow(){ta.style.height='auto';ta.style.height=(ta.scrollHeight+2)+'px'}
-  ta.oninput=function(){var had=!!notes[o.id];if(ta.value.trim())notes[o.id]=ta.value;else delete notes[o.id];saveNotes();grow();if(had!==!!notes[o.id])nav()};
-  nb.appendChild(ta);v.appendChild(nb);setTimeout(grow,0);
-  var pg=el('div','pager');
-  function lbl(i){var y=list[i];return '<span>'+y.num+' · '+y.t.title+'</span><small>'+short(y.q.ref)+'</small>'}
-  var pv=el('button','pv'+(cur>0?' c'+((list[cur-1].pi-1)%6+1):''),cur>0?'<small>← Previous</small>'+lbl(cur-1):'');pv.disabled=cur===0;pv.onclick=function(){go(cur-1)};pg.appendChild(pv);
-  var nx=el('button','nx'+(cur<list.length-1?' c'+((list[cur+1].pi-1)%6+1):''),cur<list.length-1?'<small>Next →</small>'+lbl(cur+1):'');nx.disabled=cur===list.length-1;nx.onclick=function(){go(cur+1)};pg.appendChild(nx);
-  v.appendChild(pg);
+  noteBox(v,o.id,'My notes on this question');
+  pager(v);
   v.appendChild(el('div','keys','Space: next step · A: full solution · '+(o.sim?'S: similar question · ':'')+'← / →: previous / next problem · E: exam info'));
   math(v);
   if(shown>0){var last=v.querySelector('.ans')||v.querySelectorAll('.step')[shown-1];if(last&&last.scrollIntoView)last.scrollIntoView({block:'nearest',behavior:'smooth'})}
+}
+
+// One page for a whole mock exam question (all its parts) or a whole Quick start topic (its 1 or 2 questions).
+// Each part has its own solution, opened one step at a time or all at once.
+function renderPg(x){
+  var t=x.t,qs=t.qs,v=document.getElementById('view'),ci=(x.pi-1)%6+1,gk=grpKey(x.p),isQ=!!t.quick;
+  var keepY=window.scrollY,foc=mfocus;mfocus=null;
+  v.innerHTML='';v.className='pgp c'+ci;
+  var sibs=[];list.forEach(function(y,i){if(y.p===x.p)sibs.push(i)});
+  var name=strip(x.p.title),ts=tshort(t);
+  v.appendChild(el('div','head','<span class="sc">'+name.toLowerCase()+'</span><span>'+(isQ?'Topic':'Question')+' <b>'+x.ti+'</b> of '+sibs.length+'</span>'));
+  // bar: every question of this paper (or every Quick start topic), then the parts of this question
+  var bar=el('div','qbar'+(isQ?'':' stick'));
+  var r1=el('div','qr','<span class="lab">'+(isQ?'Quick start':'Mock '+gk)+'</span>');
+  sibs.forEach(function(i){var y=list[i],s=stOf(y),m=s==='done'?' ✓':s==='again'?' ↺':'';
+    var b=el('button',(i===cur?'on':'')+(m?' '+s:''),tnum(y)+m);b.title=y.t.title;b.onclick=function(){go(i)};r1.appendChild(b)});
+  var pa=el('a','pdfl',isQ?'PDF':'<span class="w">Paper (</span>PDF<span class="w">)</span>');pa.href=pdfOf(x.p);pa.target='_blank';pa.rel='noopener';r1.appendChild(pa);
+  bar.appendChild(r1);
+  if(!isQ){var r2=el('div','qr','<span class="lab">Jump to</span>');
+    var bq=el('button','pc','Top');bq.onclick=function(){window.scrollTo({top:0,behavior:'smooth'})};r2.appendChild(bq);
+    qs.forEach(function(q,k){var s=st[q.id]||'',m=s==='done'?' ✓':s==='again'?' ↺':'';
+      var b=el('button','pc'+(m?' '+s:''),q.lbl+m);b.onclick=function(){jump('ps-'+k)};r2.appendChild(b)});
+    bar.appendChild(r2)}
+  v.appendChild(bar);
+  v.appendChild(el('h2','','<span class="num">'+tnum(x)+'</span>'+ts.charAt(0).toUpperCase()+ts.slice(1)));
+  v.appendChild(el('div','src',isQ?'Quick start · read the recipe, try each question on paper, then check it.':name+' · do it on paper first, then check each part below.'));
+  if(t.learn){
+    if(isQ){var rc=el('div','recipe','<div class="h">Recipe</div>'+t.learn);
+      var lk=el('button','lk','Forgot this? Open the full topic '+t.tnum+' →');lk.onclick=function(){goTopic(t.of)};rc.appendChild(lk);v.appendChild(rc)}
+    else{var d=el('details','notes','<summary>Notes for this question</summary>');var db=el('div','body',t.learn);d.appendChild(db);
+      if(t.check)checkBox(t,db);v.appendChild(d)}
+  }
+  if(t.stemh){var pr=el('div','prob');pr.appendChild(el('div','qtext','<span class="lead">Question '+x.ti+'.</span> '+t.stemh));v.appendChild(pr)}
+  var allS=qs.every(function(q,k){return (msh[k]||0)>q.steps.length});
+  var sh=el('div','sh','<span>'+(isQ?(qs.length>1?'Questions':'Question'):'Parts')+'</span>');
+  var ba=el('button','b',allS?'Hide all solutions':'Show all solutions');ba.onclick=function(){qs.forEach(function(q,k){msh[k]=allS?0:q.steps.length+1});render()};sh.appendChild(ba);
+  v.appendChild(sh);
+  qs.forEach(function(q,k){
+    var n=q.steps.length,s=msh[k]||0,all=s>n,m=st[q.id]||'';
+    var sec=el('section','psec'+(m?' '+m:''));sec.id='ps-'+k;
+    var qh=isQ?q.q.replace('<p>','<p><span class="pl">'+q.lbl+'.</span> '):q.q;
+    sec.appendChild(el('div','ph','<div class="pq">'+qh+'</div><span class="pm">'+(m==='done'?'✓ got it':m==='again'?'↺ redo':m==='skip'?'✗':'')+'</span>'));
+    if(s>0){var sol=el('div','sol');
+      q.steps.slice(0,s).forEach(function(sp,i){sol.appendChild(el('div','step','<span class="n">'+(i+1)+'.</span><div><h3>'+sp.t+'</h3>'+sp.b+'</div>'))});
+      if(all)sol.appendChild(el('div','ans','<span class="l">Answer.</span>'+q.a));
+      sec.appendChild(sol)}
+    var row=el('div','row');
+    if(!all){
+      var b1=el('button','b pri',s===0?'Show step 1':(s<n?'Next step ('+(s+1)+'/'+n+')':'Show answer'));b1.onclick=function(){msh[k]=s+1;mfocus={k:k};render()};row.appendChild(b1);
+      var b2=el('button','b',s===0?'Full solution':'Rest of the solution');b2.onclick=function(){msh[k]=n+1;render()};row.appendChild(b2);
+      if(s>0){var hd=el('button','b','Hide');hd.onclick=function(){msh[k]=0;render()};row.appendChild(hd)}
+    }else{
+      var g=el('button','b ok','✓ Got it');g.onclick=function(){st[q.id]='done';save();mfocus={sec:k+1};render()};row.appendChild(g);
+      var ag=el('button','b warn','↺ Redo later');ag.onclick=function(){st[q.id]='again';save();mfocus={sec:k+1};render()};row.appendChild(ag);
+      var hd2=el('button','b','Hide');hd2.onclick=function(){msh[k]=0;render()};row.appendChild(hd2);
+    }
+    sec.appendChild(row);v.appendChild(sec)});
+  // mark the whole page in one go
+  var wq=el('div','row wq'),what=isQ?'this topic':'the whole question';
+  var g2=el('button','b ok','✓ Got '+what);g2.onclick=function(){setAll(x,'done');go(cur+1)};wq.appendChild(g2);
+  var a2=el('button','b warn','↺ Redo '+what+' later');a2.onclick=function(){setAll(x,'again');go(cur+1)};wq.appendChild(a2);
+  var x2=el('button','b skipb',stOf(x)==='skip'?'Clear ✗':'✗ Not studied');x2.onclick=function(){toggleEntry(x,'skip')};wq.appendChild(x2);
+  v.appendChild(wq);
+  // one note box per page; notes typed on the old one-part pages are carried over
+  if(!notes[t.id]){var old=[];qs.forEach(function(q){if(notes[q.id]){old.push((qs.length>1?q.lbl+' ':'')+notes[q.id]);delete notes[q.id]}});if(old.length){notes[t.id]=old.join('\n');saveNotes()}}
+  noteBox(v,t.id,'My notes on this '+(isQ?'topic':'question'));
+  pager(v);
+  v.appendChild(el('div','keys','Space: next step · A: all solutions · ← / →: previous / next '+(isQ?'topic':'question')+' · E: exam info'));
+  math(v);
+  window.scrollTo(0,keepY);
+  if(foc){var tg=null,blk='nearest';
+    if(foc.k!=null){var sc=document.getElementById('ps-'+foc.k);tg=sc&&(sc.querySelector('.ans')||[].slice.call(sc.querySelectorAll('.step')).pop())}
+    else{tg=document.getElementById('ps-'+foc.sec);if(tg)blk='start';else tg=v.querySelector('.wq')}
+    if(tg&&tg.scrollIntoView)tg.scrollIntoView({block:blk,behavior:'smooth'})}
 }
 // exam info page: the official sheet as text, each exam question linked to its topics on the exam path
 function info(){
@@ -377,22 +545,26 @@ function info(){
     '<li>Questions are like the problem sheets, the examples in the lecture notes and slides, and the midterm.</li>'+
     '<li>Layout and style are the same as the <b>sample exam</b> (Part 6 here). It is on Brightspace. There are no past exams.</li>'));
   v.appendChild(el('h3','','The six questions'));
-  var where={},k=0;window.DATA.core.forEach(function(p,pi){p.topics.forEach(function(t,ti){where[t.id]={i:k,num:(pi+1)+'.'+(ti+1),title:t.title,c:pi%6+1};k+=t.qs.length})});
+  var where={},k=0;window.DATA.core.forEach(function(p,pi){p.topics.forEach(function(t,ti){where[t.id]={i:k,num:(pi+1)+'.'+(ti+1),title:t.title,c:pi%6+1,pg:!!(t.mock||t.quick)};k+=(t.mock||t.quick)?1:t.qs.length})});
   XQ.forEach(function(r){
     var row=el('div','xq','<span class="qn">'+r[0]+'</span><div><div>'+r[1]+'</div></div>');
     var lk=el('div','lk');
     r[2].forEach(function(id){var w=where[id];if(!w)return;
-      var b=el('button','c'+w.c,w.num+' '+w.title);
-      b.onclick=function(){if(mode!=='core'){mode='core';try{localStorage.setItem(KEY+'-mode',mode)}catch(e){}load()}go(w.i)};
+      var b=el('button','c'+w.c,w.pg?w.title.replace(/:.*$/,''):w.num+' '+w.title);
+      b.onclick=function(){goTopic(id)};
       lk.appendChild(b)});
     row.lastChild.appendChild(lk);v.appendChild(row)});
-  v.appendChild(el('h3','','Three mock exams'));
-  v.appendChild(el('p','','Full papers in the layout and wording of the sample exam. Sit each one for 2 hours with the PDF, then mark it with the worked solutions (parts 7, 8 and 9 of the exam path).'));
+  v.appendChild(el('h3','','Quick start and three mock exams'));
+  v.appendChild(el('p','','<b>Quick start</b> first: one or two exam-level questions on every topic from 1.1 to 5.2, with the recipe and the solution. Then the <b>mock exams</b>: full papers in the layout and wording of the sample exam. Sit each one for 2 hours with the PDF, then mark it question by question. They are all at the top of the contents.'));
+  var qrow=el('div','xq','<span class="qn">QS</span><div><div>Quick start: a fast recap of every exam topic before you sit the mocks.</div></div>');
+  var qlk=el('div','lk');var qa=el('a','pdfl','Quick start (PDF)');qa.href='mocks/quick-start.pdf';qa.target='_blank';qa.rel='noopener';qlk.appendChild(qa);
+  if(where['qs-domains']){var qb=el('button','c'+where['qs-domains'].c,'Open on the site');qb.onclick=function(){goTopic('qs-domains')};qlk.appendChild(qb)}
+  qrow.lastChild.appendChild(qlk);v.appendChild(qrow);
   MOCKS.forEach(function(m){
     var row=el('div','xq','<span class="qn">'+m[0]+'</span><div><div>'+m[2]+'</div></div>');
     var lk=el('div','lk');
     var a=el('a','pdfl','Paper (PDF)');a.href='mocks/mock-exam-'+m[0].toLowerCase()+'.pdf';a.target='_blank';a.rel='noopener';lk.appendChild(a);
-    var w=where[m[1]];if(w){var b=el('button','c'+w.c,'Worked solutions (part '+w.num.split('.')[0]+')');b.onclick=function(){goTopic(m[1])};lk.appendChild(b)}
+    var w=where[m[1]];if(w){var b=el('button','c'+w.c,'Worked solutions');b.onclick=function(){goTopic(m[1])};lk.appendChild(b)}
     row.lastChild.appendChild(lk);v.appendChild(row)});
   v.appendChild(el('h3','','Not on the exam'));
   v.appendChild(el('ul','skip',XSKIP.map(function(s){return '<li><b>'+s[0]+'</b> '+s[1]+'</li>'}).join('')));
@@ -405,7 +577,15 @@ document.addEventListener('keydown',function(e){
   if(e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA'||e.metaKey||e.ctrlKey||e.altKey)return;
   if(page==='info'){if(e.key==='e'||e.key==='E'||e.key==='Escape'){hideInfo();render();window.scrollTo(0,0)}return}
   if(e.key==='e'||e.key==='E'){showInfo();return}
-  var o=list[cur].q, n=((sim&&o.sim)?o.sim:o).steps.length;
+  var x=list[cur];
+  if(x.pg){var qs=x.t.qs;
+    if(e.key===' '){e.preventDefault();for(var k=0;k<qs.length;k++)if((msh[k]||0)<=qs[k].steps.length){msh[k]=(msh[k]||0)+1;mfocus={k:k};render();break}}
+    else if(e.key==='a'||e.key==='A'){qs.forEach(function(q,k){msh[k]=q.steps.length+1});render()}
+    else if(e.key==='x'||e.key==='X')toggleEntry(x,'skip');
+    else if(e.key==='ArrowRight')go(cur+1);
+    else if(e.key==='ArrowLeft')go(cur-1);
+    return}
+  var o=x.q, n=((sim&&o.sim)?o.sim:o).steps.length;
   if(e.key===' '){e.preventDefault();if(shown<=n){shown++;render()}}
   else if(e.key==='a'||e.key==='A'){shown=n+1;render()}
   else if(e.key==='s'||e.key==='S')toggleSim();
@@ -413,6 +593,7 @@ document.addEventListener('keydown',function(e){
   else if(e.key==='ArrowRight')go(cur+1);
   else if(e.key==='ArrowLeft')go(cur-1);
 });
+openCur();
 window.addEventListener('load',render);
 })();
 </script>
