@@ -136,5 +136,14 @@ window.MYNOTES = [
     '!!<b>Dividing = case split, every time.</b> Case A: the thing you divide by is $0$. Case B: it isn\'t, so divide.',
     '!!<b>Each case gives a candidate.</b> Plug it into $f$ and write it down, e.g. Q16: $y = 0$ → $f = x \\cdot 0^6 = 0$ → candidate $0$.',
     '<b>At the end:</b> compare every candidate. Biggest = max, smallest = min.'
+  ]},
+  {topic: '5.1 Second order: right side = 0', items: [
+    '<b>Swap to get the auxiliary equation:</b> number of dashes = power of $r$. $$y\'\' \\to r^2 \\qquad y\' \\to r \\qquad y \\to 1$$',
+    'Example: $y\'\' - 4y\' + 3y = 0$ → $r^2 - 4r + 3 = 0$ → $r = 1,\\ 3$',
+    '!!<b>Two different roots</b> $r_1, r_2$: $$y = C_1 e^{r_1 x} + C_2 e^{r_2 x}$$',
+    '!!<b>Same root twice</b> $r$: $$y = (C_1 + C_2 x)\\,e^{rx}$$ same as case 1 but the second term gets an extra $x$.',
+    '!!<b>Complex roots</b> $\\alpha \\pm \\beta i$: $$y = e^{\\alpha x}\\left(C_1 \\cos \\beta x + C_2 \\sin \\beta x\\right)$$ $\\alpha$ = real part goes in the $e$, $\\beta$ = number with the $i$ goes inside cos and sin.',
+    '<b>Memory pattern:</b> it\'s always $e^{\\text{root}\\cdot x}$. Repeated root → add an $x$. Complex root → real part in $e$, $i$ part makes cos + sin.',
+    '<b>Which case?</b> Factorise. If it won\'t, check $b^2 - 4ac$: $> 0$ two roots, $= 0$ repeated, $< 0$ complex.'
   ]}
 ];
