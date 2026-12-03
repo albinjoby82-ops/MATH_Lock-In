@@ -201,7 +201,7 @@ details.notes .body{padding:2px 0 14px}
 </div>
 <button class="nbtn" id="nbtn">✎ Notes</button>
 <div class="npanel" id="npanel"></div>
-<script src="data.js?v=c755792e"></script>
+<script src="data.js?v=976b5171"></script>
 <script src="mynotes.js?v=19"></script>
 <script>
 (function(){
@@ -242,7 +242,7 @@ function restore(){cur=0;try{var h=localStorage.getItem(KEY+'-at-'+mode),k=+loca
 restore();
 function el(tag,cls,html){var e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e}
 function math(node){if(window.renderMathInElement)renderMathInElement(node,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false})}
-function short(ref){if(ref.indexOf('Sample exam · ')===0)return 'Exam '+ref.slice(14);return ref.replace(/^(Sheet \d+|Sample exam) · /,'').replace(/^Sheet (\d+)$/,'Sheet $1')}
+function short(ref){if(ref.indexOf('Sample exam · ')===0)return 'Exam '+ref.slice(14);if(ref.indexOf('Exam style · ')===0)return 'Exam-style '+ref.slice(13);return ref.replace(/^(Sheet \d+|Sample exam) · /,'').replace(/^Sheet (\d+)$/,'Sheet $1')}
 function sheet(ref){var m=ref.match(/^Sheet (\d+)/);return m?'S'+m[1]+' ':''}
 function mark(id){return st[id]==='again'?'↺':''}
 function toggleSkip(id){if(st[id]==='skip')delete st[id];else st[id]='skip';save();render()}

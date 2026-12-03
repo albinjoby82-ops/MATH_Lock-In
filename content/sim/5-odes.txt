@@ -51,6 +51,56 @@ $$y'(0)=C_2+2C_1=5$$
 $C_1=1$, so $C_2=5-2=3$.
 @a $y=(1+3x)\,e^{2x}$
 
+@sim c-homog-4
+Solve $y''-y'-6y=0$, $\ y(0)=5$, $\ y'(0)=0$.
+@s Auxiliary equation
+$$r^2-r-6=(r-3)(r+2)=0\ \Rightarrow\ r=3,\ -2$$
+$$y=C_1e^{3t}+C_2e^{-2t}$$
+@s We also need $y'$
+$$y'=3C_1e^{3t}-2C_2e^{-2t}$$
+@s Use the conditions at $t=0$
+$$C_1+C_2=5\qquad 3C_1-2C_2=0$$
+@s Solve
+From the second: $C_2=\tfrac32C_1$. Into the first: $\tfrac52C_1=5$, so $C_1=2$, $C_2=3$.
+@a $y=2e^{3t}+3e^{-2t}$
+
+@sim c-homog-5
+Solve $y''-2y'+y=0$, $\ y(0)=3$, $\ y'(0)=1$.
+@s Auxiliary equation
+$$r^2-2r+1=(r-1)^2=0\ \Rightarrow\ r=1\ \text{(twice)}$$
+$$y=(C_1+C_2t)\,e^{t}$$
+@s We also need $y'$ (product rule)
+$$y'=C_2\,e^{t}+(C_1+C_2t)\,e^{t}$$
+@s Use the conditions at $t=0$
+$$y(0)=C_1=3\qquad y'(0)=C_2+C_1=1$$
+@s Solve
+$C_2=1-3=-2$.
+@a $y=(3-2t)\,e^{t}$
+
+@sim c-homog-6
+Solve $y''+2y'+10y=0$, $\ y(0)=1$, $\ y'(0)=2$.
+@s Auxiliary equation
+$$r=\frac{-2\pm\sqrt{4-40}}{2}=\frac{-2\pm6i}{2}=-1\pm3i$$
+$$y=e^{-t}\left(C_1\cos3t+C_2\sin3t\right)$$
+@s Use the conditions at $t=0$
+$y(0)=C_1=1$. Complex shortcut, $y'(0)=\alpha C_1+\beta C_2$:
+$$y'(0)=-C_1+3C_2=2$$
+@s Solve
+$3C_2=2+1=3$, so $C_2=1$.
+@a $y=e^{-t}\left(\cos3t+\sin3t\right)$
+
+@sim c-homog-7
+Solve $4y''+9y=0$, $\ y(0)=2$, $\ y'(0)=3$.
+@s Auxiliary equation
+Keep the $4$ in front:
+$$4r^2+9=0\ \Rightarrow\ r^2=-\tfrac94\ \Rightarrow\ r=\pm\tfrac32i$$
+@s General solution
+$\alpha=0$, $\beta=\tfrac32$:
+$$y=C_1\cos\tfrac32t+C_2\sin\tfrac32t$$
+@s Use the conditions at $t=0$
+$$y(0)=C_1=2\qquad y'(0)=\tfrac32C_2=3\ \Rightarrow\ C_2=2$$
+@a $y=2\cos\tfrac32t+2\sin\tfrac32t$
+
 @sim c-undet-0
 Find the general solution of $y''+y'-2y=10\sin x$.
 @s Step 1: $y_h$

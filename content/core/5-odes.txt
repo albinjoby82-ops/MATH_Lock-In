@@ -67,6 +67,76 @@ $$y'(0)=4C_1-4C_2=20\ \Rightarrow\ C_1-C_2=5$$
 Add the two: $2C_1=6$, so $C_1=3$. Then $C_2=1-3=-2$.
 @a $y=3e^{4x}-2e^{-4x}$
 
+@q Exam style · 1
+Solve the initial value problem $2y''+y'-y=0$, $\ y(0)=0$, $\ y'(0)=3$.
+@s Auxiliary equation
+Keep the $2$ in front:
+$$2r^2+r-1=0\ \Rightarrow\ (2r-1)(r+1)=0\ \Rightarrow\ r=\tfrac12,\ -1$$
+@s General solution
+Two different real roots:
+$$y=C_1e^{t/2}+C_2e^{-t}$$
+@s We also need $y'$
+Each root comes down in front:
+$$y'=\tfrac12C_1e^{t/2}-C_2e^{-t}$$
+@s Use the conditions at $t=0$
+$e^0=1$, so:
+$$y(0)=C_1+C_2=0$$
+$$y'(0)=\tfrac12C_1-C_2=3$$
+@s Solve
+First gives $C_2=-C_1$. Into the second: $\tfrac12C_1+C_1=3$, so $C_1=2$, $C_2=-2$.
+@a $y=2e^{t/2}-2e^{-t}$
+
+@q Exam style · 2
+Solve the initial value problem $y''+6y'+9y=0$, $\ y(0)=2$, $\ y'(0)=-4$.
+@s Auxiliary equation
+$$r^2+6r+9=(r+3)^2=0\ \Rightarrow\ r=-3\ \text{(twice)}$$
+@s General solution
+Repeated root, so the second term gets an extra $t$:
+$$y=(C_1+C_2t)\,e^{-3t}$$
+@s We also need $y'$ (product rule)
+$$y'=C_2\,e^{-3t}-3(C_1+C_2t)\,e^{-3t}$$
+@s Use the conditions at $t=0$
+$e^0=1$ and the $t$ terms vanish:
+$$y(0)=C_1=2$$
+$$y'(0)=C_2-3C_1=-4$$
+@s Solve
+$C_1=2$, so $C_2=-4+6=2$.
+@a $y=(2+2t)\,e^{-3t}$
+
+@q Exam style · 3
+Solve the initial value problem $y''+4y'+13y=0$, $\ y(0)=2$, $\ y'(0)=-1$.
+@s Auxiliary equation
+It won't factorise, so use the formula:
+$$r=\frac{-4\pm\sqrt{16-52}}{2}=\frac{-4\pm\sqrt{-36}}{2}=\frac{-4\pm6i}{2}=-2\pm3i$$
+@s General solution
+Complex: $\alpha=-2$, $\beta=3$.
+$$y=e^{-2t}\left(C_1\cos3t+C_2\sin3t\right)$$
+@s We also need $y'$ (product rule)
+$$y'=-2e^{-2t}\left(C_1\cos3t+C_2\sin3t\right)+e^{-2t}\left(-3C_1\sin3t+3C_2\cos3t\right)$$
+@s Use the conditions at $t=0$
+$\cos0=1$, $\sin0=0$, $e^0=1$:
+$$y(0)=C_1=2$$
+$$y'(0)=-2C_1+3C_2=-1$$
+Shortcut: in the complex case, $y'(0)=\alpha C_1+\beta C_2$ every time.
+@s Solve
+$C_1=2$, so $3C_2=-1+4=3$, $C_2=1$.
+@a $y=e^{-2t}\left(2\cos3t+\sin3t\right)$
+
+@q Exam style · 4
+Solve the initial value problem $y''+25y=0$, $\ y(0)=3$, $\ y'(0)=10$.
+@s Auxiliary equation
+No $y'$ term, so no $r$ term:
+$$r^2+25=0\ \Rightarrow\ r=\pm5i$$
+@s General solution
+Complex with $\alpha=0$, $\beta=5$. $e^{0t}=1$, so no $e$ in front:
+$$y=C_1\cos5t+C_2\sin5t$$
+@s We also need $y'$
+$$y'=-5C_1\sin5t+5C_2\cos5t$$
+@s Use the conditions at $t=0$
+$$y(0)=C_1=3$$
+$$y'(0)=5C_2=10\ \Rightarrow\ C_2=2$$
+@a $y=3\cos5t+2\sin5t$
+
 
 @@topic c-undet | Second order: right side ≠ 0 | Sheet 5 · Q4, Q5
 @learn
