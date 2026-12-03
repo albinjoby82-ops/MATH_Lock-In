@@ -166,3 +166,67 @@ $y(0)=0$: $\ C_1-1=0\Rightarrow C_1=1$
 
 $y'(0)=2$: $\ C_2=2$
 @a $y=\cos x+2\sin x-\cos2x$
+
+@sim c-undet-3
+Find the general solution of $y''+y'=2t$.
+@s Step 1: $y_h$
+$r^2+r=r(r+1)=0\Rightarrow r=0,\ -1$.
+$$y_h=C_1+C_2e^{-t}$$
+@s Step 2: guess $y_p$ (clash!)
+Normal guess $At+B$, but the constant $B$ is already in $y_h$ (the $C_1$). Multiply the whole guess by $t$:
+$$y_p=At^2+Bt\qquad y_p'=2At+B\qquad y_p''=2A$$
+@s Put it in
+$$2A+2At+B=2t$$
+$t$: $\ 2A=2\Rightarrow A=1$. $\quad$ number: $\ 2A+B=0\Rightarrow B=-2$.
+@a $y=C_1+C_2e^{-t}+t^2-2t$
+
+@sim c-undet-4
+Find the general solution of $y''-2y'+5y=8e^{t}+10$.
+@s Step 1: $y_h$
+$$r=\frac{2\pm\sqrt{4-20}}{2}=1\pm2i$$
+$$y_h=e^{t}\left(C_1\cos2t+C_2\sin2t\right)$$
+@s Step 2: guess $y_p$ (sum rule)
+$$y_p=De^{t}+B$$
+No clash: $y_h$ has $e^t\cos2t$ and $e^t\sin2t$, not plain $e^t$.
+@s The $e^t$ part
+$$De^t-2De^t+5De^t=4De^t=8e^t\ \Rightarrow\ D=2$$
+@s The constant part
+Derivatives of $B$ are $0$: $\ 5B=10\Rightarrow B=2$.
+@a $y=e^{t}\left(C_1\cos2t+C_2\sin2t\right)+2e^{t}+2$
+
+@sim c-undet-5
+Solve $y''+y'-6y=5e^{2t}$, $\ y(0)=0$, $\ y'(0)=6$.
+@s Step 1: $y_h$
+$r^2+r-6=(r-2)(r+3)=0\Rightarrow r=2,\ -3$.
+$$y_h=C_1e^{2t}+C_2e^{-3t}$$
+@s Step 2: guess $y_p$ (clash!)
+$e^{2t}$ is in $y_h$, so $y_p=Ate^{2t}$:
+$$y_p'=A(1+2t)e^{2t}\qquad y_p''=A(4+4t)e^{2t}$$
+@s Put it in and cancel $e^{2t}$
+$$A(4+4t)+A(1+2t)-6At=5A=5\ \Rightarrow\ A=1$$
+@s Full solution and $y'$
+$$y=C_1e^{2t}+C_2e^{-3t}+te^{2t}$$
+$$y'=2C_1e^{2t}-3C_2e^{-3t}+(1+2t)e^{2t}$$
+@s Use the conditions
+$C_1+C_2=0$ and $2C_1-3C_2+1=6$.
+
+$C_2=-C_1$, so $5C_1=5$: $C_1=1$, $C_2=-1$.
+@a $y=e^{2t}-e^{-3t}+te^{2t}$
+
+@sim c-undet-6
+Solve $y''+4y'+4y=8t$, $\ y(0)=0$, $\ y'(0)=0$.
+@s Step 1: $y_h$
+$(r+2)^2=0\Rightarrow r=-2$ (twice).
+$$y_h=(C_1+C_2t)\,e^{-2t}$$
+@s Step 2: guess $y_p$
+$y_p=At+B$, $\ y_p'=A$, $\ y_p''=0$:
+$$4A+4(At+B)=8t$$
+$t$: $\ 4A=8\Rightarrow A=2$. $\quad$ number: $\ 4A+4B=0\Rightarrow B=-2$.
+@s Full solution and $y'$
+$$y=(C_1+C_2t)\,e^{-2t}+2t-2$$
+$$y'=C_2e^{-2t}-2(C_1+C_2t)\,e^{-2t}+2$$
+@s Use the conditions
+$y(0)=0$: $\ C_1-2=0\Rightarrow C_1=2$
+
+$y'(0)=0$: $\ C_2-2C_1+2=0\Rightarrow C_2=2$
+@a $y=(2+2t)\,e^{-2t}+2t-2$
