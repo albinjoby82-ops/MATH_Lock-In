@@ -128,5 +128,13 @@ window.MYNOTES = [
     'Example: $|H_1| = -2,\\ |H_2| = 6,\\ |H_3| = -24$ → $-,\\ +,\\ -$ → negative definite → maximum.',
     'Example: $|H_1| = 3,\\ |H_2| = -5,\\ |H_3| = 12$ → $+,\\ -,\\ +$ → indefinite → saddle.',
     '!r<b>In the exam write the middle word</b> ("$H$ is negative definite"), then max / min / saddle.'
+  ]},
+  {topic: '4.3 Lagrange multipliers', items: [
+    '<b>"subject to" splits the question:</b> before it is $f$, after it is the constraint $g = c$.',
+    '!!<b>The one equation:</b> $$\\nabla f = \\lambda\\,\\nabla g$$ one line per variable: $f_x = \\lambda g_x,\\ f_y = \\lambda g_y$ (plus $f_z = \\lambda g_z$ in 3D).',
+    '<b>Method:</b> find the gradients → write the Lagrange equations → get $\\lambda$ on its own from one, put it into the other → use the constraint.',
+    '!!<b>Dividing = case split, every time.</b> Case A: the thing you divide by is $0$. Case B: it isn\'t, so divide.',
+    '!!<b>Each case gives a candidate.</b> Plug it into $f$ and write it down, e.g. Q16: $y = 0$ → $f = x \\cdot 0^6 = 0$ → candidate $0$.',
+    '<b>At the end:</b> compare every candidate. Biggest = max, smallest = min.'
   ]}
 ];
