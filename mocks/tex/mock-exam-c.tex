@@ -1,0 +1,93 @@
+\input{preamble}
+\renewcommand{\paper}{C}
+\newcommand{\sitepart}{Part 9 (Mock exam C)}
+\begin{document}
+\coverpage
+
+\begin{enumerate}
+%------------------------------------------------------------------ Q1
+\item Denote the natural logarithm by $\ln$ and consider the function
+\[ f(x,y)=\sqrt{x^2+y^2-1}+\ln\!\left(9-x^2-y^2\right). \]
+\begin{enumerate}
+\item Determine the domain of $f(x,y)$. Give your answer using set notation.
+\item Make a sketch of the domain you found in part (a).
+\item Determine $\dd\lim_{(x,y)\to(0,2)} f(x,y)$.
+\item At what points $(x,y,z)$ in space is the function
+\[ g(x,y,z)=\frac{1}{\sqrt{4-x^2-y^2-z^2}} \]
+continuous?
+\end{enumerate}
+\newpage
+%------------------------------------------------------------------ Q2
+\item
+\begin{enumerate}
+\item Determine the partial derivatives $f_x$ and $f_y$ of the function $f(x,y)=\dfrac{x^2-y^2}{x^2+y^2}$.
+\item Let
+\[ w=f(x,y,z)=xy+z^2 \quad\text{and}\quad x=\cos(t),\ \ y=\sin(t),\ \ z=e^{t}. \]
+Use the chain rule to find a formula for the derivative $w'(t)$ in terms of $t$, and find the value of $w'(0)$.
+\item Let $w=x\,e^{y}$ and let
+\[ x=r^2+s^2,\qquad y=rs-2, \]
+where $r$ and $s$ are independent variables. Use the chain rule to find the values of the partial derivatives $w_r$ and $w_s$ if $r=1$ and $s=2$.
+\end{enumerate}
+\newpage
+%------------------------------------------------------------------ Q3
+\item
+\begin{enumerate}
+\item Assume that the equation
+\[ z^2+xz+x^2+y^2-2y=11 \]
+defines $z$ implicitly as a function of the independent variables $x$ and $y$.\\
+Find the values of the partial derivatives $z_x$ and $z_y$ at the point $(1,4,1)$.\\
+Find the points where $z_x=z_y=0$.
+\item Let $x$ and $y$ be independent variables and define the functions $f_1$ and $f_2$ of $x$ and $y$ by
+\[ f_1(x,y)=x\,e^{y},\qquad f_2(x,y)=y\,e^{x}. \]
+\begin{enumerate}
+\item What is the Jacobian matrix of this system of functions?
+\item What equation holds between $x$ and $y$ when the Jacobian determinant is $0$?
+\end{enumerate}
+\item Use linear approximation to find an approximate value of
+\[ \left((3.02)^2+(3.97)^2\right)^{1/2}. \]
+\item The resonant frequency $f$ of an electrical circuit is given by the equation
+\[ f=\frac{1}{2\pi\sqrt{LC}}, \]
+where $L$ is the inductance and $C$ is the capacitance of the circuit.\\
+Find the approximate percentage error in $f$ if $L$ increases by 2\% and $C$ decreases by 6\%.
+\end{enumerate}
+\newpage
+%------------------------------------------------------------------ Q4
+\item Denote the natural logarithm by $\ln$ and consider the function
+\[ V(x,y,z)=x^2y+yz+\ln(z) \]
+which measures the electric potential at a point $(x,y,z)$ with $z>0$.
+\begin{enumerate}
+\item Determine the gradient of $V$ at the point $P=(1,2,1)$.
+\item Find the directional derivative of $V$ at $P$ in the direction of the vector $\vv{v}=2\vv{i}-2\vv{j}+\vv{k}$.
+\item In which direction does the potential decrease fastest at $P$? Express this direction as a unit vector.
+\item Find the rate of change of the potential at $P$ in the direction you found in part (c).
+\item Is there a direction $\vv{u}$ in which the rate of change of $V$ at $P$ equals $6$? Justify your answer.
+\end{enumerate}
+\newpage
+%------------------------------------------------------------------ Q5
+\item
+\begin{enumerate}
+\item Consider the level surface $S$ with equation
+\[ \sin(xy)+z^2=1 \]
+of the hypersurface $w=f(x,y,z)$. Find the equation of the tangent plane $\Pi$ to $S$ at the point $Q=(\pi,1,1)$.
+\item Consider the function
+\[ f(x,y)=x^4+2y^2-4xy. \]
+\begin{enumerate}
+\item Determine the three critical points of $f$.
+\item Determine the Hessian matrix $H$ of $f$.
+\item Use the second derivatives test to decide, for each critical point, if it is a local maximum point, a local minimum point or a saddle point of $f$.
+\end{enumerate}
+\end{enumerate}
+\newpage
+%------------------------------------------------------------------ Q6
+\item
+\begin{enumerate}
+\item Find the maximum and minimum values of the function
+\[ f(x,y)=x^2y \]
+subject to the constraint
+\[ x^2+2y^2=6. \]
+\item Let $y$ be a function of the variable $t$. Solve the initial value problem
+\[ y''+2y'+5y=10\cos(t),\qquad y(0)=3,\quad y'(0)=2. \]
+\end{enumerate}
+\end{enumerate}
+\theend
+\end{document}

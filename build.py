@@ -47,6 +47,9 @@ FIGS = {
  'outdisk2': svg('<rect x="10" y="10" width="140" height="140" class="in"/><circle cx="80" cy="80" r="40" fill="#fff"/>'+AX+'<circle cx="80" cy="80" r="40" class="out"/><text x="122" y="94" class="lb">2</text>', 'Shaded = domain: outside the circle of radius 2. Dashed circle NOT included.'),
  'noaxes': svg('<rect x="10" y="10" width="140" height="140" class="in"/><line x1="10" y1="80" x2="150" y2="80" class="out"/><line x1="80" y1="150" x2="80" y2="10" class="out"/><text x="152" y="84" class="lb">x</text><text x="76" y="8" class="lb">y</text>', 'Shaded = domain. Both axes (dashed) removed.'),
  'upperminusdiag': svg('<rect x="10" y="10" width="140" height="70" class="in"/><line x1="80" y1="150" x2="80" y2="10" class="ax"/><text x="76" y="8" class="lb">y</text><line x1="10" y1="80" x2="150" y2="80" class="out"/><text x="152" y="84" class="lb">x</text><line x1="80" y1="80" x2="150" y2="10" class="out"/><text x="122" y="58" class="lb">y = x</text>', 'Shaded = domain: above the x-axis, with the line y = x taken out. Dashed lines NOT included.'),
+ 'halfdiskdiag': svg('<path d="M44.64,44.64 A50,50 0 0,1 115.36,115.36 Z" class="in"/>'+AX+'<path d="M44.64,44.64 A50,50 0 0,1 115.36,115.36" class="out"/><line x1="18" y1="18" x2="142" y2="142" class="out"/><text x="133" y="94" class="lb">3</text><text x="94" y="152" class="lb">y = −x</text>', 'Shaded = domain: the half of the disk above the line y = −x. Dashed edges NOT included.'),
+ 'twodiags': svg('<rect x="10" y="10" width="140" height="140" class="in"/>'+AX+'<line x1="10" y1="150" x2="150" y2="10" class="out"/><line x1="10" y1="10" x2="150" y2="150" class="out"/><text x="96" y="24" class="lb">y = x</text><text x="92" y="142" class="lb">y = −x</text>', 'Shaded = domain. The two dashed lines are removed.'),
+ 'annulus': svg('<circle cx="80" cy="80" r="60" class="in"/><circle cx="80" cy="80" r="20" fill="#fff"/>'+AX+'<circle cx="80" cy="80" r="60" class="out"/><circle cx="80" cy="80" r="20" class="edge"/><text x="103" y="93" class="lb">1</text><text x="143" y="93" class="lb">3</text>', 'Shaded = domain: the ring. Inner circle solid (included), outer circle dashed (NOT included).'),
  'halfdiskup': svg('<path d="M30,80 A50,50 0 0,1 130,80 Z" class="in"/>'+AX+'<path d="M30,80 A50,50 0 0,1 130,80" class="out"/><line x1="30" y1="80" x2="130" y2="80" class="out"/><text x="133" y="94" class="lb">3</text><text x="14" y="94" class="lb">−3</text>', 'Shaded = domain: top half of the disk. Dashed edges NOT included.'),
 }
 
@@ -58,6 +61,10 @@ def fmt(text):
         if not para: continue
         m = re.fullmatch(r'\{\{fig:(\w+)\}\}', para)
         if m: out.append(FIGS[m.group(1)]); continue
+        m = re.fullmatch(r'\{\{pdf:([^|}]+)\|([^}]+)\}\}', para)
+        if m:
+            assert os.path.exists(os.path.join(here, m.group(1))), m.group(1)
+            out.append(f'<p><a class="pdfl" href="{m.group(1)}" target="_blank" rel="noopener">{html.escape(m.group(2))} →</a></p>'); continue
         p = html.escape(para, quote=False)
         p = re.sub(r'\{\{fig:(\w+)\}\}', lambda m: FIGS[m.group(1)], p)
         p = re.sub(r'\*\*(.+?)\*\*', r'<b>\1</b>', p)
@@ -161,9 +168,13 @@ assert not any(q['ref'] in core_refs for i in NOT_ON_FINAL for q in full_topics[
 n_core_hw = sum(1 for r in core_refs if r.startswith('Sheet'))
 assert n_off + n_core_hw + n_skip == n_full, (n_off, n_core_hw, n_skip, n_full)
 print('off the exam path', n_off)
+# Mock exams (topic ids mk*): full papers written in the sample exam's style. They have no
+# "similar question", and every part shows the whole exam question as printed.
+def is_mock(t): return t['id'].startswith('mk')
 sims, sim_stems = parse_sim(); used = set()
 for p in data['core']:
     for t in p['topics']:
+        if is_mock(t): continue
         for qq in t['qs']:
             sm = sims.get(qq['id'])
             assert sm and sm['q'] and sm['steps'] and sm['a'], 'no similar question for ' + qq['id']
@@ -188,6 +199,9 @@ stemmed = set()
 for p in data['core']:
     for t in p['topics']:
         stem = t.pop('stem')
+        if is_mock(t):
+            for q, w in zip(t['qs'], whole(stem, t['qs'])): q['q'] = w
+            continue
         if not stem: continue
         assert t['id'] in sim_stems, 'no @simstem for ' + t['id']
         qs = t['qs']

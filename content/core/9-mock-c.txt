@@ -1,0 +1,404 @@
+@@part 9 · Mock exam C
+
+@@topic mkc-q1 | Mock C · Q1: domain, sketch, limit, continuity | Mock exam C · Q1
+@learn
+**Mock exam C** covers what A and B did not: a ring-shaped domain, continuity in space, the quotient rule, "find the points where $z_x=z_y=0$", a $2\times2$ Jacobian, estimating a number, a second derivatives test with three critical points, one constraint, and an initial value problem with $\cos$.
+
+{{pdf:mocks/mock-exam-c.pdf|Open Mock exam C as a PDF (print it or keep it beside you)}}
+
+**Sit it like the real thing:** 2 hours, no notes, no formula sheet, exact answers, all working shown.
+
+**This question uses:** Domains, Limits, Continuity.
+
+**Solid or dashed?** "$\ge$" or "$\le$" → the edge is included → **solid**. "$>$" or "$<$" → the edge is not included → **dashed**.
+@check Where is a function made of roots, $\ln$ and fractions continuous?
+@checka Everywhere it is defined. So "where is it continuous?" is the same job as "find the domain".
+@stem
+Denote the natural logarithm by $\ln$ and consider the function
+$$f(x,y)=\sqrt{x^2+y^2-1}+\ln\!\left(9-x^2-y^2\right).$$
+
+@q Mock C · Q1(a)
+Determine the domain of $f(x,y)$. Give your answer using set notation.
+@s Spot everything that could break
+Two things, and this time nothing is on the bottom of a fraction:
+
+Square root → inside $\ge0$: $\ x^2+y^2-1\ge0\ \Longleftrightarrow\ x^2+y^2\ge1$.
+
+$\ln$ → inside $>0$: $\ 9-x^2-y^2>0\ \Longleftrightarrow\ x^2+y^2<9$.
+@s Put both conditions together
+Both must be true at the same time:
+$$1\le x^2+y^2<9$$
+@a $\text{dom}(f)=\{(x,y)\in\mathbb{R}^2\mid 1\le x^2+y^2<9\}$ (the same as "$x^2+y^2\ge1$ and $x^2+y^2<9$").
+
+@q Mock C · Q1(b)
+Make a sketch of the domain you found in part (a).
+@s Draw each condition
+$x^2+y^2\ge1$: on or outside the circle of radius $1$. The circle is included, so **solid**.
+
+$x^2+y^2<9$: inside the circle of radius $3$. That circle is not included, so **dashed**.
+@s Shade where both are true
+The ring between the two circles.
+{{fig:annulus}}
+@a The ring with centre $(0,0)$ between the circles of radius $1$ and radius $3$. The inner circle is included (solid), the outer circle is not (dashed).
+
+@q Mock C · Q1(c)
+Determine $\displaystyle\lim_{(x,y)\to(0,2)}f(x,y)$.
+@s Is the point allowed?
+$0^2+2^2=4$, and $1\le4<9$ ✓. So $(0,2)$ is in the domain.
+@s So just plug in
+$f$ is continuous at every point of its domain, so the limit is just the value:
+$$\sqrt{0+4-1}+\ln(9-0-4)=\sqrt3+\ln5$$
+@a $\sqrt3+\ln5$, because $(0,2)\in\text{dom}(f)$ and $f$ is continuous at each point of $\text{dom}(f)$. Leave it like that (exact form).
+
+@q Mock C · Q1(d)
+At what points $(x,y,z)$ in space is the function
+$$g(x,y,z)=\frac{1}{\sqrt{4-x^2-y^2-z^2}}$$
+continuous?
+@s Continuous = everywhere it is defined
+So find where $g$ is defined.
+
+Square root → inside $\ge0$. Fraction → bottom $\neq0$. Together: inside $>0$.
+$$4-x^2-y^2-z^2>0\ \Longleftrightarrow\ x^2+y^2+z^2<4$$
+@s Describe it
+With three letters, $x^2+y^2+z^2=4$ is a **sphere**, centre $(0,0,0)$, radius $2$.
+
+$<4$ means strictly inside it. The surface of the sphere is not included.
+@a At all points of $\{(x,y,z)\in\mathbb{R}^3\mid x^2+y^2+z^2<4\}$: the inside of the sphere of radius $2$ centred at the origin (not its surface).
+
+
+@@topic mkc-q2 | Mock C · Q2: partials and chain rule | Mock exam C · Q2
+@learn
+**This question uses:** Partial derivatives, Chain rule.
+
+Quotient rule for (a), it is not given:
+$$\left(\frac uv\right)'=\frac{u'v-uv'}{v^2}$$
+In (c) you are given a formula for $w$ this time, so you can work out $w_x$ and $w_y$ yourself.
+@check $x=\cos(t)$. What is $x'(t)$?
+@checka $-\sin(t)$.
+
+@q Mock C · Q2(a)
+Determine the partial derivatives $f_x$ and $f_y$ of the function $f(x,y)=\dfrac{x^2-y^2}{x^2+y^2}$.
+@s It's a fraction: quotient rule
+$$\left(\frac uv\right)'=\frac{u'v-uv'}{v^2}\qquad u=x^2-y^2,\quad v=x^2+y^2$$
+@s $f_x$
+In $x$: $u'=2x$, $v'=2x$.
+$$f_x=\frac{2x\,(x^2+y^2)-(x^2-y^2)\,2x}{(x^2+y^2)^2}=\frac{2x\,\big[(x^2+y^2)-(x^2-y^2)\big]}{(x^2+y^2)^2}=\frac{4xy^2}{(x^2+y^2)^2}$$
+@s $f_y$
+In $y$: $u'=-2y$, $v'=2y$.
+$$f_y=\frac{-2y\,(x^2+y^2)-(x^2-y^2)\,2y}{(x^2+y^2)^2}=\frac{-2y\,\big[(x^2+y^2)+(x^2-y^2)\big]}{(x^2+y^2)^2}=\frac{-4x^2y}{(x^2+y^2)^2}$$
+@a $f_x=\dfrac{4xy^2}{(x^2+y^2)^2},\qquad f_y=-\dfrac{4x^2y}{(x^2+y^2)^2}$
+
+@q Mock C · Q2(b)
+Let
+$$w=f(x,y,z)=xy+z^2\quad\text{and}\quad x=\cos(t),\ \ y=\sin(t),\ \ z=e^{t}.$$
+Use the chain rule to find a formula for the derivative $w'(t)$ in terms of $t$, and find the value of $w'(0)$.
+@s Chain rule
+$$w'(t)=w_x\,x'+w_y\,y'+w_z\,z'$$
+@s The pieces
+$$w_x=y\qquad w_y=x\qquad w_z=2z$$
+$$x'=-\sin t\qquad y'=\cos t\qquad z'=e^{t}$$
+@s Multiply along each branch and add
+$$w'=y\,(-\sin t)+x\,(\cos t)+2z\,(e^{t})$$
+@s Swap $x,y,z$ for their formulas in $t$
+$$w'(t)=-\sin^2t+\cos^2t+2e^{t}e^{t}=\cos^2t-\sin^2t+2e^{2t}$$
+(You can also write $\cos^2t-\sin^2t$ as $\cos2t$.)
+@s At $t=0$
+$$w'(0)=1-0+2=3$$
+@a $w'(t)=\cos^2t-\sin^2t+2e^{2t}\ \left(=\cos2t+2e^{2t}\right)$, and $w'(0)=3$.
+
+@q Mock C · Q2(c)
+Let $w=x\,e^{y}$ and let
+$$x=r^2+s^2,\qquad y=rs-2,$$
+where $r$ and $s$ are independent variables. Use the chain rule to find the values of the partial derivatives $w_r$ and $w_s$ if $r=1$ and $s=2$.
+@s Chain rule, twice
+$$w_r=w_x\,x_r+w_y\,y_r\qquad w_s=w_x\,x_s+w_y\,y_s$$
+@s The pieces
+$$w_x=e^{y}\qquad w_y=x\,e^{y}$$
+$x_r=2r,\quad x_s=2s,\quad y_r=s,\quad y_s=r$
+@s Find everything at $r=1$, $s=2$
+$x=1+4=5$ and $y=2-2=0$, so $e^{y}=1$:
+
+$w_x=1,\quad w_y=5$
+
+$x_r=2,\quad x_s=4,\quad y_r=2,\quad y_s=1$
+@s Multiply and add
+$$w_r=(1)(2)+(5)(2)=12\qquad w_s=(1)(4)+(5)(1)=9$$
+@a $w_r=12,\qquad w_s=9$
+
+
+@@topic mkc-q3 | Mock C · Q3: implicit, Jacobian, linear approximation, % error | Mock exam C · Q3
+@learn
+**This question uses:** Implicit differentiation, Jacobian matrix, Linearization and % change.
+
+Four short recipes. Two things to remember:
+
+**"Find the points where $z_x=z_y=0$"** (Sheet 2, Q7 and Q8): a fraction is zero when its **top** is zero. Set both tops to zero, then put what you get back into the **original equation**.
+
+**"Use linear approximation to find an approximate value of..."**: you choose the function and a nearby easy point yourself.
+$$f(a+\Delta x,\ b+\Delta y)\approx f(a,b)+f_x(a,b)\,\Delta x+f_y(a,b)\,\Delta y$$
+@check Percentage error shortcut for $Q=\dfrac{k}{\sqrt{ab}}$?
+@checka $Q=k\,a^{-1/2}b^{-1/2}$, so $\%Q\approx-\tfrac12(\%a)-\tfrac12(\%b)$.
+
+@q Mock C · Q3(a)
+Assume that the equation
+$$z^2+xz+x^2+y^2-2y=11$$
+defines $z$ implicitly as a function of the independent variables $x$ and $y$. Find the values of the partial derivatives $z_x$ and $z_y$ at the point $(1,4,1)$. Find the points where $z_x=z_y=0$.
+@s Differentiate in $x$ ($y$ is a constant)
+$z^2\to2z\,z_x$
+
+$xz\to z+x\,z_x$ (product rule)
+
+$x^2\to2x$, and $y^2-2y\to0$, $\ 11\to0$
+$$2z\,z_x+z+x\,z_x+2x=0\quad\Longrightarrow\quad z_x=-\frac{2x+z}{x+2z}$$
+@s Differentiate in $y$ ($x$ is a constant)
+$z^2\to2z\,z_y$, $\ xz\to x\,z_y$, $\ y^2-2y\to2y-2$
+$$2z\,z_y+x\,z_y+2y-2=0\quad\Longrightarrow\quad z_y=\frac{2-2y}{x+2z}$$
+@s Plug in $(1,4,1)$
+The bottom is $1+2=3$ for both:
+$$z_x=-\frac{2+1}{3}=-1\qquad z_y=\frac{2-8}{3}=-2$$
+@s Where are both zero?
+A fraction is zero when its top is zero:
+
+$2x+z=0\Rightarrow z=-2x$
+
+$2-2y=0\Rightarrow y=1$
+@s Put that back into the original equation
+$$(-2x)^2+x(-2x)+x^2+1-2=11\ \Longrightarrow\ 4x^2-2x^2+x^2=12\ \Longrightarrow\ 3x^2=12\ \Longrightarrow\ x=\pm2$$
+Then $z=-2x=\mp4$.
+
+(The bottom $x+2z$ is $\mp6$ there, not zero, so both points are fine.)
+@a $z_x=-1,\ z_y=-2$ at $(1,4,1)$. Both are zero at the points $(2,1,-4)$ and $(-2,1,4)$.
+
+@q Mock C · Q3(b)
+Let $x$ and $y$ be independent variables and define the functions $f_1$ and $f_2$ of $x$ and $y$ by
+$$f_1(x,y)=x\,e^{y},\qquad f_2(x,y)=y\,e^{x}.$$
+(i) What is the Jacobian matrix of this system of functions?
+(ii) What equation holds between $x$ and $y$ when the Jacobian determinant is $0$?
+@s Fill the grid
+Row 1 ($f_1=x\,e^{y}$): in $x$ → $e^{y}$, in $y$ → $x\,e^{y}$.
+
+Row 2 ($f_2=y\,e^{x}$): in $x$ → $y\,e^{x}$, in $y$ → $e^{x}$.
+$$J=\begin{pmatrix}e^{y}&x\,e^{y}\\y\,e^{x}&e^{x}\end{pmatrix}$$
+@s Determinant
+$$ad-bc=e^{y}e^{x}-x\,e^{y}\cdot y\,e^{x}=e^{x+y}\,(1-xy)$$
+@s Set it to zero
+$e^{x+y}$ is never zero, so the bracket must be:
+$$1-xy=0$$
+@a $J=\begin{pmatrix}e^{y}&x\,e^{y}\\y\,e^{x}&e^{x}\end{pmatrix}$; $\det J=e^{x+y}(1-xy)$, which is $0$ exactly when $xy=1$.
+
+@q Mock C · Q3(c)
+Use linear approximation to find an approximate value of
+$$\left((3.02)^2+(3.97)^2\right)^{1/2}.$$
+@s Choose the function and easy point
+$f(x,y)=(x^2+y^2)^{1/2}$. The point $(3.02,\,3.97)$ is close to $(3,4)$, and there
+$$f(3,4)=\sqrt{9+16}=5$$
+@s Partial derivatives
+Chain rule on the root:
+$$f_x=\frac{x}{\sqrt{x^2+y^2}}\qquad f_y=\frac{y}{\sqrt{x^2+y^2}}$$
+@s Slopes at $(3,4)$
+$$f_x(3,4)=\frac35\qquad f_y(3,4)=\frac45$$
+@s Steps
+$\Delta x=3.02-3=0.02$, $\quad\Delta y=3.97-4=-0.03$
+@s Linear approximation
+$$f\approx5+\tfrac35(0.02)+\tfrac45(-0.03)=5+0.012-0.024$$
+@a $\approx4.988$ (the true value is $4.98812\ldots$)
+
+@q Mock C · Q3(d)
+The resonant frequency $f$ of an electrical circuit is given by the equation
+$$f=\frac{1}{2\pi\sqrt{LC}},$$
+where $L$ is the inductance and $C$ is the capacitance of the circuit. Find the approximate percentage error in $f$ if $L$ increases by 2% and $C$ decreases by 6%.
+@s Write as powers
+A square root on the bottom is the power $-\tfrac12$:
+$$f=\frac{1}{2\pi}\,L^{-1/2}\,C^{-1/2}$$
+@s Powers become multipliers
+$$\%f\approx-\tfrac12\,(\%L)-\tfrac12\,(\%C)$$
+@s Put the numbers in
+Increase → $+2$. Decrease → $-6$.
+$$\%f\approx-\tfrac12(2)-\tfrac12(-6)=-1+3=2$$
+@a About a $2\%$ increase.
+
+
+@@topic mkc-q4 | Mock C · Q4: gradient and directions | Mock exam C · Q4
+@learn
+**This question uses:** Gradient and directional derivative, Direction problems.
+
+This one asks about the fastest **decrease**: go the opposite way to the gradient, and the rate is **minus** the length of the gradient.
+
+$\mathbf v=2\mathbf i-2\mathbf j+\mathbf k$ is just another way of writing $\langle2,-2,1\rangle$.
+@check $\|\nabla f\|=\sqrt{29}$. Without a calculator, is $6$ bigger or smaller than that?
+@checka Bigger: $6=\sqrt{36}$ and $36>29$.
+@stem
+Denote the natural logarithm by $\ln$ and consider the function
+$$V(x,y,z)=x^2y+yz+\ln(z)$$
+which measures the electric potential at a point $(x,y,z)$ with $z>0$.
+
+@q Mock C · Q4(a)
+Determine the gradient of $V$ at the point $P=(1,2,1)$.
+@s Partial derivatives
+$$V_x=2xy\qquad V_y=x^2+z\qquad V_z=y+\frac1z$$
+@s At $P=(1,2,1)$
+$$\nabla V(P)=\langle4,\ 1+1,\ 2+1\rangle=\langle4,\ 2,\ 3\rangle$$
+@a $\nabla V(P)=\langle4,2,3\rangle$
+
+@q Mock C · Q4(b)
+Find the directional derivative of $V$ at $P$ in the direction of the vector $\mathbf v=2\mathbf i-2\mathbf j+\mathbf k$.
+@s Make the direction a unit vector
+$\mathbf v=\langle2,-2,1\rangle$ has length $\sqrt{4+4+1}=3$, which is not $1$. So use
+$$\mathbf u=\frac13\langle2,\ -2,\ 1\rangle$$
+@s Dot product
+$$D_{\mathbf u}V=\nabla V(P)\cdot\mathbf u=\frac{(4)(2)+(2)(-2)+(3)(1)}{3}=\frac{8-4+3}{3}$$
+@a $D_{\mathbf u}V(P)=\dfrac73$ (positive, so the potential is increasing in that direction)
+
+@q Mock C · Q4(c)
+In which direction does the potential decrease fastest at $P$? Express this direction as a unit vector.
+@s Fastest decrease = opposite to the gradient
+$$-\nabla V(P)=\langle-4,\ -2,\ -3\rangle$$
+@s Make it length 1
+$$\|\nabla V(P)\|=\sqrt{16+4+9}=\sqrt{29}$$
+@a $-\dfrac{1}{\sqrt{29}}\langle4,\ 2,\ 3\rangle=\left\langle-\dfrac{4}{\sqrt{29}},\ -\dfrac{2}{\sqrt{29}},\ -\dfrac{3}{\sqrt{29}}\right\rangle$
+
+@q Mock C · Q4(d)
+Find the rate of change of the potential at $P$ in the direction you found in part (c).
+@s Rate in the direction of fastest decrease
+It is always minus the length of the gradient:
+$$-\|\nabla V(P)\|=-\sqrt{29}$$
+(Check with the dot product: $\langle4,2,3\rangle\cdot\left(-\tfrac{1}{\sqrt{29}}\langle4,2,3\rangle\right)=-\tfrac{29}{\sqrt{29}}=-\sqrt{29}$ ✓)
+@a $-\sqrt{29}$
+
+@q Mock C · Q4(e)
+Is there a direction $\mathbf u$ in which the rate of change of $V$ at $P$ equals $6$? Justify your answer.
+@s Biggest possible rate
+The rate of change in any direction lies between $-\sqrt{29}$ and $\sqrt{29}$.
+@s Compare without a calculator
+$6=\sqrt{36}$, and $36>29$, so $6>\sqrt{29}$.
+@a No. The largest possible rate of change at $P$ is $\|\nabla V(P)\|=\sqrt{29}$, and $6=\sqrt{36}>\sqrt{29}$.
+
+
+@@topic mkc-q5 | Mock C · Q5: tangent plane, second derivatives test | Mock exam C · Q5
+@learn
+**This question uses:** Tangent lines and planes, Critical points and the D test.
+
+Part (b) has **two** variables, so use the second derivatives test at each critical point:
+
+$\det H>0$ and $f_{xx}>0$ → local minimum. $\quad\det H>0$ and $f_{xx}<0$ → local maximum. $\quad\det H<0$ → saddle point.
+
+Here $\det H=f_{xx}f_{yy}-(f_{xy})^2$.
+@check What is $\cos\pi$?
+@checka $-1$ (and $\sin\pi=0$).
+
+@q Mock C · Q5(a)
+Consider the level surface $S$ with equation
+$$\sin(xy)+z^2=1$$
+of the hypersurface $w=f(x,y,z)$. Find the equation of the tangent plane $\Pi$ to $S$ at the point $Q=(\pi,1,1)$.
+@s Name $F$
+$F=\sin(xy)+z^2$, and the surface is $F=1$.
+@s Partial derivatives
+Chain rule on $\sin(xy)$: the inside in $x$ gives $y$, in $y$ gives $x$.
+$$F_x=y\cos(xy)\qquad F_y=x\cos(xy)\qquad F_z=2z$$
+@s Plug in $Q=(\pi,1,1)$
+$xy=\pi$ and $\cos\pi=-1$:
+$$F_x=-1\qquad F_y=-\pi\qquad F_z=2$$
+So the normal vector is $\nabla F(Q)=\langle-1,\ -\pi,\ 2\rangle$.
+@s Plane formula
+$$-(x-\pi)-\pi\,(y-1)+2(z-1)=0$$
+@s Tidy
+$-x+\pi-\pi y+\pi+2z-2=0\ \Rightarrow\ -x-\pi y+2z=2-2\pi$. Multiply by $-1$.
+@a $\Pi:\ x+\pi y-2z=2\pi-2$
+
+@q Mock C · Q5(b)
+Consider the function
+$$f(x,y)=x^4+2y^2-4xy.$$
+(i) Determine the three critical points of $f$.
+(ii) Determine the Hessian matrix $H$ of $f$.
+(iii) Use the second derivatives test to decide, for each critical point, if it is a local maximum point, a local minimum point or a saddle point of $f$.
+@s First derivatives
+$$f_x=4x^3-4y\qquad f_y=4y-4x$$
+@s Set both to zero
+$f_x=0\Rightarrow y=x^3$.
+
+$f_y=0\Rightarrow y=x$.
+
+So $x^3=x$:
+$$x^3-x=x\,(x-1)(x+1)=0\ \Rightarrow\ x=0,\ 1,\ -1$$
+and $y=x$ each time.
+
+Critical points: $(0,0)$, $(1,1)$, $(-1,-1)$.
+@s Hessian
+$$f_{xx}=12x^2\qquad f_{yy}=4\qquad f_{xy}=-4$$
+$$H=\begin{pmatrix}12x^2&-4\\-4&4\end{pmatrix}\qquad\det H=48x^2-16$$
+@s Test $(0,0)$
+$\det H=0-16=-16<0$ → saddle point.
+@s Test $(1,1)$ and $(-1,-1)$
+$x^2=1$ at both, so the numbers are the same:
+
+$\det H=48-16=32>0$ and $f_{xx}=12>0$ → local minimum.
+@a Critical points $(0,0)$, $(1,1)$, $(-1,-1)$. $H=\begin{pmatrix}12x^2&-4\\-4&4\end{pmatrix}$. $(0,0)$ is a saddle point; $(1,1)$ and $(-1,-1)$ are local minimum points.
+
+
+@@topic mkc-q6 | Mock C · Q6: Lagrange and an IVP | Mock exam C · Q6
+@learn
+**This question uses:** Lagrange multipliers, Second order with right side ≠ 0.
+
+For (a): one constraint, so one helper: $\nabla f=\lambda\nabla g$. **Factorise instead of dividing**, so you do not lose the case $x=0$.
+
+For (b): complex roots $\alpha\pm\beta i$ give $y_h=e^{\alpha t}(C_1\cos\beta t+C_2\sin\beta t)$. A $\cos$ on the right needs **both** $\cos$ and $\sin$ in the guess.
+@check The right side is $10\cos(t)$. What do you guess for $y_p$?
+@checka $y_p=A\cos t+B\sin t$ (both, even though only $\cos$ appears).
+
+@q Mock C · Q6(a)
+Find the maximum and minimum values of the function
+$$f(x,y)=x^2y$$
+subject to the constraint
+$$x^2+2y^2=6.$$
+@s Gradients
+$g=x^2+2y^2$.
+$$\nabla f=\langle2xy,\ x^2\rangle\qquad\nabla g=\langle2x,\ 4y\rangle$$
+@s Lagrange equations
+$\nabla f=\lambda\nabla g$:
+$$2xy=2\lambda x\qquad(1)$$
+$$x^2=4\lambda y\qquad(2)$$
+@s Factor (1)
+$$2x\,(y-\lambda)=0\ \Rightarrow\ x=0\ \text{ or }\ y=\lambda$$
+@s Case $x=0$
+Constraint: $2y^2=6\Rightarrow y=\pm\sqrt3$. Then $f=0\cdot y=0$.
+@s Case $y=\lambda$
+(2) becomes $x^2=4y^2$. Constraint: $4y^2+2y^2=6\Rightarrow y^2=1\Rightarrow y=\pm1$, and $x^2=4$, so $x=\pm2$.
+
+$f=x^2y=4y=\pm4$.
+@s Compare all values
+$0$, $\ 4$, $\ -4$.
+@a Maximum value $4$ (at $(2,1)$ and $(-2,1)$). Minimum value $-4$ (at $(2,-1)$ and $(-2,-1)$).
+
+@q Mock C · Q6(b)
+Let $y$ be a function of the variable $t$. Solve the initial value problem
+$$y''+2y'+5y=10\cos(t),\qquad y(0)=3,\quad y'(0)=2.$$
+@s Step 1: $y_h$
+It won't factorise, so use the formula:
+$$r=\frac{-2\pm\sqrt{4-20}}{2}=\frac{-2\pm\sqrt{-16}}{2}=\frac{-2\pm4i}{2}=-1\pm2i$$
+Complex: $\alpha=-1$, $\beta=2$.
+$$y_h=e^{-t}\left(C_1\cos2t+C_2\sin2t\right)$$
+@s Step 2: guess $y_p$
+Right side is a $\cos$, so use both:
+$$y_p=A\cos t+B\sin t$$
+No clash: $\cos t$ is not $e^{-t}\cos2t$.
+@s Differentiate twice
+$$y_p'=-A\sin t+B\cos t\qquad y_p''=-A\cos t-B\sin t$$
+@s Put it in and collect
+$$y_p''+2y_p'+5y_p=(-A+2B+5A)\cos t+(-B-2A+5B)\sin t=(4A+2B)\cos t+(4B-2A)\sin t$$
+This must equal $10\cos t+0\sin t$.
+@s Match coefficients
+$\sin t$: $\ 4B-2A=0\Rightarrow A=2B$
+
+$\cos t$: $\ 4A+2B=10\Rightarrow8B+2B=10\Rightarrow B=1$, so $A=2$
+$$y_p=2\cos t+\sin t$$
+@s Full solution and $y'$
+$$y=e^{-t}\left(C_1\cos2t+C_2\sin2t\right)+2\cos t+\sin t$$
+Product rule on the first part:
+$$y'=-e^{-t}\left(C_1\cos2t+C_2\sin2t\right)+e^{-t}\left(-2C_1\sin2t+2C_2\cos2t\right)-2\sin t+\cos t$$
+@s Use the conditions (at the very end)
+At $t=0$: $\cos0=1$, $\sin0=0$, $e^0=1$.
+
+$y(0)=3$: $\ C_1+2=3\Rightarrow C_1=1$
+
+$y'(0)=2$: $\ -C_1+2C_2+1=2\Rightarrow2C_2=2\Rightarrow C_2=1$
+@a $y=e^{-t}\left(\cos2t+\sin2t\right)+2\cos t+\sin t$

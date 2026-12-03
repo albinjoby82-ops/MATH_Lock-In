@@ -1,0 +1,387 @@
+@@part 7 · Mock exam A
+
+@@topic mka-q1 | Mock A · Q1: domain, sketch, limit | Mock exam A · Q1
+@learn
+**Mock exam A** is the closest of the three to the sample exam. Same layout, same wording, new numbers.
+
+{{pdf:mocks/mock-exam-a.pdf|Open Mock exam A as a PDF (print it or keep it beside you)}}
+
+**Sit it like the real thing:** 2 hours, 6 questions, about **20 minutes each**. No notes, no formula sheet. Leave answers **exact** ($\tfrac{\ln3}{2}$, $-6\pi$), and show all working.
+
+**Then mark it here:** each part below shows the whole question as printed, with the worked solution one step at a time.
+
+**This question uses:** Domains, Limits.
+@check $\ln(\text{stuff})$ is on top and $\sqrt{\text{stuff}}$ is on the bottom. What are the two conditions?
+@checka Inside the $\ln$ must be $>0$. Inside the root must be $>0$ too (not just $\ge0$, because it is on the bottom).
+@stem
+Denote the natural logarithm by $\ln$ and consider the function
+$$f(x,y)=\frac{\ln(x+y)}{\sqrt{9-x^2-y^2}}.$$
+
+@q Mock A · Q1(a)
+Determine the domain of $f(x,y)$. Give your answer using set notation.
+@s Spot everything that could break
+Three things to check:
+
+$\ln(x+y)$ → needs $x+y>0$.
+
+Square root → inside $\ge0$.
+
+Fraction → bottom $\neq0$.
+@s Combine the root and the fraction
+"$\ge0$" and "$\neq0$" together means "$>0$":
+$$9-x^2-y^2>0\ \Longleftrightarrow\ x^2+y^2<9$$
+@s Put both conditions together
+Both must be true at the same time, so join them with "and".
+@a $\text{dom}(f)=\{(x,y)\in\mathbb{R}^2\mid x+y>0\ \text{and}\ x^2+y^2<9\}$
+
+@q Mock A · Q1(b)
+Make a sketch of the domain you found in part (a).
+@s Draw each condition
+$x^2+y^2<9$: inside the circle, centre $(0,0)$, radius $3$. Not the edge, so **dashed** circle.
+
+$x+y>0$ is the same as $y>-x$: one side of the line $y=-x$. Not the line itself, so **dashed** line.
+@s Which side of the line?
+Test an easy point that is not on the line, like $(1,0)$: $\ 1+0=1>0$ ✓
+
+So it is the side that contains $(1,0)$: above and to the right of the line.
+@s Shade where both are true
+The half of the disk above the line $y=-x$.
+{{fig:halfdiskdiag}}
+@a The open half-disk with centre $(0,0)$ and radius $3$ that lies above the line $y=-x$. No edges included.
+
+@q Mock A · Q1(c)
+Determine $\displaystyle\lim_{(x,y)\to(1,2)}f(x,y)$.
+@s Is the point allowed?
+$1+2=3>0$ ✓ and $1^2+2^2=5<9$ ✓. So $(1,2)$ is in the domain.
+@s So just plug in
+$f$ is continuous at every point of its domain, so the limit is just the value:
+$$\frac{\ln(1+2)}{\sqrt{9-1-4}}=\frac{\ln3}{\sqrt4}=\frac{\ln3}{2}$$
+@a $\dfrac{\ln 3}{2}$, because $(1,2)\in\text{dom}(f)$ and $f$ is continuous at each point of $\text{dom}(f)$. Leave it like that (exact form).
+
+
+@@topic mka-q2 | Mock A · Q2: partials and chain rule | Mock exam A · Q2
+@learn
+**This question uses:** Partial derivatives, Chain rule.
+
+Part (c) is the same pattern as the sample exam: you are given numbers for $w_r$ and $w_s$, and you solve two simultaneous equations for $w_x$.
+@check $x=r^2+2s$. What are $x_r$ and $x_s$?
+@checka $x_r=2r$ and $x_s=2$.
+
+@q Mock A · Q2(a)
+Determine the partial derivatives $f_x$ and $f_y$ of the function $f(x,y)=\sqrt{1+e^{xy^2}}$.
+@s See the layers
+Three layers, outside to inside:
+$$\sqrt{\ \cdot\ }\quad\to\quad 1+e^{(\,\cdot\,)}\quad\to\quad xy^2$$
+Chain rule = differentiate each layer and multiply.
+@s Layer by layer
+Root: $(\sqrt u)'=\dfrac{1}{2\sqrt u}$.
+
+$1+e^{\text{stuff}}\to e^{\text{stuff}}$ (the $1$ goes to $0$).
+
+Inside, in $x$: $xy^2\to y^2$. Inside, in $y$: $xy^2\to2xy$.
+@s Multiply for $f_x$
+$$f_x=\frac{1}{2\sqrt{1+e^{xy^2}}}\cdot e^{xy^2}\cdot y^2=\frac{y^2e^{xy^2}}{2\sqrt{1+e^{xy^2}}}$$
+@s Same for $f_y$
+Only the last factor changes ($2xy$ instead of $y^2$), and the $2$s cancel:
+$$f_y=\frac{1}{2\sqrt{1+e^{xy^2}}}\cdot e^{xy^2}\cdot 2xy=\frac{xy\,e^{xy^2}}{\sqrt{1+e^{xy^2}}}$$
+@a $f_x=\dfrac{y^2e^{xy^2}}{2\sqrt{1+e^{xy^2}}},\qquad f_y=\dfrac{xy\,e^{xy^2}}{\sqrt{1+e^{xy^2}}}$
+
+@q Mock A · Q2(b)
+Use the chain rule to find the value of the derivative $w'(t)$ at $t=1$ if
+$$w=f(x,y,z)=x\sin(yz)\quad\text{and}\quad x=1+t^2,\ \ y=\pi t,\ \ z=t^2.$$
+@s Chain rule
+$$w'(t)=w_x\,x'+w_y\,y'+w_z\,z'$$
+@s The pieces
+$$w_x=\sin(yz)\qquad w_y=xz\cos(yz)\qquad w_z=xy\cos(yz)$$
+$$x'=2t\qquad y'=\pi\qquad z'=2t$$
+@s Find everything at $t=1$
+$x=2,\ y=\pi,\ z=1$, so $yz=\pi$, and $\sin\pi=0$, $\cos\pi=-1$.
+
+$w_x=0,\quad w_y=(2)(1)(-1)=-2,\quad w_z=(2)(\pi)(-1)=-2\pi$
+
+$x'=2,\quad y'=\pi,\quad z'=2$
+@s Multiply and add
+$$w'(1)=(0)(2)+(-2)(\pi)+(-2\pi)(2)=-2\pi-4\pi$$
+@a $w'(1)=-6\pi$
+
+@q Mock A · Q2(c)
+Let $w$ be a function of the independent variables $x$ and $y$, and let
+$$x=r^2+2s,\qquad y=\ln(r)-s^2,$$
+where $r$ and $s$ are independent variables and $\ln$ denotes the natural logarithm. Find the value of the partial derivative $w_x$ if
+$$r=1,\quad s=1,\quad w_r=7,\quad w_s=4.$$
+@s Chain rule, twice
+$$w_r=w_x\,x_r+w_y\,y_r\qquad w_s=w_x\,x_s+w_y\,y_s$$
+@s The four small derivatives
+$x_r=2r,\quad x_s=2$
+
+$y_r=\dfrac1r,\quad y_s=-2s$
+@s Put in $r=1$, $s=1$
+$x_r=2,\quad x_s=2,\quad y_r=1,\quad y_s=-2$
+@s Two equations
+$$7=2w_x+w_y\qquad\text{(i)}$$
+$$4=2w_x-2w_y\qquad\text{(ii)}$$
+@s Get rid of $w_y$
+Multiply (i) by $2$: $\ 14=4w_x+2w_y$. Add (ii):
+$$18=6w_x\ \Rightarrow\ w_x=3$$
+Check: (i) gives $w_y=1$, and then (ii) is $6-2=4$ ✓
+@a $w_x=3$
+
+
+@@topic mka-q3 | Mock A · Q3: implicit, Jacobian, % error | Mock exam A · Q3
+@learn
+**This question uses:** Implicit differentiation, Jacobian matrix, Linearization and % change.
+
+In (a) the tricky term is $e^{yz}$: the inside $yz$ has a $z$ in it, so its derivative has a $z_x$ or $z_y$ in it.
+@check $z$ depends on $x$ and $y$. Differentiate $yz$ with respect to $y$.
+@checka Product rule: $z+y\,z_y$.
+
+@q Mock A · Q3(a)
+The equation
+$$x\,e^{yz}+z^2=5$$
+defines $z$ implicitly as a function of the independent variables $x$ and $y$. Find the values of the partial derivatives $z_x$ and $z_y$ at the point $(1,0,2)$.
+@s Differentiate in $x$ ($y$ is a constant)
+$x\,e^{yz}$ is $x$ times something, so product rule:
+
+$x\to1$, giving $e^{yz}$.
+
+$e^{yz}\to e^{yz}\times(\text{inside})'$, and the inside $yz$ in $x$ gives $y\,z_x$.
+
+$z^2\to2z\,z_x$, and $5\to0$.
+$$e^{yz}+xy\,e^{yz}z_x+2z\,z_x=0$$
+@s Solve for $z_x$
+Collect the $z_x$ terms:
+$$z_x\left(xy\,e^{yz}+2z\right)=-e^{yz}\quad\Longrightarrow\quad z_x=-\frac{e^{yz}}{xy\,e^{yz}+2z}$$
+@s Plug in $(1,0,2)$
+$yz=0$ so $e^{0}=1$, and $xy=0$:
+$$z_x=-\frac{1}{0+4}=-\frac14$$
+@s Differentiate in $y$ ($x$ is a constant)
+Now the inside $yz$ is a product of $y$ and $z$: it gives $z+y\,z_y$.
+$$x\,e^{yz}\,(z+y\,z_y)+2z\,z_y=0$$
+@s Solve for $z_y$ and plug in
+$$z_y\left(xy\,e^{yz}+2z\right)=-xz\,e^{yz}\quad\Longrightarrow\quad z_y=-\frac{xz\,e^{yz}}{xy\,e^{yz}+2z}=-\frac{(1)(2)(1)}{0+4}=-\frac12$$
+@a $z_x=-\dfrac14,\qquad z_y=-\dfrac12$
+
+@q Mock A · Q3(b)
+Let $x$, $y$ and $z$ be independent variables and define the functions $f_1$, $f_2$ and $f_3$ of $x$, $y$ and $z$ by
+$$f_1=xyz,\qquad f_2=x^2+y^2+z^2,\qquad f_3=x+y+z.$$
+(i) What is the Jacobian matrix of this system of functions?
+(ii) What is the value of the Jacobian determinant at $(1,2,3)$?
+@s Fill the grid
+Each row is one function. Each column is one variable ($x$, $y$, $z$).
+
+Row 1 ($f_1$): $yz,\ xz,\ xy$
+
+Row 2 ($f_2$): $2x,\ 2y,\ 2z$
+
+Row 3 ($f_3$): $1,\ 1,\ 1$
+$$J=\begin{pmatrix}yz&xz&xy\\2x&2y&2z\\1&1&1\end{pmatrix}$$
+@s At $(1,2,3)$
+$$J=\begin{pmatrix}6&3&2\\2&4&6\\1&1&1\end{pmatrix}$$
+@s Expand along the top row
+Signs go $+,\ -,\ +$:
+$$6\,(4\cdot1-6\cdot1)-3\,(2\cdot1-6\cdot1)+2\,(2\cdot1-4\cdot1)$$
+$$=6(-2)-3(-4)+2(-2)=-12+12-4=-4$$
+@a $J$ as above; $\det J(1,2,3)=-4$
+
+@q Mock A · Q3(c)
+The electrical resistance $R$ of a wire is given by the equation
+$$R=\frac{\rho\,\ell}{\pi r^2},$$
+where $\ell$ is the length of the wire, $r$ is its radius and $\rho$ is a constant. Find the approximate percentage error in $R$ if $\ell$ increases by 1% and $r$ decreases by 2%.
+@s Write as powers
+$\rho$ and $\pi$ are constants. Dividing by $r^2$ is the power $-2$:
+$$R=\frac{\rho}{\pi}\,\ell^{1}\,r^{-2}$$
+@s Powers become multipliers
+$$\%R\approx1\,(\%\ell)+(-2)\,(\%r)$$
+@s Put the numbers in
+Increase → $+1$. Decrease → $-2$.
+$$\%R\approx1(1)-2(-2)=1+4=5$$
+@a About a $5\%$ increase. (In the lecturer's notation: $100\frac{\Delta R}{R}\approx100\frac{\Delta\ell}{\ell}-2\left(100\frac{\Delta r}{r}\right)=1+4=5$.)
+
+
+@@topic mka-q4 | Mock A · Q4: gradient and directions | Mock exam A · Q4
+@learn
+**This question uses:** Gradient and directional derivative.
+
+Same five parts as the sample exam. The only new thing is the shape of $T$: a number over a bracket. Write it as a power, then use the chain rule:
+$$\frac{100}{\text{bracket}}=100\,(\text{bracket})^{-1}\ \to\ -100\,(\text{bracket})^{-2}\times(\text{bracket})'$$
+@check Unit vector from $P=(2,2,1)$ towards $Q=(2,5,5)$?
+@checka $\mathbf v=Q-P=\langle0,3,4\rangle$, length $5$, so $\mathbf u=\left\langle0,\tfrac35,\tfrac45\right\rangle$.
+@stem
+Consider the function
+$$T(x,y,z)=\frac{100}{1+x^2+y^2+z^2}$$
+which measures the temperature at a point $(x,y,z)$.
+
+@q Mock A · Q4(a)
+Determine the gradient of $T$ at the point $P=(2,2,1)$.
+@s Partials (chain rule)
+$T=100\,(1+x^2+y^2+z^2)^{-1}$. The inside in $x$ gives $2x$:
+$$T_x=-100\,(1+x^2+y^2+z^2)^{-2}\cdot2x=\frac{-200x}{(1+x^2+y^2+z^2)^2}$$
+$T_y$ and $T_z$ are the same with $y$ and $z$ on top:
+$$\nabla T=\frac{-200}{(1+x^2+y^2+z^2)^2}\,\langle x,\ y,\ z\rangle$$
+@s At $P$
+Bracket: $1+4+4+1=10$, squared is $100$, and $\dfrac{-200}{100}=-2$.
+$$\nabla T(P)=-2\,\langle2,\ 2,\ 1\rangle=\langle-4,\ -4,\ -2\rangle$$
+@a $\nabla T(P)=\langle-4,-4,-2\rangle$
+
+@q Mock A · Q4(b)
+Determine a unit vector $\mathbf u$ that points from the point $P$ towards the point $Q=(4,3,-1)$.
+@s Arrow from P to Q
+Subtract $P$ from $Q$:
+$$\mathbf v=\langle4-2,\ 3-2,\ -1-1\rangle=\langle2,\ 1,\ -2\rangle$$
+@s Length
+$$\|\mathbf v\|=\sqrt{4+1+4}=\sqrt9=3$$
+@s Divide by the length
+$$\mathbf u=\frac{\mathbf v}{\|\mathbf v\|}$$
+@a $\mathbf u=\dfrac13\langle2,1,-2\rangle$
+
+@q Mock A · Q4(c)
+Find the rate of change of temperature at the point $P$ in the direction of the vector $\mathbf u$.
+@s It's the directional derivative
+$$D_{\mathbf u}T=\nabla T\cdot\mathbf u$$
+@s Dot product
+$$\frac13\,\langle-4,-4,-2\rangle\cdot\langle2,1,-2\rangle=\frac{-8-4+4}{3}$$
+@a $-\dfrac83$ (negative, so the temperature is falling in that direction)
+
+@q Mock A · Q4(d) and (e)
+(d) In which direction does the temperature increase fastest at $P$? (e) Find the maximum rate of increase at $P$.
+@s Fastest increase
+Always the direction of the gradient: $\langle-4,-4,-2\rangle$.
+
+(That points from $P$ straight back towards the origin, which is where this $T$ is hottest.)
+@s Maximum rate
+The length of the gradient:
+$$\|\nabla T(P)\|=\sqrt{16+16+4}=\sqrt{36}=6$$
+@a (d) In the direction of $\nabla T(P)=\langle-4,-4,-2\rangle$. (e) Maximum rate of increase $=6$.
+
+
+@@topic mka-q5 | Mock A · Q5: tangent plane, 3-variable max/min | Mock exam A · Q5
+@learn
+**This question uses:** Tangent lines and planes, Critical points with 3 variables.
+
+Part (b) is the full recipe: critical point → Hessian → leading principal minors → read the signs.
+
+$+,\ +,\ +$ → positive definite → minimum. $\quad-,\ +,\ -$ → negative definite → maximum. Anything else (all nonzero) → indefinite → saddle.
+@check Differentiate $\ln(z)$ with respect to $z$.
+@checka $\dfrac1z$.
+
+@q Mock A · Q5(a)
+Denote the natural logarithm by $\ln$ and consider the level surface $S$ with equation
+$$x^2+y^2z+\ln(z)=5$$
+of the hypersurface $w=f(x,y,z)$. Find the equation of the tangent plane $\Pi$ to $S$ at the point $Q=(1,2,1)$.
+@s Name $F$
+$F=x^2+y^2z+\ln(z)$, and the surface is $F=5$.
+@s Partial derivatives
+$$F_x=2x\qquad F_y=2yz\qquad F_z=y^2+\frac1z$$
+@s Plug in $Q=(1,2,1)$
+$$F_x=2\qquad F_y=4\qquad F_z=4+1=5$$
+So the normal vector is $\nabla F(Q)=\langle2,\ 4,\ 5\rangle$.
+@s Plane formula
+$$2(x-1)+4(y-2)+5(z-1)=0$$
+@s Tidy
+$2x+4y+5z=2+8+5$
+@a $\Pi:\ 2x+4y+5z=15$
+
+@q Mock A · Q5(b)
+Consider the function
+$$f(x,y,z)=x^2+y^2+2z^2+xy+yz-x-y-7z.$$
+(i) Determine the unique critical point $P$ of $f$.
+(ii) Determine the leading principal minors of the Hessian matrix $H$ of $f$.
+(iii) Decide if $P$ is a local maximum point, a local minimum point or a saddle point of $f$.
+@s First derivatives
+$$f_x=2x+y-1\qquad f_y=2y+x+z-1\qquad f_z=4z+y-7$$
+@s Solve: get $y$ and $z$ in terms of $x$
+$f_x=0\Rightarrow y=1-2x$.
+
+$f_z=0\Rightarrow4z=7-y=6+2x\Rightarrow z=\dfrac{3+x}{2}$.
+@s Put both into $f_y=0$
+$$2(1-2x)+x+\frac{3+x}{2}-1=0$$
+Multiply by $2$: $\ 4-8x+2x+3+x-2=0\Rightarrow5-5x=0\Rightarrow x=1$.
+
+Then $y=1-2=-1$ and $z=\dfrac42=2$.
+
+$P=(1,-1,2)$.
+@s Hessian
+Differentiate each first derivative again:
+$$H=\begin{pmatrix}2&1&0\\1&2&1\\0&1&4\end{pmatrix}$$
+@s Leading principal minors
+$|H_1|=2$
+
+$|H_2|=(2)(2)-(1)(1)=3$
+
+$|H_3|=2\,(2\cdot4-1\cdot1)-1\,(1\cdot4-1\cdot0)+0=14-4=10$
+@s Read the signs
+$+,\ +,\ +$ → $H$ is positive definite → minimum.
+@a $P=(1,-1,2)$; minors $2,\ 3,\ 10$; $H$ is positive definite, so $P$ is a local minimum point.
+
+
+@@topic mka-q6 | Mock A · Q6: Lagrange and an ODE | Mock exam A · Q6
+@learn
+**This question uses:** Lagrange multipliers (two constraints), Second order with right side ≠ 0.
+
+For (a): one constraint is just $x=2$, so put $x=2$ in early. Same idea as $z=1$ in the sample exam.
+
+For (b): the root is repeated, so $y_h$ has the extra $t$.
+@check Root $r=3$ twice. What is $y_h$?
+@checka $(C_1+C_2t)\,e^{3t}$.
+
+@q Mock A · Q6(a)
+Find the maximum and minimum values of the function
+$$f(x,y,z)=xyz+3$$
+subject to the constraints
+$$x=2\quad\text{and}\quad x^2+y^2+z^2=12.$$
+@s Gradients
+$\nabla f=\langle yz,\ xz,\ xy\rangle$
+
+$g_1=x$: $\ \nabla g_1=\langle1,0,0\rangle$
+
+$g_2=x^2+y^2+z^2$: $\ \nabla g_2=\langle2x,2y,2z\rangle$
+@s Lagrange equations
+$\nabla f=\lambda\nabla g_1+\mu\nabla g_2$, and put $x=2$ straight in:
+$$yz=\lambda+4\mu\qquad(1)$$
+$$2z=2\mu y\qquad(2)$$
+$$2y=2\mu z\qquad(3)$$
+(1) only tells us $\lambda$, which we don't need.
+@s Combine (2) and (3)
+(2) says $z=\mu y$. Put that into (3), which says $y=\mu z$:
+$$y=\mu^2y\ \Rightarrow\ y\,(1-\mu^2)=0\ \Rightarrow\ y=0\ \text{ or }\ \mu=\pm1$$
+@s Case $y=0$
+Then $z=\mu y=0$. The constraint would be $4+0+0=12$, which is false. No points here.
+@s Case $\mu=1$
+$z=y$. Constraint: $4+y^2+y^2=12\Rightarrow y^2=4\Rightarrow y=\pm2$.
+
+Points $(2,2,2)$ and $(2,-2,-2)$. There $yz=4$, so $f=2\cdot4+3=11$.
+@s Case $\mu=-1$
+$z=-y$. Again $y=\pm2$.
+
+Points $(2,2,-2)$ and $(2,-2,2)$. There $yz=-4$, so $f=2\cdot(-4)+3=-5$.
+@s Compare all values
+$11$ and $-5$.
+@a Maximum value $11$ (at $(2,2,2)$ and $(2,-2,-2)$). Minimum value $-5$ (at $(2,2,-2)$ and $(2,-2,2)$).
+
+@q Mock A · Q6(b)
+Let $y$ be a function of the variable $t$. Find the general solution of the inhomogeneous differential equation
+$$y''-6y'+9y=9t^2+e^{2t}.$$
+@s Step 1: $y_h$
+$$r^2-6r+9=(r-3)^2=0\Rightarrow r=3\ \text{(twice)}$$
+Repeated root, so the second part gets an extra $t$:
+$$y_h=(C_1+C_2t)\,e^{3t}$$
+@s Step 2: guess $y_p$ (sum rule)
+Right side = degree 2 polynomial + $e^{2t}$:
+$$y_p=At^2+Bt+C+De^{2t}$$
+No clash: $e^{2t}$ is not $e^{3t}$.
+@s The polynomial part
+$y=At^2+Bt+C,\quad y'=2At+B,\quad y''=2A$:
+$$2A-6(2At+B)+9(At^2+Bt+C)=9At^2+(9B-12A)\,t+(2A-6B+9C)$$
+This must equal $9t^2$.
+@s Match coefficients
+$t^2$: $\ 9A=9\Rightarrow A=1$
+
+$t$: $\ 9B-12A=0\Rightarrow B=\tfrac{12}{9}=\tfrac43$
+
+number: $\ 2A-6B+9C=0\Rightarrow2-8+9C=0\Rightarrow C=\tfrac69=\tfrac23$
+@s The $e^{2t}$ part
+$y=De^{2t},\quad y'=2De^{2t},\quad y''=4De^{2t}$:
+$$(4-12+9)\,De^{2t}=De^{2t}=e^{2t}\Rightarrow D=1$$
+@s Add them
+$$y=y_h+y_p$$
+@a $y=(C_1+C_2t)\,e^{3t}+t^2+\dfrac43t+\dfrac23+e^{2t}$
