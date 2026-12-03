@@ -117,5 +117,16 @@ window.MYNOTES = [
     'Put each case back in. Now it is one letter only. $y = x$: $\;-x^3 + x = 0 \\Rightarrow x = 0,\\ 1,\\ -1$. $\\quad y = -x$: $\;-x^3 - 3x = 0 \\Rightarrow x = 0$ only.',
     'Points: $(0,0),\\ (1,1),\\ (-1,-1)$',
     '!r<b>Calculator:</b> it can\'t solve two non-linear equations at once. Get it to one letter first, then <b>Equation → Polynomial → degree 3</b> (ignore complex answers). Check each point with <b>CALC</b>: both equations should give 0.'
+  ]},
+  {topic: '4.2 Critical points with 3 variables', items: [
+    '<b>Step 4, read the signs:</b> work out $|H_1|$, $|H_2|$, $|H_3|$ at the point, then write <b>just their signs</b> in order.',
+    '$$|H_1| = f_{xx} \\qquad |H_2| = f_{xx}f_{yy} - (f_{xy})^2 \\qquad |H_3| = \\det H$$',
+    '!!<b>$+,\\ +,\\ +$</b> (all plus) → positive definite → <b>minimum</b>',
+    '!!<b>$-,\\ +,\\ -$</b> (alternating, starts with minus) → negative definite → <b>maximum</b>',
+    '!!<b>Anything else</b> (no zeros) → indefinite → <b>saddle</b>. A zero anywhere → the test can\'t decide.',
+    'Same as the 2-variable $D$ test, one step longer: $+,+$ = min and $-,+$ = max.',
+    'Example: $|H_1| = -2,\\ |H_2| = 6,\\ |H_3| = -24$ → $-,\\ +,\\ -$ → negative definite → maximum.',
+    'Example: $|H_1| = 3,\\ |H_2| = -5,\\ |H_3| = 12$ → $+,\\ -,\\ +$ → indefinite → saddle.',
+    '!r<b>In the exam write the middle word</b> ("$H$ is negative definite"), then max / min / saddle.'
   ]}
 ];
