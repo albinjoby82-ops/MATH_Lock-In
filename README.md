@@ -26,6 +26,8 @@ These are practice papers written for this site, not official UCD papers. Every 
 
 Progress is saved in your browser.
 
+**Bookmarks**: tap ☆ on any question (on Quick start and mock pages, the star is on each question or part), or press B. Bookmarked questions are listed in the ★ Bookmarks banner at the top of the contents; tap one to jump straight to it, × to remove it. Saved in your browser.
+
 Every exam-path question has a **Similar question** button (or press S): a different type of question on the same topic, with a full worked solution. The types come from the kinds of examples in the lecture notes, the problem sheets and the sample exam, and stay inside the official exam topic list.
 
 ## Editing
