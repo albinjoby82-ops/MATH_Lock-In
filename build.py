@@ -62,6 +62,8 @@ def fmt(text):
         if not para: continue
         m = re.fullmatch(r'\{\{fig:(\w+)\}\}', para)
         if m: out.append(FIGS[m.group(1)]); continue
+        m = re.fullmatch(r'\{\{demo:(\w+)\}\}', para)
+        if m: out.append(f'<div class="demo" data-demo="{m.group(1)}"></div>'); continue
         m = re.fullmatch(r'\{\{pdf:([^|}]+)\|([^}]+)\}\}', para)
         if m:
             assert os.path.exists(os.path.join(here, m.group(1))), m.group(1)
@@ -183,6 +185,17 @@ def quick_topic(t, num_of):
     t['quick'] = True; t['of'] = src; t['tnum'] = num_of[src]
     for k, q in enumerate(t['qs']):
         q['lbl'] = f'Question {k + 1}' if len(t['qs']) > 1 else 'Question'
+# Drill (topic ids dr-*): short ladders on the three weak spots (linearization, Q4, Q6(b)).
+# Each page is one small pattern with a few questions; the page code is the id (dr-l1 -> L1).
+# src is "Section · about N min"; 'of' is the full topic the page drills.
+DRILL_OF = {'l': 'c-approx', 'g': 'c-gradient', 'o': 'c-undet'}
+def is_drill(t): return t['id'].startswith('dr-')
+def drill_topic(t, stem, num_of):
+    code = t['id'][3:]; of = {'g4': 'c-directions', 'o1': 'c-homog'}.get(code, DRILL_OF[code[0]])
+    sec, mins = [x.strip() for x in t['src'].split('·')]
+    t['drill'] = True; t['tnum'] = code.upper(); t['sec'] = sec; t['mins'] = mins
+    t['of'] = of; t['ofnum'] = num_of[of]; t['stemh'] = stem
+    for k, q in enumerate(t['qs']): q['lbl'] = str(k + 1)
 def mock_topic(t, stem):
     for k, q in enumerate(t['qs']):
         m = re.search(r'Q\d+(\(\w\))$', q['ref']); l = m.group(1) if m else ''
@@ -197,7 +210,7 @@ def mock_topic(t, stem):
 sims, sim_stems = parse_sim(); used = set()
 for p in data['core']:
     for t in p['topics']:
-        if is_mock(t) or is_quick(t): continue
+        if is_mock(t) or is_quick(t) or is_drill(t): continue
         for qq in t['qs']:
             sm = sims.get(qq['id'])
             assert sm and sm['q'] and sm['steps'] and sm['a'], 'no similar question for ' + qq['id']
@@ -225,6 +238,7 @@ for p in data['core']:
         stem = t.pop('stem')
         if is_mock(t): mock_topic(t, stem); continue
         if is_quick(t): quick_topic(t, num_of); continue
+        if is_drill(t): drill_topic(t, stem, num_of); continue
         if not stem: continue
         assert t['id'] in sim_stems, 'no @simstem for ' + t['id']
         qs = t['qs']
@@ -248,9 +262,11 @@ exam_qs = {q['id']: q for p in data['core'] for t in p['topics'] for q in t['qs'
 assert set(exam_qs) == set(EXAM_IN_TOPIC), set(exam_qs) ^ set(EXAM_IN_TOPIC)
 for qid, tid in EXAM_IN_TOPIC.items():
     core_topics[tid]['qs'].append(exam_qs[qid])
-# Site order: parts 1 to 6, then Quick start (a recap to do before the mocks), then the mock exams.
+# Site order: parts 1 to 6, then the Drill, Quick start (a recap to do before the mocks), then the mock exams.
 core = data['core']
-core = [p for p in core if not is_quick(p['topics'][0])][:6] + [p for p in core if is_quick(p['topics'][0])] + [p for p in core if is_mock(p['topics'][0])]
+first = lambda p: p['topics'][0]
+core = [p for p in core if not (is_quick(first(p)) or is_drill(first(p)) or is_mock(first(p)))] + [p for p in core if is_drill(first(p))] + [p for p in core if is_quick(first(p))] + [p for p in core if is_mock(first(p))]
+assert len(core) == 11 and not any(is_mock(first(p)) for p in core[:6])
 assert len(core) == len(data['core'])
 data = {'core': core, 'off': off}
 open(os.path.join(here, 'data.js'), 'w', encoding='utf-8').write('window.DATA=' + json.dumps(data, ensure_ascii=False) + ';\n')

@@ -1,0 +1,908 @@
+@@part Drill
+
+@@topic dr-l1 | Build L(x, y) | Linearization (Q3) · about 8 min
+@learn
+**Three numbers, then one line.** At the point $(a,b)$:
+
+**1.** Value: $f(a,b)$
+
+**2.** Slopes: $f_x(a,b)$ and $f_y(a,b)$
+
+**3.** Write
+$$L(x,y)=f(a,b)+f_x(a,b)\,(x-a)+f_y(a,b)\,(y-b)$$
+You can stop there. You do not have to multiply it out.
+
+@q Drill · L1 Q1
+Find the linearization of $f(x,y)=x^2y+y^2$ at the point $(1,2)$.
+@s Value at the point
+$$f(1,2)=(1)(2)+4=6$$
+@s Slopes at the point
+$f_x=2xy$, so $f_x(1,2)=4$.
+
+$f_y=x^2+2y$, so $f_y(1,2)=1+4=5$.
+@s Write L
+Value first. Then each slope times its bracket. The point is $(1,2)$, so the brackets are $(x-1)$ and $(y-2)$:
+$$L(x,y)=6+4(x-1)+5(y-2)$$
+@a $L(x,y)=6+4(x-1)+5(y-2)$
+
+@q Drill · L1 Q2
+Find the linearization of $f(x,y)=x\,e^{y}$ at the point $(2,0)$.
+@s Value at the point
+$$f(2,0)=2e^{0}=2$$
+@s Slopes at the point
+$f_x=e^{y}$, so $f_x(2,0)=1$.
+
+$f_y=x\,e^{y}$, so $f_y(2,0)=2$.
+@s Write L
+The point is $(2,0)$, so the brackets are $(x-2)$ and $(y-0)=y$:
+$$L(x,y)=2+1(x-2)+2y$$
+@a $L(x,y)=2+(x-2)+2y$ (multiplied out: $x+2y$)
+
+@q Drill · L1 Q3
+Find the linearization of $f(x,y)=\sqrt{2x+y^2}$ at the point $(4,1)$.
+@s Value at the point
+$$f(4,1)=\sqrt{8+1}=3$$
+@s Slopes at the point
+Square root rule: $(\sqrt u)'=\dfrac{u'}{2\sqrt u}$. At the point the bottom is $2\sqrt9=6$.
+
+$f_x=\dfrac{2}{2\sqrt{2x+y^2}}$, so $f_x(4,1)=\dfrac26=\dfrac13$.
+
+$f_y=\dfrac{2y}{2\sqrt{2x+y^2}}$, so $f_y(4,1)=\dfrac26=\dfrac13$.
+@s Write L
+$$L(x,y)=3+\tfrac13(x-4)+\tfrac13(y-1)$$
+@a $L(x,y)=3+\tfrac13(x-4)+\tfrac13(y-1)$
+
+
+@@topic dr-l2 | Estimate with L | Linearization (Q3) · about 8 min
+@learn
+Build $L$ the same way: value, slopes, write it.
+
+Then put the new point into $L$. The brackets turn into small numbers: **new minus old**.
+
+“Standard linear approximation” just means $f(x,y)\approx L(x,y)$.
+
+@q Drill · L2 Q1
+Consider the function $f(x,y)=xy^2+x$.
+(i) Find the linearization of $f$ at the point $(1,2)$.
+(ii) Use the standard linear approximation to estimate the value of $f(1.1,\,1.9)$.
+@s Value at the point
+$$f(1,2)=4+1=5$$
+@s Slopes at the point
+$f_x=y^2+1$, so $f_x(1,2)=5$.
+
+$f_y=2xy$, so $f_y(1,2)=4$.
+@s Write L
+$$L(x,y)=5+5(x-1)+4(y-2)$$
+@s Put the new point in
+New minus old: $x-1=1.1-1=0.1$ and $y-2=1.9-2=-0.1$.
+$$L(1.1,1.9)=5+5(0.1)+4(-0.1)=5+0.5-0.4$$
+@a (i) $L(x,y)=5+5(x-1)+4(y-2)$. (ii) $f(1.1,1.9)\approx5.1$. (The true value is $5.071$.)
+
+@q Drill · L2 Q2
+Denote the natural logarithm by $\ln$ and consider the function $f(x,y)=\ln(x^2+y)$.
+(i) Find the linearization of $f$ at the point $(1,0)$.
+(ii) Use the standard linear approximation to estimate the value of $f(1.05,\,-0.02)$.
+@s Value at the point
+$$f(1,0)=\ln1=0$$
+@s Slopes at the point
+$\ln$ rule: derivative of the inside on top, the inside on the bottom. The inside is $1$ at the point.
+
+$f_x=\dfrac{2x}{x^2+y}$, so $f_x(1,0)=2$.
+
+$f_y=\dfrac{1}{x^2+y}$, so $f_y(1,0)=1$.
+@s Write L
+$$L(x,y)=0+2(x-1)+1(y-0)=2(x-1)+y$$
+@s Put the new point in
+New minus old: $x-1=0.05$ and $y-0=-0.02$.
+$$L(1.05,-0.02)=2(0.05)-0.02=0.10-0.02$$
+@a (i) $L(x,y)=2(x-1)+y$. (ii) $f(1.05,-0.02)\approx0.08$. (The true value is $0.0793$.)
+
+@q Drill · L2 Q3
+Consider the function $f(x,y)=\dfrac{x}{y}$.
+(i) Find the linearization of $f$ at the point $(6,2)$.
+(ii) Use the standard linear approximation to estimate the value of $f(6.2,\,2.1)$.
+@s Value at the point
+$$f(6,2)=\frac62=3$$
+@s Slopes at the point
+$f_x=\dfrac1y$, so $f_x(6,2)=\dfrac12$.
+
+$f=x\,y^{-1}$, so $f_y=-\dfrac{x}{y^2}$ and $f_y(6,2)=-\dfrac64=-\dfrac32$.
+@s Write L
+$$L(x,y)=3+\tfrac12(x-6)-\tfrac32(y-2)$$
+@s Put the new point in
+New minus old: $x-6=0.2$ and $y-2=0.1$.
+$$L(6.2,2.1)=3+\tfrac12(0.2)-\tfrac32(0.1)=3+0.1-0.15$$
+@a (i) $L(x,y)=3+\tfrac12(x-6)-\tfrac32(y-2)$. (ii) $f(6.2,2.1)\approx2.95$. (The true value is $2.952$.)
+
+
+@@topic dr-l3 | Estimate a number | Linearization (Q3) · about 6 min
+@learn
+This time the question only gives an ugly number. You choose $f$ and the point.
+
+**1.** Swap the ugly numbers for $x$ and $y$. That is $f(x,y)$.
+
+**2.** Pick the nice point right beside them: $(a,b)$.
+
+**3.** Value and slopes at the nice point.
+
+**4.** Steps: $\Delta x=$ ugly $-$ nice, and $\Delta y=$ ugly $-$ nice.
+$$f\approx f(a,b)+f_x(a,b)\,\Delta x+f_y(a,b)\,\Delta y$$
+
+@q Drill · L3 Q1
+Use linear approximation to find an approximate value of
+$$(1.02)^4\,(1.99).$$
+@s Choose f and the nice point
+Swap $1.02\to x$ and $1.99\to y$: $\ f(x,y)=x^4y$.
+
+$(1.02,\,1.99)$ is right beside $(1,2)$.
+@s Value and slopes at the nice point
+$f(1,2)=2$.
+
+$f_x=4x^3y$, so $f_x(1,2)=8$.
+
+$f_y=x^4$, so $f_y(1,2)=1$.
+@s Steps
+$\Delta x=1.02-1=0.02$, $\quad\Delta y=1.99-2=-0.01$
+@s Add it up
+$$f\approx2+8(0.02)+1(-0.01)=2+0.16-0.01$$
+@a $\approx2.15$ (the true value is $2.1540$)
+
+@q Drill · L3 Q2
+Use linear approximation to find an approximate value of
+$$\sqrt{(4.04)(8.97)}.$$
+@s Choose f and the nice point
+Swap $4.04\to x$ and $8.97\to y$: $\ f(x,y)=\sqrt{xy}$.
+
+$(4.04,\,8.97)$ is right beside $(4,9)$, and $\sqrt{36}$ is easy.
+@s Value and slopes at the nice point
+$f(4,9)=\sqrt{36}=6$.
+
+Square root rule: $(\sqrt u)'=\dfrac{u'}{2\sqrt u}$. The bottom is $2\cdot6=12$.
+
+$f_x=\dfrac{y}{2\sqrt{xy}}$, so $f_x(4,9)=\dfrac{9}{12}=\dfrac34$.
+
+$f_y=\dfrac{x}{2\sqrt{xy}}$, so $f_y(4,9)=\dfrac{4}{12}=\dfrac13$.
+@s Steps
+$\Delta x=4.04-4=0.04$, $\quad\Delta y=8.97-9=-0.03$
+@s Add it up
+$$f\approx6+\tfrac34(0.04)+\tfrac13(-0.03)=6+0.03-0.01$$
+@a $\approx6.02$ (the true value is $6.0199$)
+
+
+@@topic dr-l4 | Percentage error | Linearization (Q3) · about 5 min
+@learn
+For a formula made only of products, powers and roots:
+
+**1.** Write it as powers. A root is the power $\tfrac12$. On the bottom is a negative power. Constants drop out.
+
+**2.** Each power becomes a multiplier:
+$$Q=k\,a^{m}b^{n}\quad\Longrightarrow\quad\%Q\approx m\,(\%a)+n\,(\%b)$$
+**3.** Increase is $+$. Decrease is $-$.
+
+@q Drill · L4 Q1
+The kinetic energy $E$ of a moving body is given by the equation
+$$E=\tfrac12mv^2,$$
+where $m$ is the mass and $v$ is the speed. Find the approximate percentage error in $E$ if $m$ increases by 2% and $v$ decreases by 3%.
+@s Write as powers
+$$E=\tfrac12\,m^{1}\,v^{2}$$
+@s Powers become multipliers
+The $\tfrac12$ is a constant, so it drops out:
+$$\%E\approx1\,(\%m)+2\,(\%v)$$
+@s Signs and numbers
+Increase → $+2$. Decrease → $-3$.
+$$\%E\approx1(2)+2(-3)=2-6=-4$$
+@a About a $4\%$ decrease.
+
+@q Drill · L4 Q2
+The force $F$ between two charges is given by the equation
+$$F=\frac{k\,q_1q_2}{r^2},$$
+where $q_1$ and $q_2$ are the charges, $r$ is the distance between them and $k$ is a constant. Find the approximate percentage error in $F$ if $q_1$ increases by 1%, $q_2$ increases by 2% and $r$ increases by 2%.
+@s Write as powers
+On the bottom is a negative power:
+$$F=k\,q_1^{\,1}\,q_2^{\,1}\,r^{-2}$$
+@s Powers become multipliers
+$$\%F\approx1\,(\%q_1)+1\,(\%q_2)-2\,(\%r)$$
+@s Signs and numbers
+All three increase, so all three are $+$:
+$$\%F\approx1(1)+1(2)-2(2)=1+2-4=-1$$
+@a About a $1\%$ decrease.
+
+@q Drill · L4 Q3
+The speed $v$ of a wave on a string is given by the equation
+$$v=\sqrt{\frac{T}{\mu}},$$
+where $T$ is the tension and $\mu$ is the mass per unit length. Find the approximate percentage error in $v$ if $T$ increases by 6% and $\mu$ decreases by 2%.
+@s Write as powers
+A root is the power $\tfrac12$. On the bottom is a negative power:
+$$v=T^{1/2}\,\mu^{-1/2}$$
+@s Powers become multipliers
+$$\%v\approx\tfrac12\,(\%T)-\tfrac12\,(\%\mu)$$
+@s Signs and numbers
+Increase → $+6$. Decrease → $-2$. Minus a minus is a plus:
+$$\%v\approx\tfrac12(6)-\tfrac12(-2)=3+1=4$$
+@a About a $4\%$ increase.
+
+
+@@topic dr-g0 | See it: the direction dial | Gradient (Q4) · about 5 min
+@learn
+One formula runs all of Question 4:
+$$\text{rate of change in the direction }\mathbf u=\nabla f\cdot\mathbf u\qquad(\mathbf u\text{ has length }1)$$
+$\mathbf u$ along $\nabla f$: biggest rate, equal to the length $\|\nabla f\|$.
+
+$\mathbf u$ opposite to $\nabla f$: smallest rate, $-\|\nabla f\|$.
+
+$\mathbf u$ at right angles to $\nabla f$: rate $0$.
+
+Any other direction: somewhere in between.
+@stem
+At a point $P$ the gradient is $\nabla f=\langle4,3\rangle$. You pick a direction $\mathbf u$ (length $1$). The rate of change of $f$ in that direction is $\nabla f\cdot\mathbf u$.
+
+Guess each answer below first. Then turn the dial to check.
+
+{{demo:dial}}
+
+@q Drill · G0 Q1
+In which direction is the rate of change biggest? What is the biggest rate?
+@s Biggest rate: along the gradient
+The rate is biggest when $\mathbf u$ points the same way as $\nabla f=\langle4,3\rangle$.
+@s The biggest rate is the length of the gradient
+$$\|\nabla f\|=\sqrt{16+9}=5$$
+@s As a unit vector
+Divide the gradient by its length: $\mathbf u=\left\langle\tfrac45,\tfrac35\right\rangle$.
+@a Direction $\left\langle\tfrac45,\tfrac35\right\rangle$ (the direction of $\nabla f$). Biggest rate $5$.
+
+@q Drill · G0 Q2
+Turn $\mathbf u$ to point exactly opposite to $\nabla f$. What is the rate now?
+@s Opposite direction
+$$\mathbf u=\left\langle-\tfrac45,-\tfrac35\right\rangle$$
+@s Dot product
+$$\nabla f\cdot\mathbf u=4\left(-\tfrac45\right)+3\left(-\tfrac35\right)=-\tfrac{16}{5}-\tfrac95=-5$$
+@a $-5$, which is $-\|\nabla f\|$. This is the direction of fastest decrease.
+
+@q Drill · G0 Q3
+Find a direction in which the rate of change is $0$.
+@s At right angles to the gradient
+Swap the two numbers and change one sign: $\langle4,3\rangle\to\langle3,-4\rangle$.
+
+Check: $4(3)+3(-4)=0$.
+@s Make it length 1
+The length is $\sqrt{9+16}=5$, so divide by $5$.
+@a $\left\langle\tfrac35,-\tfrac45\right\rangle$, or the opposite way $\left\langle-\tfrac35,\tfrac45\right\rangle$.
+
+@q Drill · G0 Q4
+Point $\mathbf u$ along $\mathbf i$, so $\mathbf u=\langle1,0\rangle$. What is the rate? Then try $\mathbf j$, so $\mathbf u=\langle0,1\rangle$.
+@s Dot products
+$$\langle4,3\rangle\cdot\langle1,0\rangle=4\qquad\langle4,3\rangle\cdot\langle0,1\rangle=3$$
+@a $4$ and $3$. The two numbers inside $\nabla f$ are the rates in the $x$ direction and in the $y$ direction.
+
+@q Drill · G0 Q5
+Is there a direction in which the rate of change is $6$?
+@s Smallest and biggest possible rate
+Every rate lies between $-\|\nabla f\|$ and $\|\nabla f\|$, so between $-5$ and $5$.
+@a No. $6$ is bigger than $5$, the biggest possible rate.
+
+
+@@topic dr-g1 | Gradient at a point | Gradient (Q4) · about 6 min
+@learn
+$$\nabla f=\langle f_x,\ f_y,\ f_z\rangle$$
+**1.** One partial derivative per letter. The other letters act as numbers.
+
+**2.** Put them in a vector, in the order $x,y,z$.
+
+**3.** Put the point in.
+
+@q Drill · G1 Q1
+Determine the gradient of $f(x,y)=x^3-2xy^2$ at the point $P=(2,1)$.
+@s Partial derivatives
+$$f_x=3x^2-2y^2\qquad f_y=-4xy$$
+@s At P
+$$\nabla f(2,1)=\langle12-2,\ -8\rangle=\langle10,\ -8\rangle$$
+@a $\nabla f(P)=\langle10,-8\rangle$
+
+@q Drill · G1 Q2
+Determine the gradient of $f(x,y,z)=xy+yz^2$ at the point $P=(1,2,-1)$.
+@s Partial derivatives
+$$f_x=y\qquad f_y=x+z^2\qquad f_z=2yz$$
+@s At P
+$$\nabla f(1,2,-1)=\langle2,\ 1+1,\ 2(2)(-1)\rangle=\langle2,\ 2,\ -4\rangle$$
+@a $\nabla f(P)=\langle2,2,-4\rangle$
+
+@q Drill · G1 Q3
+Determine the gradient of $T(x,y,z)=e^{2x-y^2+z}$ at the point $P=(1,1,-1)$.
+@s Partial derivatives
+Chain rule on $e$: $e^{\text{stuff}}\to e^{\text{stuff}}\times(\text{stuff})'$. Every slot keeps the same $e$ part:
+$$\nabla T=e^{2x-y^2+z}\,\langle2,\ -2y,\ 1\rangle$$
+@s At P
+The exponent is $2-1-1=0$, and $e^0=1$:
+$$\nabla T(1,1,-1)=\langle2,\ -2,\ 1\rangle$$
+@a $\nabla T(P)=\langle2,-2,1\rangle$
+
+
+@@topic dr-g2 | Unit vectors | Gradient (Q4) · about 5 min
+@learn
+A direction must have length $1$ before you use it.
+
+**From $P$ towards $Q$:** $\ \mathbf v=Q-P$ (end minus start).
+
+**Length:** $\ \|\langle a,b,c\rangle\|=\sqrt{a^2+b^2+c^2}$
+
+**Unit vector:** $\ \mathbf u=\dfrac{\mathbf v}{\|\mathbf v\|}$
+
+$a\,\mathbf i+b\,\mathbf j+c\,\mathbf k$ is the same thing as $\langle a,b,c\rangle$.
+
+@q Drill · G2 Q1
+Determine a unit vector $\mathbf u$ that points from the point $P=(2,-1)$ towards the point $Q=(-1,3)$.
+@s Arrow: end minus start
+$$\mathbf v=Q-P=\langle-1-2,\ 3-(-1)\rangle=\langle-3,\ 4\rangle$$
+@s Length
+$$\|\mathbf v\|=\sqrt{9+16}=5$$
+@s Divide by the length
+$$\mathbf u=\left\langle-\tfrac35,\ \tfrac45\right\rangle$$
+@a $\mathbf u=\left\langle-\tfrac35,\tfrac45\right\rangle$
+
+@q Drill · G2 Q2
+Determine a unit vector $\mathbf u$ that points from the point $P=(1,0,2)$ towards the point $Q=(3,-1,4)$.
+@s Arrow: end minus start
+$$\mathbf v=Q-P=\langle3-1,\ -1-0,\ 4-2\rangle=\langle2,\ -1,\ 2\rangle$$
+@s Length
+$$\|\mathbf v\|=\sqrt{4+1+4}=3$$
+@s Divide by the length
+$$\mathbf u=\tfrac13\langle2,\ -1,\ 2\rangle$$
+@a $\mathbf u=\tfrac13\langle2,-1,2\rangle$
+
+@q Drill · G2 Q3
+Find a unit vector in the direction of the vector $\mathbf v=3\mathbf i-\mathbf j+2\mathbf k$.
+@s Write it with brackets
+$$\mathbf v=\langle3,\ -1,\ 2\rangle$$
+@s Length
+$$\|\mathbf v\|=\sqrt{9+1+4}=\sqrt{14}$$
+@s Divide by the length
+The root does not simplify. Leave it as it is:
+$$\mathbf u=\frac{1}{\sqrt{14}}\langle3,\ -1,\ 2\rangle$$
+@a $\mathbf u=\dfrac{1}{\sqrt{14}}\langle3,-1,2\rangle$
+
+
+@@topic dr-g3 | Rate of change in a direction | Gradient (Q4) · about 8 min
+@learn
+“Rate of change in the direction of …” and “directional derivative” mean the same thing.
+
+**1.** Gradient at $P$.
+
+**2.** Unit vector $\mathbf u$ for the direction.
+
+**3.** Dot product:
+$$D_{\mathbf u}f=\nabla f(P)\cdot\mathbf u$$
+Multiply slot by slot and add. Positive: $f$ rises that way. Negative: $f$ falls that way.
+
+@q Drill · G3 Q1
+Find the directional derivative of $f(x,y)=xy^2-x$ at the point $P=(1,2)$ in the direction of the vector $\mathbf v=4\mathbf i+3\mathbf j$.
+@s Gradient at P
+$$\nabla f=\langle y^2-1,\ 2xy\rangle\qquad\nabla f(1,2)=\langle3,\ 4\rangle$$
+@s Unit vector
+$\mathbf v=\langle4,3\rangle$ has length $\sqrt{16+9}=5$, so $\mathbf u=\left\langle\tfrac45,\tfrac35\right\rangle$.
+@s Dot product
+$$D_{\mathbf u}f=\frac{(3)(4)+(4)(3)}{5}=\frac{24}{5}$$
+@a $\dfrac{24}{5}$
+
+@q Drill · G3 Q2
+Consider the function $f(x,y,z)=xyz+z^2$ and the points $P=(1,2,1)$ and $Q=(3,0,2)$. Find the rate of change of $f$ at $P$ in the direction from $P$ towards $Q$.
+@s Gradient at P
+$$\nabla f=\langle yz,\ xz,\ xy+2z\rangle\qquad\nabla f(1,2,1)=\langle2,\ 1,\ 4\rangle$$
+@s Unit vector
+$\mathbf v=Q-P=\langle2,-2,1\rangle$ has length $\sqrt{4+4+1}=3$, so $\mathbf u=\tfrac13\langle2,-2,1\rangle$.
+@s Dot product
+$$D_{\mathbf u}f=\frac{(2)(2)+(1)(-2)+(4)(1)}{3}=\frac{4-2+4}{3}=2$$
+@a $2$
+
+@q Drill · G3 Q3
+The temperature at a point $(x,y,z)$ is $T(x,y,z)=e^{2x-y^2+z}$. Find the rate of change of temperature at the point $P=(1,1,-1)$ in the direction from $P$ towards the point $Q=(2,3,-2)$.
+@s Gradient at P
+$\nabla T=e^{2x-y^2+z}\,\langle2,-2y,1\rangle$. At $P$ the exponent is $0$, so
+$$\nabla T(P)=\langle2,\ -2,\ 1\rangle$$
+@s Unit vector
+$\mathbf v=Q-P=\langle1,2,-1\rangle$ has length $\sqrt{1+4+1}=\sqrt6$, so $\mathbf u=\dfrac{1}{\sqrt6}\langle1,2,-1\rangle$.
+@s Dot product
+$$D_{\mathbf u}T=\frac{(2)(1)+(-2)(2)+(1)(-1)}{\sqrt6}=\frac{2-4-1}{\sqrt6}=-\frac{3}{\sqrt6}$$
+@a $-\dfrac{3}{\sqrt6}$ (negative, so the temperature falls in that direction)
+
+
+@@topic dr-g4 | Fastest, slowest, zero | Gradient (Q4) · about 10 min
+@learn
+Everything comes from $\nabla f$ at $P$ and its length $\|\nabla f\|$.
+
+**Increases fastest:** direction $\nabla f$. The rate is $\|\nabla f\|$.
+
+**Decreases fastest:** direction $-\nabla f$. The rate is $-\|\nabla f\|$.
+
+**Rate zero:** at right angles to $\nabla f$. In 2D: swap the two numbers and change one sign. Two answers, $\mathbf u$ and $-\mathbf u$.
+
+**Can the rate be $k$?** Only if $-\|\nabla f\|\le k\le\|\nabla f\|$.
+
+“As a unit vector” means divide by the length.
+
+@q Drill · G4 Q1
+Consider the function $f(x,y)=x^2+2y^2$ and the point $P=(3,2)$.
+(i) Find the directions in which $f$ increases and decreases most rapidly at $P$. Express these directions as unit vectors, and find the directional derivatives of $f$ in these directions.
+(ii) In what directions is the directional derivative of $f$ at $P$ equal to zero? Express these directions as unit vectors.
+@s Gradient and its length
+$$\nabla f=\langle2x,\ 4y\rangle\qquad\nabla f(3,2)=\langle6,\ 8\rangle$$
+$$\|\nabla f(P)\|=\sqrt{36+64}=10$$
+@s Increases most rapidly
+Direction of the gradient, divided by its length. The rate is the length:
+$$\mathbf u=\tfrac{1}{10}\langle6,8\rangle=\left\langle\tfrac35,\tfrac45\right\rangle\qquad\text{rate }10$$
+@s Decreases most rapidly
+The opposite direction. The rate is minus the length:
+$$\mathbf u=\left\langle-\tfrac35,-\tfrac45\right\rangle\qquad\text{rate }-10$$
+@s Rate zero
+Swap and change one sign: $\langle6,8\rangle\to\langle8,-6\rangle$. Check: $6(8)+8(-6)=0$. Its length is $10$:
+$$\left\langle\tfrac45,-\tfrac35\right\rangle\quad\text{and}\quad\left\langle-\tfrac45,\tfrac35\right\rangle$$
+@a (i) Increases most rapidly along $\left\langle\tfrac35,\tfrac45\right\rangle$, derivative $10$. Decreases most rapidly along $\left\langle-\tfrac35,-\tfrac45\right\rangle$, derivative $-10$. (ii) $\left\langle\tfrac45,-\tfrac35\right\rangle$ and $\left\langle-\tfrac45,\tfrac35\right\rangle$.
+
+@q Drill · G4 Q2
+Consider the function $V(x,y,z)=x^2z+y^2$ which measures the electric potential at a point $(x,y,z)$, and the point $P=(1,1,1)$.
+(i) In which direction does the potential increase fastest at $P$?
+(ii) Find the maximum rate of increase at $P$.
+(iii) In which direction does the potential decrease fastest at $P$? Express this direction as a unit vector.
+(iv) Is there a direction $\mathbf u$ in which the rate of change of $V$ at $P$ equals $-4$? Justify your answer.
+@s Gradient and its length
+$$\nabla V=\langle2xz,\ 2y,\ x^2\rangle\qquad\nabla V(1,1,1)=\langle2,\ 2,\ 1\rangle$$
+$$\|\nabla V(P)\|=\sqrt{4+4+1}=3$$
+@s Increases fastest, and the maximum rate
+Direction of the gradient: $\langle2,2,1\rangle$. The maximum rate is its length: $3$.
+@s Decreases fastest
+Opposite to the gradient, divided by the length:
+$$\mathbf u=-\tfrac13\langle2,2,1\rangle=\left\langle-\tfrac23,-\tfrac23,-\tfrac13\right\rangle$$
+@s Can the rate be −4?
+Every rate lies between $-3$ and $3$. $-4$ is below $-3$.
+@a (i) $\langle2,2,1\rangle$. (ii) $3$. (iii) $\left\langle-\tfrac23,-\tfrac23,-\tfrac13\right\rangle$. (iv) No: the smallest possible rate is $-3$.
+
+@q Drill · G4 Q3
+Consider the function $f(x,y)=x^3-y^2$ and the point $P=(1,1)$.
+(i) What are the largest and smallest possible rates of change of $f$ at $P$?
+(ii) Is there a direction in which the rate of change of $f$ at $P$ equals $3$? Justify your answer.
+(iii) Is there a direction in which the rate of change of $f$ at $P$ equals $-4$? Justify your answer.
+@s Gradient and its length
+$$\nabla f=\langle3x^2,\ -2y\rangle\qquad\nabla f(1,1)=\langle3,\ -2\rangle$$
+$$\|\nabla f(P)\|=\sqrt{9+4}=\sqrt{13}$$
+@s Largest and smallest
+$\sqrt{13}$ and $-\sqrt{13}$.
+@s Can the rate be 3?
+No calculator, so compare squares: $3=\sqrt9$ and $\sqrt9<\sqrt{13}$. So $3$ is inside the range.
+@s Can the rate be −4?
+$4=\sqrt{16}$ and $\sqrt{16}>\sqrt{13}$. So $-4$ is below $-\sqrt{13}$, outside the range.
+@a (i) Largest $\sqrt{13}$, smallest $-\sqrt{13}$. (ii) Yes, because $3\le\sqrt{13}$. (iii) No, because $-4<-\sqrt{13}$.
+
+
+@@topic dr-g5 | Full Question 4, exam wording | Gradient (Q4) · about 15 min
+@learn
+A full Question 4 is the last four pages in a row:
+
+(a) gradient at $P$ → (b) unit vector → (c) dot product → (d), (e) direction and length of the gradient.
+
+Take care with (a). Every other part uses it.
+
+@q Drill · G5 Q1
+Consider the function
+$$T(x,y,z)=xy^2+z^3$$
+which measures the temperature at a point $(x,y,z)$.
+(a) Determine the gradient of $T$ at the point $P=(2,1,-1)$.
+(b) Determine a unit vector $\mathbf u$ that points from the point $P$ towards the point $Q=(4,2,1)$.
+(c) Find the rate of change of temperature at the point $P$ in the direction of the vector $\mathbf u$.
+(d) In which direction does the temperature increase fastest at $P$?
+(e) Find the maximum rate of increase at $P$.
+@s (a) Gradient at P
+$$\nabla T=\langle y^2,\ 2xy,\ 3z^2\rangle\qquad\nabla T(2,1,-1)=\langle1,\ 4,\ 3\rangle$$
+@s (b) Unit vector
+End minus start: $\mathbf v=Q-P=\langle4-2,\ 2-1,\ 1-(-1)\rangle=\langle2,1,2\rangle$.
+
+Length $\sqrt{4+1+4}=3$, so $\mathbf u=\tfrac13\langle2,1,2\rangle$.
+@s (c) Dot product
+$$D_{\mathbf u}T=\frac{(1)(2)+(4)(1)+(3)(2)}{3}=\frac{12}{3}=4$$
+@s (d) Fastest increase
+The direction of the gradient: $\langle1,4,3\rangle$.
+@s (e) Maximum rate
+The length of the gradient:
+$$\|\nabla T(P)\|=\sqrt{1+16+9}=\sqrt{26}$$
+@a (a) $\langle1,4,3\rangle$. (b) $\tfrac13\langle2,1,2\rangle$. (c) $4$. (d) The direction $\langle1,4,3\rangle$. (e) $\sqrt{26}$.
+
+@q Drill · G5 Q2
+Consider the function $f(x,y)=x^2y-2y$ and the point $P=(2,1)$.
+(a) Determine the gradient of $f$ at the point $P$.
+(b) Find the directional derivative of $f$ at $P$ in the direction of the vector ${\mathbf v=\mathbf i-\mathbf j}$.
+(c) Find the directions in which $f$ increases and decreases most rapidly at $P$. Express these directions as unit vectors, and find the directional derivatives of $f$ in these directions.
+(d) In what directions is the directional derivative of $f$ at $P$ equal to zero? Express these directions as unit vectors.
+(e) Is there a direction $\mathbf u$ in which the rate of change of $f$ at $P$ equals $5$? Justify your answer.
+@s (a) Gradient at P
+$$\nabla f=\langle2xy,\ x^2-2\rangle\qquad\nabla f(2,1)=\langle4,\ 2\rangle$$
+@s (b) Unit vector, then dot product
+$\mathbf v=\langle1,-1\rangle$ has length $\sqrt2$, so $\mathbf u=\dfrac{1}{\sqrt2}\langle1,-1\rangle$.
+$$D_{\mathbf u}f=\frac{(4)(1)+(2)(-1)}{\sqrt2}=\frac{2}{\sqrt2}=\sqrt2$$
+@s (c) Fastest increase and decrease
+Length of the gradient: $\sqrt{16+4}=\sqrt{20}=2\sqrt5$.
+
+Increase: $\dfrac{1}{2\sqrt5}\langle4,2\rangle=\dfrac{1}{\sqrt5}\langle2,1\rangle$, derivative $2\sqrt5$.
+
+Decrease: $-\dfrac{1}{\sqrt5}\langle2,1\rangle$, derivative $-2\sqrt5$.
+@s (d) Rate zero
+Swap and change one sign: $\langle4,2\rangle\to\langle2,-4\rangle$. Its length is also $2\sqrt5$, so divide by that:
+$$\frac{1}{\sqrt5}\langle1,-2\rangle\quad\text{and}\quad\frac{1}{\sqrt5}\langle-1,2\rangle$$
+@s (e) Can the rate be 5?
+The biggest rate is $2\sqrt5=\sqrt{20}$. Compare squares: $5=\sqrt{25}>\sqrt{20}$.
+@a (a) $\langle4,2\rangle$. (b) $\sqrt2$. (c) Increases most rapidly along $\tfrac{1}{\sqrt5}\langle2,1\rangle$, derivative $2\sqrt5$. Decreases most rapidly along $-\tfrac{1}{\sqrt5}\langle2,1\rangle$, derivative $-2\sqrt5$. (d) $\tfrac{1}{\sqrt5}\langle1,-2\rangle$ and $\tfrac{1}{\sqrt5}\langle-1,2\rangle$. (e) No: $5$ is bigger than the biggest rate $2\sqrt5$.
+
+
+@@topic dr-o1 | Left side first | Second order ODE (Q6b) · about 4 min
+@learn
+Every Question 6(b) starts the same way: solve the left side with the right side set to $0$. That answer is called $y_h$.
+
+Swap $y''\to r^2$, $\ y'\to r$, $\ y\to1$ and solve for $r$.
+
+Two different roots $r_1,r_2$:
+$$y_h=C_1e^{r_1t}+C_2e^{r_2t}$$
+One root $r$, twice:
+$$y_h=(C_1+C_2t)\,e^{rt}$$
+Complex roots $\alpha\pm\beta i$:
+$$y_h=e^{\alpha t}\left(C_1\cos\beta t+C_2\sin\beta t\right)$$
+
+@q Drill · O1 Q1
+Find the general solution of $y''-5y'+6y=0$.
+@s Roots
+$$r^2-5r+6=(r-2)(r-3)=0\Rightarrow r=2,\ 3$$
+@s Which case
+Two different roots: one $e$ for each root.
+@a $y=C_1e^{2t}+C_2e^{3t}$
+
+@q Drill · O1 Q2
+Find the general solution of $y''+2y'=0$.
+@s Roots
+There is no plain $y$ term, so take out $r$:
+$$r^2+2r=r(r+2)=0\Rightarrow r=0,\ -2$$
+@s Which case
+Two different roots. The root $0$ gives $e^{0t}=1$, a plain constant.
+@a $y=C_1+C_2e^{-2t}$
+
+@q Drill · O1 Q3
+Find the general solution of $y''-6y'+9y=0$.
+@s Roots
+$$r^2-6r+9=(r-3)^2=0\Rightarrow r=3\ \text{(twice)}$$
+@s Which case
+One root twice: the second part gets an extra $t$.
+@a $y=(C_1+C_2t)\,e^{3t}$
+
+@q Drill · O1 Q4
+Find the general solution of $y''+9y=0$.
+@s Roots
+$$r^2+9=0\Rightarrow r^2=-9\Rightarrow r=\pm3i$$
+@s Which case
+Complex with $\alpha=0$ and $\beta=3$. $e^{0t}=1$, so there is no $e$ in front.
+@a $y=C_1\cos3t+C_2\sin3t$
+
+@q Drill · O1 Q5
+Find the general solution of $y''+2y'+5y=0$.
+@s Roots
+It does not factorise, so use the formula:
+$$r=\frac{-2\pm\sqrt{4-20}}{2}=\frac{-2\pm4i}{2}=-1\pm2i$$
+@s Which case
+Complex with $\alpha=-1$ and $\beta=2$.
+@a $y=e^{-t}\left(C_1\cos2t+C_2\sin2t\right)$
+
+
+@@topic dr-o2 | Pick the guess | Second order ODE (Q6b) · about 6 min
+@learn
+The right side is not $0$, so the answer is $y=y_h+y_p$. You get $y_p$ by **guessing its shape**. Copy the shape of the right side:
+
+Polynomial of degree $n$ → a full polynomial of degree $n$: $\ At+B$, $\ \ At^2+Bt+C$
+
+$e^{kt}$ → $Ae^{kt}$
+
+$\cos kt$ or $\sin kt$ → $A\cos kt+B\sin kt$ (always both)
+
+A sum → add the guesses
+
+**Then check for a clash.** Is a piece of your guess already in $y_h$? If yes, multiply that piece by $t$.
+
+@q Drill · O2 Q1
+Write down $y_h$ and the form of the guess $y_p$ for $y''-5y'+6y=4t$. Do not find the constants.
+@s Left side
+$(r-2)(r-3)=0$, so $y_h=C_1e^{2t}+C_2e^{3t}$.
+@s Shape of the right side
+$4t$ is a polynomial of degree $1$. Guess the full degree $1$ polynomial: $At+B$.
+@s Clash check
+$y_h$ has only $e^{2t}$ and $e^{3t}$. No clash.
+@a $y_h=C_1e^{2t}+C_2e^{3t}$, $\quad y_p=At+B$
+
+@q Drill · O2 Q2
+Write down $y_h$ and the form of the guess $y_p$ for $y''-5y'+6y=7e^{-t}$. Do not find the constants.
+@s Left side
+Same left side: $y_h=C_1e^{2t}+C_2e^{3t}$.
+@s Shape of the right side
+$e^{-t}$ → guess $Ae^{-t}$.
+@s Clash check
+$e^{-t}$ is not $e^{2t}$ or $e^{3t}$. No clash.
+@a $y_h=C_1e^{2t}+C_2e^{3t}$, $\quad y_p=Ae^{-t}$
+
+@q Drill · O2 Q3
+Write down $y_h$ and the form of the guess $y_p$ for $y''-5y'+6y=e^{2t}$. Do not find the constants.
+@s Left side
+Same left side: $y_h=C_1e^{2t}+C_2e^{3t}$.
+@s Shape of the right side
+$e^{2t}$ → the normal guess is $Ae^{2t}$.
+@s Clash check
+$e^{2t}$ is already in $y_h$. **Clash.** Multiply the guess by $t$.
+@a $y_h=C_1e^{2t}+C_2e^{3t}$, $\quad y_p=At\,e^{2t}$
+
+@q Drill · O2 Q4
+Write down $y_h$ and the form of the guess $y_p$ for $y''+9y=2\sin t$. Do not find the constants.
+@s Left side
+$r=\pm3i$, so $y_h=C_1\cos3t+C_2\sin3t$.
+@s Shape of the right side
+$\sin t$ → guess both: $A\cos t+B\sin t$.
+@s Clash check
+$\sin t$ is not $\sin3t$. The number beside $t$ is different, so no clash.
+@a $y_h=C_1\cos3t+C_2\sin3t$, $\quad y_p=A\cos t+B\sin t$
+
+@q Drill · O2 Q5
+Write down $y_h$ and the form of the guess $y_p$ for $y''+9y=\cos3t$. Do not find the constants.
+@s Left side
+Same left side: $y_h=C_1\cos3t+C_2\sin3t$.
+@s Shape of the right side
+$\cos3t$ → the normal guess is $A\cos3t+B\sin3t$.
+@s Clash check
+$\cos3t$ and $\sin3t$ are already in $y_h$. **Clash.** Multiply the whole guess by $t$.
+@a $y_h=C_1\cos3t+C_2\sin3t$, $\quad y_p=t\left(A\cos3t+B\sin3t\right)$
+
+@q Drill · O2 Q6
+Write down $y_h$ and the form of the guess $y_p$ for $y''+2y'+5y=3t^2+e^{t}$. Do not find the constants.
+@s Left side
+$r=-1\pm2i$, so $y_h=e^{-t}\left(C_1\cos2t+C_2\sin2t\right)$.
+@s Shape of the right side
+A sum, so add the guesses. $3t^2$ → $At^2+Bt+C$. $\ e^{t}$ → $De^{t}$.
+@s Clash check
+Nothing in the guess looks like $e^{-t}\cos2t$ or $e^{-t}\sin2t$. No clash.
+@a $y_h=e^{-t}\left(C_1\cos2t+C_2\sin2t\right)$, $\quad y_p=At^2+Bt+C+De^{t}$
+
+@q Drill · O2 Q7
+Write down $y_h$ and the form of the guess $y_p$ for $y''+2y'=6$. Do not find the constants.
+@s Left side
+$r(r+2)=0$, so $y_h=C_1+C_2e^{-2t}$.
+@s Shape of the right side
+$6$ is a constant (a polynomial of degree $0$) → the normal guess is a constant $A$.
+@s Clash check
+A plain constant is already in $y_h$ (the $C_1$). **Clash.** Multiply the guess by $t$.
+@a $y_h=C_1+C_2e^{-2t}$, $\quad y_p=At$
+
+
+@@topic dr-o3 | Find the constants | Second order ODE (Q6b) · about 15 min
+@learn
+The same six steps every time:
+
+**1.** $y_h$ (left side, right side $=0$).
+
+**2.** Guess $y_p$ from the right side. Check for a clash.
+
+**3.** Differentiate the guess twice.
+
+**4.** Put $y_p$, $y_p'$, $y_p''$ into the left side.
+
+**5.** Match it with the right side to get $A,B,\dots$
+
+**6.** Answer: $y=y_h+y_p$.
+
+@q Drill · O3 Q1
+Let $y$ be a function of the variable $t$. Find the general solution of the inhomogeneous differential equation
+$$y''-4y'+3y=9t.$$
+@s Step 1: $y_h$
+$$r^2-4r+3=(r-1)(r-3)=0\Rightarrow r=1,\ 3$$
+$$y_h=C_1e^{t}+C_2e^{3t}$$
+@s Step 2: guess
+The right side has degree $1$: $\ y_p=At+B$. No clash.
+@s Step 3: differentiate twice
+$$y_p'=A\qquad y_p''=0$$
+@s Step 4: put it in
+$$y_p''-4y_p'+3y_p=0-4A+3(At+B)=3At+(3B-4A)$$
+@s Step 5: match with $9t$
+$t$: $\ 3A=9\Rightarrow A=3$
+
+Number: $\ 3B-4A=0\Rightarrow3B=12\Rightarrow B=4$
+@s Step 6: add
+$$y=y_h+y_p$$
+@a $y=C_1e^{t}+C_2e^{3t}+3t+4$
+
+@q Drill · O3 Q2
+Let $y$ be a function of the variable $t$. Find the general solution of the inhomogeneous differential equation
+$$y''-y'-6y=6e^{2t}.$$
+@s Step 1: $y_h$
+$$r^2-r-6=(r-3)(r+2)=0\Rightarrow r=3,\ -2$$
+$$y_h=C_1e^{3t}+C_2e^{-2t}$$
+@s Step 2: guess
+$y_p=Ae^{2t}$. Clash check: $y_h$ has $e^{-2t}$, not $e^{2t}$. The sign is different, so no clash.
+@s Step 3: differentiate twice
+$$y_p'=2Ae^{2t}\qquad y_p''=4Ae^{2t}$$
+@s Step 4: put it in
+$$y_p''-y_p'-6y_p=(4-2-6)\,Ae^{2t}=-4Ae^{2t}$$
+@s Step 5: match with $6e^{2t}$
+$$-4A=6\Rightarrow A=-\tfrac32$$
+@s Step 6: add
+$$y=y_h+y_p$$
+@a $y=C_1e^{3t}+C_2e^{-2t}-\dfrac32e^{2t}$
+
+@q Drill · O3 Q3
+Let $y$ be a function of the variable $t$. Find the general solution of the inhomogeneous differential equation
+$$y''+2y'+y=4\cos(t).$$
+@s Step 1: $y_h$
+$$r^2+2r+1=(r+1)^2=0\Rightarrow r=-1\ \text{(twice)}$$
+$$y_h=(C_1+C_2t)\,e^{-t}$$
+@s Step 2: guess
+$\cos t$ → both: $\ y_p=A\cos t+B\sin t$. No clash.
+@s Step 3: differentiate twice
+$$y_p'=-A\sin t+B\cos t\qquad y_p''=-A\cos t-B\sin t$$
+@s Step 4: put it in
+Collect the $\cos t$ terms and the $\sin t$ terms of $y_p''+2y_p'+y_p$:
+
+$\cos t$: $\ -A+2B+A=2B$
+
+$\sin t$: $\ -B-2A+B=-2A$
+$$y_p''+2y_p'+y_p=2B\cos t-2A\sin t$$
+@s Step 5: match with $4\cos t$
+$\cos t$: $\ 2B=4\Rightarrow B=2$
+
+$\sin t$: $\ -2A=0\Rightarrow A=0$
+
+So $y_p=2\sin t$. The right side was a $\cos$ and the answer is a $\sin$. That is why you always guess both.
+@s Step 6: add
+$$y=y_h+y_p$$
+@a $y=(C_1+C_2t)\,e^{-t}+2\sin t$
+
+
+@@topic dr-o4 | Sums and clashes | Second order ODE (Q6b) · about 15 min
+@learn
+The same six steps. Two twists:
+
+**Sum on the right:** guess each piece and add the guesses. Then match each kind of term on its own: $t^2$, $t$, number, $\cos$, $\sin$, $e$.
+
+**Clash:** a piece of the guess is already in $y_h$ → multiply that piece by $t$. Use the product rule when you differentiate it.
+
+Not a clash: $\cos t$ with $\cos2t$. Not a clash: $e^{2t}$ with $e^{-2t}$.
+
+@q Drill · O4 Q1
+Let $y$ be a function of the variable $t$. Find the general solution of the inhomogeneous differential equation
+$$y''+9y=9t^2+8\cos(t).$$
+@s Step 1: $y_h$
+$$r^2+9=0\Rightarrow r=\pm3i$$
+$$y_h=C_1\cos3t+C_2\sin3t$$
+@s Step 2: guess (sum)
+Degree $2$ polynomial plus $\cos t$:
+$$y_p=At^2+Bt+C+D\cos t+E\sin t$$
+No clash: $\cos t$ is not $\cos3t$.
+@s Step 3: differentiate twice
+$$y_p'=2At+B-D\sin t+E\cos t$$
+$$y_p''=2A-D\cos t-E\sin t$$
+@s Step 4: put it in
+$$y_p''+9y_p=9At^2+9Bt+(2A+9C)+8D\cos t+8E\sin t$$
+@s Step 5: match with $9t^2+8\cos t$
+$t^2$: $\ 9A=9\Rightarrow A=1$
+
+$t$: $\ 9B=0\Rightarrow B=0$
+
+Number: $\ 2A+9C=0\Rightarrow C=-\tfrac29$
+
+$\cos t$: $\ 8D=8\Rightarrow D=1$
+
+$\sin t$: $\ 8E=0\Rightarrow E=0$
+@s Step 6: add
+$$y=y_h+y_p$$
+@a $y=C_1\cos3t+C_2\sin3t+t^2-\dfrac29+\cos t$
+
+@q Drill · O4 Q2
+Let $y$ be a function of the variable $t$. Find the general solution of the inhomogeneous differential equation
+$$y''-5y'+4y=6e^{t}.$$
+@s Step 1: $y_h$
+$$r^2-5r+4=(r-1)(r-4)=0\Rightarrow r=1,\ 4$$
+$$y_h=C_1e^{t}+C_2e^{4t}$$
+@s Step 2: guess (clash)
+The normal guess is $Ae^{t}$, but $e^{t}$ is already in $y_h$. Multiply by $t$:
+$$y_p=At\,e^{t}$$
+@s Step 3: differentiate twice (product rule)
+$$y_p'=A(1+t)\,e^{t}\qquad y_p''=A(2+t)\,e^{t}$$
+@s Step 4: put it in
+Every term has $e^{t}$, so look at what is in front of it:
+$$A(2+t)-5A(1+t)+4At=2A-5A+(A-5A+4A)\,t=-3A$$
+The $t$ terms cancel. They always do after a clash.
+@s Step 5: match with $6e^{t}$
+$$-3A=6\Rightarrow A=-2$$
+@s Step 6: add
+$$y=y_h+y_p$$
+@a $y=C_1e^{t}+C_2e^{4t}-2t\,e^{t}$
+
+@q Drill · O4 Q3
+Let $y$ be a function of the variable $t$. Find the general solution of the inhomogeneous differential equation
+$$y''+4y=8\cos(2t).$$
+@s Step 1: $y_h$
+$$r^2+4=0\Rightarrow r=\pm2i$$
+$$y_h=C_1\cos2t+C_2\sin2t$$
+@s Step 2: guess (clash)
+The normal guess is $A\cos2t+B\sin2t$, but both are already in $y_h$. Multiply by $t$:
+$$y_p=t\left(A\cos2t+B\sin2t\right)$$
+@s Step 3: differentiate twice (product rule)
+$$y_p'=\left(A\cos2t+B\sin2t\right)+t\left(-2A\sin2t+2B\cos2t\right)$$
+$$y_p''=2\left(-2A\sin2t+2B\cos2t\right)+t\left(-4A\cos2t-4B\sin2t\right)$$
+@s Step 4: put it in
+The last bracket of $y_p''$ is exactly $-4y_p$, so it cancels with $+4y_p$:
+$$y_p''+4y_p=-4A\sin2t+4B\cos2t$$
+@s Step 5: match with $8\cos2t$
+$\cos2t$: $\ 4B=8\Rightarrow B=2$
+
+$\sin2t$: $\ -4A=0\Rightarrow A=0$
+
+So $y_p=2t\sin2t$.
+@s Step 6: add
+$$y=y_h+y_p$$
+@a $y=C_1\cos2t+C_2\sin2t+2t\sin2t$
+
+
+@@topic dr-o5 | Full Question 6(b), exam wording | Second order ODE (Q6b) · about 15 min
+@learn
+An initial value problem is the general solution first, then the conditions **last**.
+
+**1 to 6.** Find $y=y_h+y_p$ exactly as before.
+
+**7.** Differentiate it to get $y'$.
+
+**8.** Put $t=0$ into $y$ and into $y'$. That gives two equations for $C_1$ and $C_2$.
+
+Never use the conditions on $y_h$ alone.
+
+@q Drill · O5 Q1
+Let $y$ be a function of the variable $t$. Solve the initial value problem
+$$y''+4y'+3y=6t+8,\qquad y(0)=2,\quad y'(0)=-2.$$
+@s Step 1: $y_h$
+$$r^2+4r+3=(r+1)(r+3)=0\Rightarrow r=-1,\ -3$$
+$$y_h=C_1e^{-t}+C_2e^{-3t}$$
+@s Step 2: guess
+The right side has degree $1$: $\ y_p=At+B$. No clash.
+@s Steps 3 and 4: differentiate and put it in
+$y_p'=A$ and $y_p''=0$:
+$$y_p''+4y_p'+3y_p=4A+3(At+B)=3At+(4A+3B)$$
+@s Step 5: match with $6t+8$
+$t$: $\ 3A=6\Rightarrow A=2$
+
+Number: $\ 4A+3B=8\Rightarrow8+3B=8\Rightarrow B=0$
+
+So $y_p=2t$.
+@s Step 6: general solution, and its derivative
+$$y=C_1e^{-t}+C_2e^{-3t}+2t$$
+$$y'=-C_1e^{-t}-3C_2e^{-3t}+2$$
+@s Steps 7 and 8: the conditions, at the very end
+$y(0)=2$: $\ C_1+C_2=2$
+
+$y'(0)=-2$: $\ -C_1-3C_2+2=-2\Rightarrow C_1+3C_2=4$
+
+Subtract the first from the second: $2C_2=2$, so $C_2=1$ and $C_1=1$.
+@a $y=e^{-t}+e^{-3t}+2t$
+
+@q Drill · O5 Q2
+Let $y$ be a function of the variable $t$. Solve the initial value problem
+$$y''+4y=3\cos(t),\qquad y(0)=2,\quad y'(0)=2.$$
+@s Step 1: $y_h$
+$$r^2+4=0\Rightarrow r=\pm2i$$
+$$y_h=C_1\cos2t+C_2\sin2t$$
+@s Step 2: guess
+$\cos t$ → both: $\ y_p=A\cos t+B\sin t$. No clash: $\cos t$ is not $\cos2t$.
+@s Steps 3 and 4: differentiate and put it in
+$y_p''=-A\cos t-B\sin t$:
+$$y_p''+4y_p=3A\cos t+3B\sin t$$
+@s Step 5: match with $3\cos t$
+$\cos t$: $\ 3A=3\Rightarrow A=1$
+
+$\sin t$: $\ 3B=0\Rightarrow B=0$
+
+So $y_p=\cos t$.
+@s Step 6: general solution, and its derivative
+$$y=C_1\cos2t+C_2\sin2t+\cos t$$
+$$y'=-2C_1\sin2t+2C_2\cos2t-\sin t$$
+@s Steps 7 and 8: the conditions, at the very end
+At $t=0$: $\cos0=1$ and $\sin0=0$.
+
+$y(0)=2$: $\ C_1+1=2\Rightarrow C_1=1$
+
+$y'(0)=2$: $\ 2C_2=2\Rightarrow C_2=1$
+@a $y=\cos2t+\sin2t+\cos t$

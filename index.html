@@ -129,7 +129,8 @@ details.notes .body{padding:2px 0 14px}
 .try{color:var(--mute);font-style:italic;margin-top:14px}
 .sol{margin-top:22px}
 .sol>.lab{font-style:italic;margin-bottom:4px;color:var(--c)}
-.step{display:grid;grid-template-columns:2.4em 1fr;margin-top:14px}
+.step{display:grid;grid-template-columns:2.4em minmax(0,1fr);margin-top:14px}
+.step>div{min-width:0}
 .step .n{font-weight:700;color:var(--c)}
 .step h3{font-size:inherit;font-style:italic;font-weight:400;margin:0}
 .ans{border:1.5px solid var(--ok);background:#effaf3;padding:10px 18px;margin-top:20px}
@@ -240,6 +241,41 @@ a.pdfl:hover{background:#eef3fd}
 .recipe .h{font-weight:700;color:var(--acc);cursor:pointer}
 .recipe .lk{display:inline-block;margin-top:6px;color:var(--acc);text-decoration:underline;text-underline-offset:3px}
 
+/* ---------- drill: section names in the group, and the direction dial ---------- */
+.grpb .gsec{font-weight:700;font-size:14px;color:var(--c);margin:9px 8px 2px 6px;border-bottom:1px solid var(--hair);padding-bottom:1px}
+.grpb .gsec:first-child{margin-top:3px}
+.qbar button.gs{margin-left:12px}
+.dstem{font-size:20px}
+.demo{border:1px solid var(--hair);border-left:3px solid var(--c);padding:10px 16px 14px;margin:14px 0 6px;max-width:560px;font-size:17px}
+.demo svg{display:block;width:100%;max-width:330px;margin:0 auto;touch-action:pan-y;cursor:pointer}
+.demo .dax{stroke:#c9c9c9;stroke-width:1}
+.demo .dring{stroke:#c9c9c9;stroke-width:1;fill:none;stroke-dasharray:2 4}
+.demo .dray{stroke:#111;stroke-width:1;stroke-dasharray:5 4}
+.demo .dg{stroke:#b3261e;stroke-width:3}.demo .dgh{fill:#b3261e}
+.demo .du{stroke:#111;stroke-width:3.5}.demo .duh{fill:#111}
+.demo .dsh{stroke-width:9;stroke-linecap:round;opacity:.5}
+.demo .dsh.pos{stroke:#1f4fbf}.demo .dsh.neg{stroke:#c2410c}
+.demo .dperp{stroke:#777;stroke-width:1;stroke-dasharray:3 3}
+.demo .dh{fill:#fff;stroke:#111;stroke-width:2;cursor:grab;touch-action:none}
+.demo .dp{fill:#111}
+.demo svg text{font-size:14px;fill:#111;font-family:KaTeX_Main,serif}
+.demo svg text.tg{fill:#b3261e;font-weight:700}
+.demo .dbtn{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.demo .dbtn button{border:1px solid var(--c);color:var(--c);padding:2px 10px;background:#fff;font-size:15.5px}
+.demo .dbtn button:hover{background:var(--ct)}
+.demo input[type=range]{width:100%;margin:10px 0 2px;accent-color:var(--c)}
+.demo .dout{font-variant-numeric:tabular-nums;margin-top:6px}
+.demo .dout b.pos{color:#1f4fbf}.demo .dout b.neg{color:#c2410c}
+.demo .dmeter{position:relative;height:22px;margin:8px 0 0}
+.demo .dmeter .tr{position:absolute;left:0;right:0;top:10px;height:2px;background:#bbb}
+.demo .dmeter .mk{position:absolute;top:3px;width:3px;height:16px;background:var(--c);margin-left:-1.5px}
+.demo .dmeter .z{position:absolute;left:50%;top:6px;width:1px;height:10px;background:#777}
+.demo .dlab{display:flex;justify-content:space-between;font-size:14px;color:var(--mute)}
+.demo .dmsg{margin-top:6px;font-style:italic;color:var(--mute);min-height:1.6em}
+.demo .dkey{font-size:14.5px;color:var(--mute);margin-top:4px}
+.demo .dkey i{display:inline-block;width:22px;height:0;border-top:3px solid;vertical-align:middle;margin:0 4px 0 10px;font-style:normal}
+.demo .dkey i:first-child{margin-left:0}
+
 #menu{display:none}
 @media (max-width:860px){
   .app{display:block}
@@ -249,7 +285,7 @@ a.pdfl:hover{background:#eef3fd}
   main{padding-top:18px}
   h2{font-size:25px}
   .head{font-size:14px}.head .sc{display:none}
-  .step{grid-template-columns:1.8em 1fr}
+  .step{grid-template-columns:1.8em minmax(0,1fr)}
   .qbar{gap:5px;padding:6px 0 5px}
   .qbar .lab,.qbar .w{display:none}
   .qbar button{padding:1px 7px;min-width:2.5em}
@@ -269,7 +305,7 @@ a.pdfl:hover{background:#eef3fd}
 </div>
 <button class="nbtn" id="nbtn">✎ Notes</button>
 <div class="npanel" id="npanel"></div>
-<script src="data.js?v=b73e1a56"></script>
+<script src="data.js?v=4f47997e"></script>
 <script src="mynotes.js?v=19"></script>
 <script>
 (function(){
@@ -277,12 +313,14 @@ var KEY='mathlockin-v1', st={}, mode='core', D, list;
 try{mode=localStorage.getItem(KEY+'-mode')||'core'}catch(e){}
 if(!window.DATA[mode])mode='core';
 function strip(s){return s.replace(/^\d+\s*·\s*/,'')}
+// one page per whole mock question, per Quick start topic, or per Drill page
+function isPg(t){return !!(t.mock||t.quick||t.drill)}
 // flatten every question into one numbered list: part.topic.question
 // Quick start topics and mock exam questions are ONE page each (x.pg): all their questions / parts on the same page
 function load(){
   D=window.DATA[mode];list=[];
   D.forEach(function(p,pi){p.topics.forEach(function(t,ti){
-    if(t.mock||t.quick){list.push({p:p,t:t,q:t.qs[0],pg:true,pi:pi+1,ti:ti+1,qi:1,num:(pi+1)+'.'+(ti+1),first:true});return}
+    if(isPg(t)){list.push({p:p,t:t,q:t.qs[0],pg:true,pi:pi+1,ti:ti+1,qi:1,num:(pi+1)+'.'+(ti+1),first:true});return}
     t.qs.forEach(function(q,qi){
       list.push({p:p,t:t,q:q,pi:pi+1,ti:ti+1,qi:qi+1,num:(pi+1)+'.'+(ti+1)+'.'+(qi+1),first:qi===0});
     })})});
@@ -305,6 +343,7 @@ function bmFind(b){var D2=window.DATA[b.m];if(!D2)return null;
   return null}
 function bmLabel(f,m){var t=f.t,q=f.q;
   if(t.quick)return 'Quick start · '+t.tnum+' '+t.title+(t.qs.length>1?' · Q'+(f.k+1):'');
+  if(t.drill)return 'Drill · '+t.tnum+' '+t.title+' · Q'+(f.k+1);
   if(t.mock)return 'Mock '+t.id.charAt(2).toUpperCase()+' · Q'+t.id.slice(5)+' '+q.lbl;
   return (m==='off'?'Off path · ':'')+(f.pi+1)+'.'+(f.ti+1)+'.'+(f.k+1)+' '+tshort(t)+' · '+short(q.ref)}
 function goBm(b){var f=bmFind(b);if(!f)return;
@@ -322,10 +361,10 @@ function countdown(full){var ms=EXAM-Date.now();if(ms<=0)return full?'The exam h
 var XQ=[
   ['Q1','Domain of functions, limits, continuity',['c-domains','c-limits','c-continuity','x-q1','mka-q1','mkb-q1','mkc-q1']],
   ['Q2','Partial derivatives, chain rule',['c-partials','c-chain','x-q2','mka-q2','mkb-q2','mkc-q2']],
-  ['Q3','Implicit partial differentiation, Jacobian matrix and determinant, approximate percentage change, linearization, standard linear approximation',['c-implicit','c-jacobian','c-approx','x-q3','mka-q3','mkb-q3','mkc-q3']],
-  ['Q4','Directional derivatives, gradients',['c-gradient','c-directions','x-q4','mka-q4','mkb-q4','mkc-q4']],
+  ['Q3','Implicit partial differentiation, Jacobian matrix and determinant, approximate percentage change, linearization, standard linear approximation',['c-implicit','c-jacobian','c-approx','x-q3','mka-q3','mkb-q3','mkc-q3','dr-l1']],
+  ['Q4','Directional derivatives, gradients',['c-gradient','c-directions','x-q4','mka-q4','mkb-q4','mkc-q4','dr-g0']],
   ['Q5','Tangent planes to level surfaces, finding critical points, classifying critical points (leading principal minors test, second derivatives test)',['c-tangent','c-critical','c-critical3','x-q5','mka-q5','mkb-q5','mkc-q5']],
-  ['Q6','Lagrange multipliers; second order linear ODEs and IVPs with constant coefficients',['c-lagrange','c-homog','c-undet','x-q6','mka-q6','mkb-q6','mkc-q6']]];
+  ['Q6','Lagrange multipliers; second order linear ODEs and IVPs with constant coefficients',['c-lagrange','c-homog','c-undet','x-q6','mka-q6','mkb-q6','mkc-q6','dr-o1']]];
 // Three mock exams: [letter, first topic id, what it covers]
 var MOCKS=[['A','mka-q1','Closest to the sample exam: the same question types with new numbers.'],
   ['B','mkb-q1','The other problem sheet types: a 0/0 limit, a limit that does not exist, a hence-show identity, a linearization, direction problems, a saddle point, two real constraints, an initial value problem.'],
@@ -344,21 +383,30 @@ function stOf(x){var a=partsOf(x).map(function(q){return st[q.id]||''});
 function setAll(x,v){partsOf(x).forEach(function(q){if(v)st[q.id]=v;else delete st[q.id]});save()}
 function toggleEntry(x,v){setAll(x,stOf(x)===v?'':v);render()}
 // Quick start and the mock exams are collapsible groups at the top of the contents
-function grpKey(p){var t=p.topics[0];return t.mock?t.id.charAt(2).toUpperCase():t.quick?'QS':''}
+function grpKey(p){var t=p.topics[0];return t.mock?t.id.charAt(2).toUpperCase():t.quick?'QS':t.drill?'DR':''}
+function grpTitle(p){return grpKey(p)==='DR'?'Drill: linearization, Q4, Q6(b)':strip(p.title)}
 function pdfOf(p){var k=grpKey(p);return k==='QS'?'mocks/quick-start.pdf':'mocks/mock-exam-'+k.toLowerCase()+'.pdf'}
 var gopen={};try{gopen=JSON.parse(localStorage.getItem(KEY+'-gopen'))||{}}catch(e){}
+if(gopen.DR===undefined)gopen.DR=true;   // the Drill starts open
 function saveG(){try{localStorage.setItem(KEY+'-gopen',JSON.stringify(gopen))}catch(e){}}
 function openCur(){var x=list[cur];if(x&&x.pg){var k=grpKey(x.p);if(!gopen[k]){gopen[k]=true;saveG()}}}
 function restore(){cur=0;try{var h=localStorage.getItem(KEY+'-at-'+mode),k=+localStorage.getItem(KEY+'-ati-'+mode);
   var has=function(x){return partsOf(x).some(function(q){return q.id===h})};
   if(list[k]&&has(list[k])){cur=k;return}for(var i=0;i<list.length;i++)if(has(list[i])){cur=i;break}}catch(e){}}
 restore();
+// The first visit after the Drill was added lands on its first page (once). The link #drill always opens it.
+(function(){var first=false;try{first=!localStorage.getItem(KEY+'-drill');localStorage.setItem(KEY+'-drill','1')}catch(e){}
+  var asked=location.hash==='#drill';
+  if(location.hash==='#exam'||(!asked&&!first))return;
+  if(mode!=='core'){mode='core';try{localStorage.setItem(KEY+'-mode',mode)}catch(e){}load()}
+  for(var i=0;i<list.length;i++)if(list[i].t.drill){cur=i;break}
+  if(asked)try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}})();
 function el(tag,cls,html){var e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e}
 function math(node){if(window.renderMathInElement)renderMathInElement(node,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false})}
 function short(ref){if(ref.indexOf('Sample exam · ')===0)return 'Exam '+ref.slice(14);if(ref.indexOf('Exam style · ')===0)return 'Exam-style '+ref.slice(13);return ref.replace(/^(Sheet \d+|Sample exam) · /,'').replace(/^Sheet (\d+)$/,'Sheet $1')}
 function sheet(ref){var m=ref.match(/^Sheet (\d+)/);return m?'S'+m[1]+' ':''}
-function tshort(t){return t.quick?t.title:t.title.replace(/^.*?:\s*/,'')}
-function tnum(x){return x.t.quick?x.t.tnum:'Q'+x.ti}
+function tshort(t){return (t.quick||t.drill)?t.title:t.title.replace(/^.*?:\s*/,'')}
+function tnum(x){return (x.t.quick||x.t.drill)?x.t.tnum:'Q'+x.ti}
 function toggleSkip(id){if(st[id]==='skip')delete st[id];else st[id]='skip';save();render()}
 function toggleSim(){if(list[cur].pg||!list[cur].q.sim)return;sim=!sim;shown=0;render();window.scrollTo(0,0)}
 function go(i){if(page==='info')hideInfo();cur=Math.max(0,Math.min(list.length-1,i));shown=0;sim=false;msh={};mfocus=null;openCur();document.getElementById('nav').classList.remove('open');render();window.scrollTo(0,0)}
@@ -371,8 +419,8 @@ function nav(stay){
   n.appendChild(el('div','sub sc','math20290 · multivariable calculus'));
   var xb=el('button','xbtn'+(page==='info'?' on':''),'<span>Exam info · Sat 5 Dec, 13:00</span><span class="cd">'+countdown(false)+'</span>');
   xb.onclick=function(){page==='info'?(hideInfo(),render()):showInfo()};n.appendChild(xb);
-  // collapsible groups: Quick start, then Mock exam A, B, C. Tap a banner to open or close it.
-  n.appendChild(el('div','toc-h sc','quick start and mock exams'));
+  // collapsible groups: the Drill, Quick start, then Mock exam A, B, C. Tap a banner to open or close it.
+  n.appendChild(el('div','toc-h sc','drill, quick start and mock exams'));
   var gs=el('div','grps');
   // Bookmarks banner: every bookmarked question, tap to jump there, x to remove
   var live=bms.filter(function(b){return bmFind(b)}),bo=!!gopen.BM;
@@ -387,17 +435,18 @@ function nav(stay){
   window.DATA.core.forEach(function(p,pi){var k=grpKey(p);if(!k)return;
     var ci=pi%6+1,open=!!gopen[k];
     var nd=p.topics.filter(function(t){return t.qs.every(function(q){return st[q.id]==='done'})}).length;
-    var h=el('button','grp c'+ci+(open?' open':''),'<span class="car">'+(open?'▾':'▸')+'</span><span class="gt">'+strip(p.title)+'</span><span class="gp">'+nd+' / '+p.topics.length+(nd===p.topics.length?' ✓':'')+'</span>');
+    var h=el('button','grp c'+ci+(open?' open':''),'<span class="car">'+(open?'▾':'▸')+'</span><span class="gt">'+grpTitle(p)+'</span><span class="gp">'+nd+' / '+p.topics.length+(nd===p.topics.length?' ✓':'')+'</span>');
     h.setAttribute('aria-expanded',open?'true':'false');
     h.onclick=function(){gopen[k]=!open;saveG();nav(true)};gs.appendChild(h);
     if(!open)return;
-    var bx=el('div','grpb c'+ci);
+    var bx=el('div','grpb c'+ci),lastSec=null;
     p.topics.forEach(function(t,ti){
+      if(t.drill&&t.sec!==lastSec){lastSec=t.sec;bx.appendChild(el('div','gsec',t.sec))}
       var x={t:t,ti:ti+1,pg:true,q:t.qs[0]},s=stOf(x),on=page==='q'&&mode==='core'&&list[cur]&&list[cur].t===t;
       var b=el('button','qlink'+(on?' on':'')+(s?' '+s:''),'<span class="num">'+tnum(x)+'</span><span class="r">'+tshort(t)+(t.qs.some(function(q){return isBm(q.id)})?' <span class="bs">★</span>':'')+'</span>'+(notes[t.id]?'<span class="nt" title="You wrote a note">✎</span>':'')+'<span class="m">'+(s==='again'?'↺':'')+'</span><span class="tk" title="Mark as got it (click again to clear)">✓</span><span class="xk" title="Mark as not studied (click again to clear)">✗</span>');
       b.onclick=function(ev){var c=ev.target.classList;if(c.contains('xk')){ev.stopPropagation();toggleEntry(x,'skip');return}if(c.contains('tk')){ev.stopPropagation();toggleEntry(x,'done');return}goTopic(t.id)};
       bx.appendChild(b)});
-    var a=el('a','pdfl',(k==='QS'?'Quick start':'Paper')+' (PDF)');a.href=pdfOf(p);a.target='_blank';a.rel='noopener';bx.appendChild(a);
+    if(k!=='DR'){var a=el('a','pdfl',(k==='QS'?'Quick start':'Paper')+' (PDF)');a.href=pdfOf(p);a.target='_blank';a.rel='noopener';bx.appendChild(a)}
     gs.appendChild(bx)});
   n.appendChild(gs);
   var ms=el('div','mode');
@@ -410,14 +459,14 @@ function nav(stay){
   n.appendChild(el('div','toc-h sc','contents'));
   var lastP=null,lastT=null;
   list.forEach(function(x,i){
-    if(x.pg)return;   // Quick start and the mocks live in the groups at the top
+    if(x.pg)return;   // the Drill, Quick start and the mocks live in the groups at the top
     if(x.p!==lastP){lastP=x.p;n.appendChild(el('div','part c'+((x.pi-1)%6+1),'<span class="num">'+x.pi+'</span><span>'+strip(x.p.title)+'</span>'))}
     if(x.t!==lastT){lastT=x.t;n.appendChild(el('div','topic c'+((x.pi-1)%6+1),'<span class="num">'+x.pi+'.'+x.ti+'</span><span>'+x.t.title+'</span>'))}
     var b=el('button','qlink c'+((x.pi-1)%6+1)+(x.q.ref.indexOf('Sample exam')===0?' ex':'')+' '+(page==='q'&&i===cur?' on':'')+(st[x.q.id]?' '+st[x.q.id]:''),'<span class="num">'+x.num+'</span><span class="r">'+short(x.q.ref)+(isBm(x.q.id)?' <span class="bs">★</span>':'')+'</span>'+(notes[x.q.id]?'<span class="nt" title="You wrote a note">✎</span>':'')+'<span class="m">'+(st[x.q.id]==='again'?'↺':'')+'</span><span class="tk" title="Mark as got it (click again to clear)">✓</span><span class="xk" title="Mark as not studied (click again to clear)">✗</span>');
     b.onclick=function(ev){var c=ev.target.classList;if(c.contains('xk')){ev.stopPropagation();toggleEntry(x,'skip');return}if(c.contains('tk')){ev.stopPropagation();toggleEntry(x,'done');return}go(i)};
     n.appendChild(b);
   });
-  if(mode==='core')n.appendChild(el('div','cut','<i>Matched to the official exam topics</i> (see Exam info). Not on the final, so taken off the site: first order ODEs, variation of parameters, 3rd/4th order ODEs. More practice is in <b>Off the exam path</b>. Quick start and the three mock exams are at the top of the contents.'));
+  if(mode==='core')n.appendChild(el('div','cut','<i>Matched to the official exam topics</i> (see Exam info). Not on the final, so taken off the site: first order ODEs, variation of parameters, 3rd/4th order ODEs. More practice is in <b>Off the exam path</b>. The Drill, Quick start and the three mock exams are at the top of the contents.'));
   else n.appendChild(el('div','cut','<i>Only if you have time.</i> Finish the exam path first. This is extra practice on the same exam topics, by chapter. Level curves are last: they are not named on the exam sheet.'));
   n.scrollTop=keep;
   var on=n.querySelector('.qlink.on');
@@ -500,18 +549,19 @@ function render(){
 // One page for a whole mock exam question (all its parts) or a whole Quick start topic (its 1 or 2 questions).
 // Each part has its own solution, opened one step at a time or all at once.
 function renderPg(x){
-  var t=x.t,qs=t.qs,v=document.getElementById('view'),ci=(x.pi-1)%6+1,gk=grpKey(x.p),isQ=!!t.quick;
+  var t=x.t,qs=t.qs,v=document.getElementById('view'),ci=(x.pi-1)%6+1,gk=grpKey(x.p),isD=!!t.drill,isQ=!!t.quick||isD;   // isQ: recipe-style page (Quick start or Drill)
   var keepY=window.scrollY,foc=mfocus;mfocus=null;
   v.innerHTML='';v.className='pgp c'+ci;
   var sibs=[];list.forEach(function(y,i){if(y.p===x.p)sibs.push(i)});
   var name=strip(x.p.title),ts=tshort(t);
-  v.appendChild(el('div','head','<span class="sc">'+name.toLowerCase()+'</span><span>'+(isQ?'Topic':'Question')+' <b>'+x.ti+'</b> of '+sibs.length+'</span>'));
+  v.appendChild(el('div','head','<span class="sc">'+name.toLowerCase()+'</span><span>'+(isD?'Page':isQ?'Topic':'Question')+' <b>'+x.ti+'</b> of '+sibs.length+'</span>'));
   // bar: every question of this paper (or every Quick start topic), then the parts of this question
   var bar=el('div','qbar'+(isQ?'':' stick'));
-  var r1=el('div','qr','<span class="lab">'+(isQ?'Quick start':'Mock '+gk)+'</span>');
+  var r1=el('div','qr','<span class="lab">'+(isD?'Drill':isQ?'Quick start':'Mock '+gk)+'</span>'),psec=null;
   sibs.forEach(function(i){var y=list[i],s=stOf(y),m=s==='done'?' ✓':s==='again'?' ↺':'';
-    var b=el('button',(i===cur?'on':'')+(m?' '+s:''),tnum(y)+m);b.title=y.t.title;b.onclick=function(){go(i)};r1.appendChild(b)});
-  var pa=el('a','pdfl',isQ?'PDF':'<span class="w">Paper (</span>PDF<span class="w">)</span>');pa.href=pdfOf(x.p);pa.target='_blank';pa.rel='noopener';r1.appendChild(pa);
+    var gap=isD&&psec!==null&&y.t.sec!==psec;psec=y.t.sec;
+    var b=el('button',(i===cur?'on':'')+(m?' '+s:'')+(gap?' gs':''),tnum(y)+m);b.title=y.t.title;b.onclick=function(){go(i)};r1.appendChild(b)});
+  if(!isD){var pa=el('a','pdfl',isQ?'PDF':'<span class="w">Paper (</span>PDF<span class="w">)</span>');pa.href=pdfOf(x.p);pa.target='_blank';pa.rel='noopener';r1.appendChild(pa)}
   bar.appendChild(r1);
   if(!isQ){var r2=el('div','qr','<span class="lab">Jump to</span>');
     var bq=el('button','pc','Top');bq.onclick=function(){window.scrollTo({top:0,behavior:'smooth'})};r2.appendChild(bq);
@@ -520,18 +570,18 @@ function renderPg(x){
     bar.appendChild(r2)}
   v.appendChild(bar);
   v.appendChild(el('h2','','<span class="num">'+tnum(x)+'</span>'+ts.charAt(0).toUpperCase()+ts.slice(1)));
-  v.appendChild(el('div','src',isQ?'Quick start · try each question on paper first. Open the recipe only if you are stuck.':name+' · do it on paper first, then check each part below.'));
+  v.appendChild(el('div','src',isD?t.sec+' · '+t.mins+' · try each one on paper first, then check it.':isQ?'Quick start · try each question on paper first. Open the recipe only if you are stuck.':name+' · do it on paper first, then check each part below.'));
   if(t.learn){
     if(isQ){window.__rcOpen=window.__rcOpen||{};
-      var rc=el('details','recipe','<summary class="h">Stuck? Show the recipe</summary>');
+      var rc=el('details','recipe','<summary class="h">'+(isD?'Don’t know where to start? Show the pattern':'Stuck? Show the recipe')+'</summary>');
       if(window.__rcOpen[t.id])rc.open=true;
       rc.addEventListener('toggle',function(){window.__rcOpen[t.id]=rc.open});
       var rb=el('div','',t.learn);rc.appendChild(rb);
-      var lk=el('button','lk','Forgot this? Open the full topic '+t.tnum+' →');lk.onclick=function(){goTopic(t.of)};rc.appendChild(lk);v.appendChild(rc)}
+      var lk=el('button','lk',isD?'Need the full notes? Open topic '+t.ofnum+' →':'Forgot this? Open the full topic '+t.tnum+' →');lk.onclick=function(){goTopic(t.of)};rc.appendChild(lk);v.appendChild(rc)}
     else{var d=el('details','notes','<summary>Notes for this question</summary>');var db=el('div','body',t.learn);d.appendChild(db);
       if(t.check)checkBox(t,db);v.appendChild(d)}
   }
-  if(t.stemh){var pr=el('div','prob');pr.appendChild(el('div','qtext','<span class="lead">Question '+x.ti+'.</span> '+t.stemh));v.appendChild(pr)}
+  if(t.stemh){var pr=el('div','prob');pr.appendChild(isD?el('div','dstem',t.stemh):el('div','qtext','<span class="lead">Question '+x.ti+'.</span> '+t.stemh));v.appendChild(pr)}
   var allS=qs.every(function(q,k){return (msh[k]||0)>q.steps.length});
   var sh=el('div','sh','<span>'+(isQ?(qs.length>1?'Questions':'Question'):'Parts')+'</span>');
   var ba=el('button','b',allS?'Hide all solutions':'Show all solutions');ba.onclick=function(){qs.forEach(function(q,k){msh[k]=allS?0:q.steps.length+1});render()};sh.appendChild(ba);
@@ -559,23 +609,87 @@ function renderPg(x){
     }
     sec.appendChild(row);v.appendChild(sec)});
   // mark the whole page in one go
-  var wq=el('div','row wq'),what=isQ?'this topic':'the whole question';
+  var wq=el('div','row wq'),what=isD?'this page':isQ?'this topic':'the whole question';
   var g2=el('button','b ok','✓ Got '+what);g2.onclick=function(){setAll(x,'done');go(cur+1)};wq.appendChild(g2);
   var a2=el('button','b warn','↺ Redo '+what+' later');a2.onclick=function(){setAll(x,'again');go(cur+1)};wq.appendChild(a2);
   var x2=el('button','b skipb',stOf(x)==='skip'?'Clear ✗':'✗ Not studied');x2.onclick=function(){toggleEntry(x,'skip')};wq.appendChild(x2);
   v.appendChild(wq);
   // one note box per page; notes typed on the old one-part pages are carried over
   if(!notes[t.id]){var old=[];qs.forEach(function(q){if(notes[q.id]){old.push((qs.length>1?q.lbl+' ':'')+notes[q.id]);delete notes[q.id]}});if(old.length){notes[t.id]=old.join('\n');saveNotes()}}
-  noteBox(v,t.id,'My notes on this '+(isQ?'topic':'question'));
+  noteBox(v,t.id,'My notes on this '+(isD?'page':isQ?'topic':'question'));
   pager(v);
-  v.appendChild(el('div','keys','Space: next step · A: all solutions · B: bookmark the one in view · ← / →: previous / next '+(isQ?'topic':'question')+' · E: exam info'));
-  math(v);
+  v.appendChild(el('div','keys','Space: next step · A: all solutions · B: bookmark the one in view · ← / →: previous / next '+(isD?'page':isQ?'topic':'question')+' · E: exam info'));
+  math(v);demos(v);
   window.scrollTo(0,keepY);
   if(foc){var tg=null,blk='nearest';
     if(foc.k!=null){var sc=document.getElementById('ps-'+foc.k);tg=sc&&(sc.querySelector('.ans')||[].slice.call(sc.querySelectorAll('.step')).pop())}
     else{tg=document.getElementById('ps-'+foc.sec);if(tg)blk='start';else tg=v.querySelector('.wq')}
     if(tg&&tg.scrollIntoView)tg.scrollIntoView({block:blk,behavior:'smooth'})}
 }
+// ---------- small tap-and-watch demos ({{demo:name}} in the content) ----------
+// The direction dial: the gradient is fixed at <4, 3>. Turn the direction u and watch the rate of change (gradient . u).
+// The coloured bar is the shadow of the gradient on the line of u: its length is the rate.
+var dialTh=140*Math.PI/180;
+function dial(box){
+  var G=[4,3],GL=5,S=30,C=165,ga=Math.atan2(G[1],G[0]);
+  function P(x,y){return (C+x*S).toFixed(1)+','+(C-y*S).toFixed(1)}
+  var NS='http://www.w3.org/2000/svg';
+  box.innerHTML='<svg viewBox="0 0 330 330" role="img" aria-label="Direction dial: turn the direction u and watch the rate of change">'+
+    '<defs><marker id="dmg" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="dgh"/></marker>'+
+    '<marker id="dmu" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="duh"/></marker></defs>'+
+    '<line class="dax" x1="10" y1="165" x2="320" y2="165"/><line class="dax" x1="165" y1="10" x2="165" y2="320"/>'+
+    '<text x="322" y="160" text-anchor="end">x</text><text x="171" y="18">y</text>'+
+    '<circle class="dring" cx="165" cy="165" r="150"/>'+
+    '<line class="dray" id="d-ray"/><line class="dperp" id="d-perp"/><line class="dsh pos" id="d-sh"/>'+
+    '<line class="dg" x1="165" y1="165" x2="285" y2="75" marker-end="url(#dmg)"/>'+
+    '<text class="tg" x="292" y="62" text-anchor="end">∇f = ⟨4, 3⟩</text>'+
+    '<line class="du" id="d-u" marker-end="url(#dmu)"/><text id="d-ul">u</text>'+
+    '<circle class="dp" cx="165" cy="165" r="3.5"/><text x="150" y="182">P</text>'+
+    '<circle class="dh" id="d-h" r="11"/></svg>'+
+    '<div class="dkey"><i style="border-color:#b3261e"></i>gradient ∇f<i style="border-color:#111"></i>your direction u (length 1)<i style="border-color:#1f4fbf;opacity:.6"></i>rate (shadow of ∇f on u)</div>'+
+    '<input type="range" min="0" max="360" step="1" aria-label="Turn the direction u">'+
+    '<div class="dbtn"><button data-a="g">Along ∇f</button><button data-a="o">Opposite to ∇f</button><button data-a="p">At right angles</button><button data-a="i">Along i</button><button data-a="j">Along j</button></div>'+
+    '<div class="dout"></div>'+
+    '<div class="dmeter"><span class="tr"></span><span class="z"></span><span class="mk"></span></div><div class="dlab"><span>−5</span><span>0</span><span>5</span></div>'+
+    '<div class="dmsg"></div>';
+  var svg=box.querySelector('svg'),ray=box.querySelector('#d-ray'),perp=box.querySelector('#d-perp'),sh=box.querySelector('#d-sh'),
+      u=box.querySelector('#d-u'),ul=box.querySelector('#d-ul'),h=box.querySelector('#d-h'),rng=box.querySelector('input'),
+      out=box.querySelector('.dout'),mk=box.querySelector('.mk'),msg=box.querySelector('.dmsg');
+  var SNAP=[ga,ga+Math.PI,ga+Math.PI/2,ga-Math.PI/2,0,Math.PI/2,Math.PI,-Math.PI/2];
+  function norm(a){a%=2*Math.PI;return a<0?a+2*Math.PI:a}
+  function snap(a){a=norm(a);for(var i=0;i<SNAP.length;i++){var d=Math.abs(norm(a-SNAP[i]+Math.PI)-Math.PI);if(d<0.03)return norm(SNAP[i])}return a}
+  function f2(v){if(Math.abs(v)<0.005)v=0;return (v<0?'−':'')+Math.abs(v).toFixed(2)}
+  function par(v){return v<-0.005?'('+f2(v)+')':f2(v)}
+  function set(el,x1,y1,x2,y2){var a=P(x1,y1).split(','),b=P(x2,y2).split(',');el.setAttribute('x1',a[0]);el.setAttribute('y1',a[1]);el.setAttribute('x2',b[0]);el.setAttribute('y2',b[1])}
+  function upd(fromRange){
+    var c=Math.cos(dialTh),s=Math.sin(dialTh);if(Math.abs(c)<1e-9)c=0;if(Math.abs(s)<1e-9)s=0;
+    var r=G[0]*c+G[1]*s;if(Math.abs(r)<1e-9)r=0;
+    set(ray,-5*c,-5*s,5*c,5*s);set(u,0,0,c,s);set(sh,0,0,r*c,r*s);set(perp,G[0],G[1],r*c,r*s);
+    sh.setAttribute('class','dsh '+(r<0?'neg':'pos'));
+    var hp=P(3.6*c,3.6*s).split(',');h.setAttribute('cx',hp[0]);h.setAttribute('cy',hp[1]);
+    var lp=P(1.25*c+0.45*s,1.25*s-0.45*c).split(',');ul.setAttribute('x',lp[0]);ul.setAttribute('y',(+lp[1]+5).toFixed(1));
+    if(!fromRange)rng.value=Math.round(norm(dialTh)*180/Math.PI);
+    out.innerHTML='u = ⟨'+f2(c)+', '+f2(s)+'⟩<br>rate = ∇f · u = 4'+'('+f2(c)+') + 3('+f2(s)+') = <b class="'+(r<0?'neg':'pos')+'">'+f2(r)+'</b>';
+    mk.style.left=(50+r/GL*50)+'%';mk.style.background=r<0?'#c2410c':'#1f4fbf';
+    msg.textContent=Math.abs(r-GL)<0.005?'Biggest possible rate: 5, the length of ∇f. u points along ∇f.':
+      Math.abs(r+GL)<0.005?'Smallest possible rate: −5. u points opposite to ∇f.':
+      Math.abs(r)<0.005?'Rate 0: u is at right angles to ∇f.':
+      r>0?'Positive: f rises in this direction.':'Negative: f falls in this direction.'}
+  function at(ev){var b=svg.getBoundingClientRect(),k=330/b.width;return Math.atan2(-((ev.clientY-b.top)*k-C),(ev.clientX-b.left)*k-C)}
+  var drag=false;
+  h.addEventListener('pointerdown',function(ev){drag=true;try{h.setPointerCapture(ev.pointerId)}catch(e){}ev.preventDefault()});
+  h.addEventListener('pointermove',function(ev){if(drag){dialTh=snap(at(ev));upd()}});
+  function end(){drag=false}h.addEventListener('pointerup',end);h.addEventListener('pointercancel',end);
+  svg.addEventListener('click',function(ev){if(ev.target===h)return;dialTh=snap(at(ev));upd()});
+  rng.addEventListener('input',function(){dialTh=snap(rng.value*Math.PI/180);upd(true)});
+  box.querySelector('.dbtn').addEventListener('click',function(ev){var a=ev.target.getAttribute('data-a');if(!a)return;
+    if(a==='p'){var p1=norm(ga+Math.PI/2),p2=norm(ga-Math.PI/2);dialTh=Math.abs(norm(dialTh)-p1)<1e-6?p2:p1}
+    else dialTh=norm(a==='g'?ga:a==='o'?ga+Math.PI:a==='i'?0:Math.PI/2);
+    upd()});
+  upd();
+}
+var DEMOS={dial:dial};
+function demos(root){[].forEach.call(root.querySelectorAll('.demo[data-demo]'),function(b){var f=DEMOS[b.getAttribute('data-demo')];if(f)f(b)})}
 // exam info page: the official sheet as text, each exam question linked to its topics on the exam path
 function info(){
   nav();
@@ -593,15 +707,21 @@ function info(){
     '<li>Questions are like the problem sheets, the examples in the lecture notes and slides, and the midterm.</li>'+
     '<li>Layout and style are the same as the <b>sample exam</b> (Part 6 here). It is on Brightspace. There are no past exams.</li>'));
   v.appendChild(el('h3','','The six questions'));
-  var where={},k=0;window.DATA.core.forEach(function(p,pi){p.topics.forEach(function(t,ti){where[t.id]={i:k,num:(pi+1)+'.'+(ti+1),title:t.title,c:pi%6+1,pg:!!(t.mock||t.quick)};k+=(t.mock||t.quick)?1:t.qs.length})});
+  var where={},k=0;window.DATA.core.forEach(function(p,pi){p.topics.forEach(function(t,ti){where[t.id]={i:k,num:(pi+1)+'.'+(ti+1),title:t.title,c:pi%6+1,pg:isPg(t),dr:t.drill?'Drill: '+t.sec.replace(/\s*\(.*$/,''):''};k+=isPg(t)?1:t.qs.length})});
   XQ.forEach(function(r){
     var row=el('div','xq','<span class="qn">'+r[0]+'</span><div><div>'+r[1]+'</div></div>');
     var lk=el('div','lk');
     r[2].forEach(function(id){var w=where[id];if(!w)return;
-      var b=el('button','c'+w.c,w.pg?w.title.replace(/:.*$/,''):w.num+' '+w.title);
+      var b=el('button','c'+w.c,w.dr?w.dr:w.pg?w.title.replace(/:.*$/,''):w.num+' '+w.title);
       b.onclick=function(){goTopic(id)};
       lk.appendChild(b)});
     row.lastChild.appendChild(lk);v.appendChild(row)});
+  v.appendChild(el('h3','','Drill'));
+  v.appendChild(el('p','','Short ladders on three topics: <b>linearization</b> (Q3), <b>gradients and directional derivatives</b> (Q4) and <b>second order ODEs with a non-zero right side</b> (Q6(b)). Each page is one small pattern done a few times. The last page of each ladder is in the exam’s wording. About 2 hours for all of it.'));
+  var drow=el('div','xq','<span class="qn">DR</span><div><div>Start each ladder at its first page and go in order.</div></div>'),dlk=el('div','lk');
+  [['dr-l1','Linearization (Q3)'],['dr-g0','Gradient (Q4)'],['dr-o1','Second order ODE (Q6(b))']].forEach(function(d){var w=where[d[0]];if(!w)return;
+    var b=el('button','c'+w.c,d[1]);b.onclick=function(){goTopic(d[0])};dlk.appendChild(b)});
+  drow.lastChild.appendChild(dlk);v.appendChild(drow);
   v.appendChild(el('h3','','Quick start and three mock exams'));
   v.appendChild(el('p','','<b>Quick start</b> first: one or two exam-level questions on every topic from 1.1 to 5.2, with a recipe (hidden until you open it) and the solution. Then the <b>mock exams</b>: full papers in the layout and wording of the sample exam. Sit each one for 2 hours with the PDF, then mark it question by question. They are all at the top of the contents.'));
   var qrow=el('div','xq','<span class="qn">QS</span><div><div>Quick start: a fast recap of every exam topic before you sit the mocks.</div></div>');
