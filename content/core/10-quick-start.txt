@@ -397,24 +397,7 @@ Two constraints: $\nabla f=\lambda\nabla g_1+\mu\nabla g_2$ together with both c
 
 **Factorise, do not divide**, so you do not lose a case. Then work out $f$ at every point you found: biggest = maximum, smallest = minimum.
 
-**Closest point / distance questions:** minimise the distance squared, $f=x^2+y^2+z^2$ (no square root to differentiate). Take the square root at the end.
-
 @q Quick start · 4.3 Q1
-Find the maximum and minimum values of the function $f(x,y)=xy$ subject to the constraint $x^2+y^2=8$.
-@s Lagrange equations
-$\nabla f=\langle y,x\rangle$, $\ \nabla g=\langle2x,2y\rangle$:
-$$y=2\lambda x\qquad x=2\lambda y$$
-@s Combine them
-Put the first into the second: $x=4\lambda^2x\Rightarrow x\,(1-4\lambda^2)=0$.
-
-$x=0$ gives $y=0$, which is not on the circle. So $\lambda=\pm\tfrac12$, that is $y=\pm x$.
-@s Use the constraint
-$2x^2=8\Rightarrow x=\pm2$.
-
-$y=x$: $(2,2)$, $(-2,-2)$, $f=4$. $\qquad y=-x$: $(2,-2)$, $(-2,2)$, $f=-4$.
-@a Maximum value $4$. Minimum value $-4$.
-
-@q Quick start · 4.3 Q2
 Find the maximum and minimum values of the function $f(x,y,z)=x+2y+z$ subject to the constraints $z=3$ and $x^2+y^2=5$.
 @s Lagrange equations
 $\nabla f=\langle1,2,1\rangle$, $\ \nabla g_1=\langle0,0,1\rangle$, $\ \nabla g_2=\langle2x,2y,0\rangle$:
@@ -427,21 +410,35 @@ $x^2+4x^2=5\Rightarrow x=\pm1$, $y=\pm2$, and $z=3$.
 $(1,2,3)$: $f=1+4+3=8$. $\qquad(-1,-2,3)$: $f=-1-4+3=-2$.
 @a Maximum value $8$. Minimum value $-2$.
 
-@q Quick start · 4.3 Q3
-Find the maximum and minimum values of $f(x,y)=3x+4y$ subject to $x^2+y^2=25$.
+@q Quick start · 4.3 Q2
+Find the maximum and minimum values of $f(x,y,z)=x+2z$ subject to the constraints $x+y+z=1$ and $y^2+z^2=4$.
 @s Lagrange equations
-$\nabla f=\langle3,4\rangle$, $\ \nabla g=\langle2x,2y\rangle$:
-$$3=2\lambda x\qquad 4=2\lambda y$$
-@s Get $x$ and $y$ in terms of $\lambda$
-$x=\dfrac{3}{2\lambda}$, $\ y=\dfrac{4}{2\lambda}$, so $y=\tfrac43x$.
+$\nabla f=\langle1,0,2\rangle$, $\ \nabla g_1=\langle1,1,1\rangle$, $\ \nabla g_2=\langle0,2y,2z\rangle$:
+$$1=\lambda\qquad 0=\lambda+2\mu y\qquad 2=\lambda+2\mu z$$
+@s Put in $\lambda=1$
+$2\mu y=-1$ and $2\mu z=1$, so $z=-y$.
+@s Use the constraints
+$y^2+y^2=4\Rightarrow y=\pm\sqrt2$, $\ z=\mp\sqrt2$.
 
-($\lambda\neq0$, because $3=2\lambda x$ can't be $3=0$.)
-@s Use the constraint
-$$x^2+\tfrac{16}{9}x^2=25\ \Rightarrow\ \tfrac{25}{9}x^2=25\ \Rightarrow\ x=\pm3$$
-$x=3$: $y=4$. $\quad x=-3$: $y=-4$.
+$x=1-y-z=1-0=1$.
 @s Work out $f$ at each point
-$(3,4)$: $f=9+16=25$. $\qquad(-3,-4)$: $f=-9-16=-25$.
-@a Maximum value $25$ at $(3,4)$. Minimum value $-25$ at $(-3,-4)$.
+$(1,\sqrt2,-\sqrt2)$: $f=1-2\sqrt2$. $\qquad(1,-\sqrt2,\sqrt2)$: $f=1+2\sqrt2$.
+@a Maximum value $1+2\sqrt2$ at $(1,-\sqrt2,\sqrt2)$. Minimum value $1-2\sqrt2$ at $(1,\sqrt2,-\sqrt2)$.
+
+@q Quick start · 4.3 Q3
+Find the maximum and minimum values of $f(x,y)=x^2y$ subject to $x^2+y^2=3$.
+@s Lagrange equations
+$\nabla f=\langle2xy,\ x^2\rangle$, $\ \nabla g=\langle2x,2y\rangle$:
+$$2xy=2\lambda x\qquad x^2=2\lambda y$$
+@s Factorise the first one
+$$2x\,(y-\lambda)=0\ \Rightarrow\ x=0\ \text{ or }\ \lambda=y$$
+@s Case $x=0$
+Constraint: $y^2=3\Rightarrow y=\pm\sqrt3$. Points $(0,\pm\sqrt3)$, $f=0$.
+@s Case $\lambda=y$
+Second equation: $x^2=2y^2$. Constraint: $2y^2+y^2=3\Rightarrow y=\pm1$, $x=\pm\sqrt2$.
+
+$f=x^2y=2y$: $\ y=1$ gives $f=2$, $\ y=-1$ gives $f=-2$.
+@a Maximum value $2$ at $(\pm\sqrt2,\ 1)$. Minimum value $-2$ at $(\pm\sqrt2,\ -1)$.
 
 @q Quick start · 4.3 Q4
 Find the maximum and minimum values of $f(x,y)=x^2+2y^2$ subject to $x^2+y^2=1$.
@@ -458,65 +455,6 @@ Constraint: $y^2=1\Rightarrow y=\pm1$. Points $(0,\pm1)$, $f=0+2=2$.
 @s Case $y=0$
 Constraint: $x^2=1\Rightarrow x=\pm1$. Points $(\pm1,0)$, $f=1+0=1$.
 @a Maximum value $2$ at $(0,\pm1)$. Minimum value $1$ at $(\pm1,0)$.
-
-@q Quick start · 4.3 Q5
-Find the maximum and minimum values of $f(x,y)=x^2y$ subject to $x^2+y^2=3$.
-@s Lagrange equations
-$\nabla f=\langle2xy,\ x^2\rangle$, $\ \nabla g=\langle2x,2y\rangle$:
-$$2xy=2\lambda x\qquad x^2=2\lambda y$$
-@s Factorise the first one
-$$2x\,(y-\lambda)=0\ \Rightarrow\ x=0\ \text{ or }\ \lambda=y$$
-@s Case $x=0$
-Constraint: $y^2=3\Rightarrow y=\pm\sqrt3$. Points $(0,\pm\sqrt3)$, $f=0$.
-@s Case $\lambda=y$
-Second equation: $x^2=2y^2$. Constraint: $2y^2+y^2=3\Rightarrow y=\pm1$, $x=\pm\sqrt2$.
-
-$f=x^2y=2y$: $\ y=1$ gives $f=2$, $\ y=-1$ gives $f=-2$.
-@a Maximum value $2$ at $(\pm\sqrt2,\ 1)$. Minimum value $-2$ at $(\pm\sqrt2,\ -1)$.
-
-@q Quick start · 4.3 Q6
-Find the maximum and minimum values of $f(x,y,z)=x+2y+2z$ subject to $x^2+y^2+z^2=9$.
-@s Lagrange equations
-$\nabla f=\langle1,2,2\rangle$, $\ \nabla g=\langle2x,2y,2z\rangle$:
-$$1=2\lambda x\qquad 2=2\lambda y\qquad 2=2\lambda z$$
-@s Everything in terms of $\lambda$
-$$x=\frac{1}{2\lambda}\qquad y=\frac{1}{\lambda}\qquad z=\frac{1}{\lambda}$$
-@s Use the constraint
-$$\frac{1}{4\lambda^2}+\frac{1}{\lambda^2}+\frac{1}{\lambda^2}=9\ \Rightarrow\ \frac{9}{4\lambda^2}=9\ \Rightarrow\ \lambda=\pm\tfrac12$$
-$\lambda=\tfrac12$: $(1,2,2)$. $\quad\lambda=-\tfrac12$: $(-1,-2,-2)$.
-@s Work out $f$
-$(1,2,2)$: $f=1+4+4=9$. $\qquad(-1,-2,-2)$: $f=-9$.
-@a Maximum value $9$ at $(1,2,2)$. Minimum value $-9$ at $(-1,-2,-2)$.
-
-@q Quick start · 4.3 Q7
-Find the point on the plane $x+2y+3z=14$ that is closest to the origin, and the shortest distance.
-@s What to minimise
-Distance squared to the origin: $f=x^2+y^2+z^2$. Constraint: $g=x+2y+3z=14$.
-@s Lagrange equations
-$\nabla f=\langle2x,2y,2z\rangle$, $\ \nabla g=\langle1,2,3\rangle$:
-$$2x=\lambda\qquad 2y=2\lambda\qquad 2z=3\lambda$$
-So $x=\tfrac{\lambda}{2}$, $\ y=\lambda$, $\ z=\tfrac{3\lambda}{2}$.
-@s Use the constraint
-$$\tfrac{\lambda}{2}+2\lambda+\tfrac{9\lambda}{2}=14\ \Rightarrow\ 7\lambda=14\ \Rightarrow\ \lambda=2$$
-Point: $(1,2,3)$.
-@s Distance
-$f=1+4+9=14$, so the distance is $\sqrt{14}$.
-@a Closest point $(1,2,3)$. Shortest distance $\sqrt{14}$.
-
-@q Quick start · 4.3 Q8
-Find the maximum and minimum values of $f(x,y,z)=x+2z$ subject to the constraints $x+y+z=1$ and $y^2+z^2=4$.
-@s Lagrange equations
-$\nabla f=\langle1,0,2\rangle$, $\ \nabla g_1=\langle1,1,1\rangle$, $\ \nabla g_2=\langle0,2y,2z\rangle$:
-$$1=\lambda\qquad 0=\lambda+2\mu y\qquad 2=\lambda+2\mu z$$
-@s Put in $\lambda=1$
-$2\mu y=-1$ and $2\mu z=1$, so $z=-y$.
-@s Use the constraints
-$y^2+y^2=4\Rightarrow y=\pm\sqrt2$, $\ z=\mp\sqrt2$.
-
-$x=1-y-z=1-0=1$.
-@s Work out $f$ at each point
-$(1,\sqrt2,-\sqrt2)$: $f=1-2\sqrt2$. $\qquad(1,-\sqrt2,\sqrt2)$: $f=1+2\sqrt2$.
-@a Maximum value $1+2\sqrt2$ at $(1,-\sqrt2,\sqrt2)$. Minimum value $1-2\sqrt2$ at $(1,\sqrt2,-\sqrt2)$.
 
 
 @@topic qs-homog | Second order: right side = 0 | Quick start · 5.1
