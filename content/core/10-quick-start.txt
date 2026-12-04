@@ -268,6 +268,28 @@ Swap and change one sign: $\langle12,-9\rangle$, length $15$, so $\left\langle\t
 Rates lie between $-15$ and $15$. $-16$ is outside.
 @a (i) $\left\langle\tfrac35,\tfrac45\right\rangle$, maximum rate $15$. (ii) $\left\langle\tfrac45,-\tfrac35\right\rangle$ and $\left\langle-\tfrac45,\tfrac35\right\rangle$. (iii) No: the smallest possible rate is $-15$.
 
+@q Quick start · 3.2 Q2
+Consider the function $f(x,y)=x^2y$, the point $P=(3,2)$ and the point $Q=(6,6)$.
+(i) Find a unit vector $\mathbf u$ that points from $P$ towards $Q$. Then find the rate of change of $f$ at $P$ in the direction of $\mathbf u$.
+(ii) In which direction does $f$ increase fastest at $P$? Express it as a unit vector, and find the maximum rate of increase.
+(iii) In what directions is the directional derivative of $f$ at $P$ equal to zero?
+(iv) Is there a direction in which the rate of change of $f$ at $P$ equals (a) $12$, (b) $-20$?
+@s Gradient and its length
+$\nabla f=\langle 2xy,\ x^2\rangle$. At $P$: $\ \langle12,\ 9\rangle$, length $\sqrt{144+81}=15$.
+@s Unit vector from $P$ to $Q$
+$Q-P=\langle3,\ 4\rangle$, length $\sqrt{9+16}=5$, so $\mathbf u=\left\langle\tfrac35,\tfrac45\right\rangle$.
+@s Rate in the direction of $\mathbf u$
+Dot product: $$12\cdot\tfrac35+9\cdot\tfrac45=\tfrac{36}{5}+\tfrac{36}{5}=\tfrac{72}{5}$$
+@s Fastest increase
+Unit vector: $\tfrac{1}{15}\langle12,9\rangle=\left\langle\tfrac45,\tfrac35\right\rangle$. Maximum rate: $15$.
+@s Zero rate
+Swap and change one sign: $\langle9,-12\rangle$, length $15$, so $\left\langle\tfrac35,-\tfrac45\right\rangle$ and the opposite way.
+
+Check: $12\cdot\tfrac35+9\cdot\left(-\tfrac45\right)=\tfrac{36}{5}-\tfrac{36}{5}=0$. ✓
+@s Rate $12$? Rate $-20$?
+Rates lie between $-15$ and $15$. $12$ is inside, $-20$ is outside.
+@a (i) $\mathbf u=\left\langle\tfrac35,\tfrac45\right\rangle$, rate $\tfrac{72}{5}$. (ii) $\left\langle\tfrac45,\tfrac35\right\rangle$, maximum rate $15$. (iii) $\left\langle\tfrac35,-\tfrac45\right\rangle$ and $\left\langle-\tfrac35,\tfrac45\right\rangle$. (iv) (a) Yes. (b) No: the smallest possible rate is $-15$.
+
 
 @@topic qs-tangent | Tangent lines and planes | Quick start · 3.3
 @learn
