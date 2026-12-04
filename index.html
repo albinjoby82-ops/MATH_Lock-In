@@ -225,7 +225,7 @@ a.pdfl:hover{background:#eef3fd}
 .psec .ans{margin-top:16px}
 .row.wq{border-top:1px solid var(--hair);padding-top:18px;margin-top:28px}
 .recipe{border-left:3px solid var(--acc);background:#f3f6fd;padding:10px 18px 12px;margin:6px 0 8px}
-.recipe .h{font-weight:700;color:var(--acc)}
+.recipe .h{font-weight:700;color:var(--acc);cursor:pointer}
 .recipe .lk{display:inline-block;margin-top:6px;color:var(--acc);text-decoration:underline;text-underline-offset:3px}
 
 #menu{display:none}
@@ -478,9 +478,13 @@ function renderPg(x){
     bar.appendChild(r2)}
   v.appendChild(bar);
   v.appendChild(el('h2','','<span class="num">'+tnum(x)+'</span>'+ts.charAt(0).toUpperCase()+ts.slice(1)));
-  v.appendChild(el('div','src',isQ?'Quick start · read the recipe, try each question on paper, then check it.':name+' · do it on paper first, then check each part below.'));
+  v.appendChild(el('div','src',isQ?'Quick start · try each question on paper first. Open the recipe only if you are stuck.':name+' · do it on paper first, then check each part below.'));
   if(t.learn){
-    if(isQ){var rc=el('div','recipe','<div class="h">Recipe</div>'+t.learn);
+    if(isQ){window.__rcOpen=window.__rcOpen||{};
+      var rc=el('details','recipe','<summary class="h">Stuck? Show the recipe</summary>');
+      if(window.__rcOpen[t.id])rc.open=true;
+      rc.addEventListener('toggle',function(){window.__rcOpen[t.id]=rc.open});
+      var rb=el('div','',t.learn);rc.appendChild(rb);
       var lk=el('button','lk','Forgot this? Open the full topic '+t.tnum+' →');lk.onclick=function(){goTopic(t.of)};rc.appendChild(lk);v.appendChild(rc)}
     else{var d=el('details','notes','<summary>Notes for this question</summary>');var db=el('div','body',t.learn);d.appendChild(db);
       if(t.check)checkBox(t,db);v.appendChild(d)}
@@ -555,7 +559,7 @@ function info(){
       lk.appendChild(b)});
     row.lastChild.appendChild(lk);v.appendChild(row)});
   v.appendChild(el('h3','','Quick start and three mock exams'));
-  v.appendChild(el('p','','<b>Quick start</b> first: one or two exam-level questions on every topic from 1.1 to 5.2, with the recipe and the solution. Then the <b>mock exams</b>: full papers in the layout and wording of the sample exam. Sit each one for 2 hours with the PDF, then mark it question by question. They are all at the top of the contents.'));
+  v.appendChild(el('p','','<b>Quick start</b> first: one or two exam-level questions on every topic from 1.1 to 5.2, with a recipe (hidden until you open it) and the solution. Then the <b>mock exams</b>: full papers in the layout and wording of the sample exam. Sit each one for 2 hours with the PDF, then mark it question by question. They are all at the top of the contents.'));
   var qrow=el('div','xq','<span class="qn">QS</span><div><div>Quick start: a fast recap of every exam topic before you sit the mocks.</div></div>');
   var qlk=el('div','lk');var qa=el('a','pdfl','Quick start (PDF)');qa.href='mocks/quick-start.pdf';qa.target='_blank';qa.rel='noopener';qlk.appendChild(qa);
   if(where['qs-domains']){var qb=el('button','c'+where['qs-domains'].c,'Open on the site');qb.onclick=function(){goTopic('qs-domains')};qlk.appendChild(qb)}
