@@ -530,6 +530,56 @@ The biggest rate is $2\sqrt5=\sqrt{20}$. Compare squares: $5=\sqrt{25}>\sqrt{20}
 @a (a) $\langle4,2\rangle$. (b) $\sqrt2$. (c) Increases most rapidly along $\tfrac{1}{\sqrt5}\langle2,1\rangle$, derivative $2\sqrt5$. Decreases most rapidly along $-\tfrac{1}{\sqrt5}\langle2,1\rangle$, derivative $-2\sqrt5$. (d) $\tfrac{1}{\sqrt5}\langle1,-2\rangle$ and $\tfrac{1}{\sqrt5}\langle-1,2\rangle$. (e) No: $5$ is bigger than the biggest rate $2\sqrt5$.
 
 
+@q Drill · G5 Q3
+Consider the function $f(x,y)=xy^2+x$ and the point $P=(1,1)$.
+(a) Determine the gradient of $f$ at the point $P$.
+(b) Find the directional derivative of $f$ at $P$ in the direction of the vector ${\mathbf v=3\mathbf i+4\mathbf j}$.
+(c) Find the directions in which $f$ increases and decreases most rapidly at $P$. Express these directions as unit vectors, and find the directional derivatives of $f$ in these directions.
+(d) In what directions is the directional derivative of $f$ at $P$ equal to zero? Express these directions as unit vectors.
+(e) Is there a direction $\mathbf u$ in which the rate of change of $f$ at $P$ equals $3$? Justify your answer.
+@s (a) Gradient at P
+$$\nabla f=\langle y^2+1,\ 2xy\rangle\qquad\nabla f(1,1)=\langle2,\ 2\rangle$$
+@s (b) Unit vector, then dot product
+$\mathbf v=\langle3,4\rangle$ has length $5$, so $\mathbf u=\left\langle\tfrac35,\tfrac45\right\rangle$.
+$$D_{\mathbf u}f=\frac{(2)(3)+(2)(4)}{5}=\frac{14}{5}$$
+@s (c) Fastest increase and decrease
+Length of the gradient: $\sqrt{4+4}=\sqrt8=2\sqrt2$.
+
+Increase: $\dfrac{1}{2\sqrt2}\langle2,2\rangle=\dfrac{1}{\sqrt2}\langle1,1\rangle$, derivative $2\sqrt2$.
+
+Decrease: $-\dfrac{1}{\sqrt2}\langle1,1\rangle$, derivative $-2\sqrt2$.
+@s (d) Rate zero
+Swap and change one sign: $\langle2,2\rangle\to\langle2,-2\rangle$. Divide by its length $2\sqrt2$:
+$$\frac{1}{\sqrt2}\langle1,-1\rangle\quad\text{and}\quad\frac{1}{\sqrt2}\langle-1,1\rangle$$
+@s (e) Can the rate be 3?
+The biggest rate is $2\sqrt2=\sqrt8$. Compare squares: $3=\sqrt9>\sqrt8$.
+@a (a) $\langle2,2\rangle$. (b) $\tfrac{14}{5}$. (c) Increases most rapidly along $\tfrac{1}{\sqrt2}\langle1,1\rangle$, derivative $2\sqrt2$. Decreases most rapidly along $-\tfrac{1}{\sqrt2}\langle1,1\rangle$, derivative $-2\sqrt2$. (d) $\tfrac{1}{\sqrt2}\langle1,-1\rangle$ and $\tfrac{1}{\sqrt2}\langle-1,1\rangle$. (e) No: $3$ is bigger than the biggest rate $2\sqrt2$.
+
+@q Drill · G5 Q4
+Consider the function $f(x,y)=x^2-xy$ and the point $P=(1,-2)$.
+(a) Determine the gradient of $f$ at the point $P$.
+(b) Find the directional derivative of $f$ at $P$ in the direction of the vector ${\mathbf v=\mathbf i+\mathbf j}$.
+(c) Find the directions in which $f$ increases and decreases most rapidly at $P$. Express these directions as unit vectors, and find the directional derivatives of $f$ in these directions.
+(d) In what directions is the directional derivative of $f$ at $P$ equal to zero? Express these directions as unit vectors.
+(e) Is there a direction $\mathbf u$ in which the rate of change of $f$ at $P$ equals $4$? Justify your answer.
+@s (a) Gradient at P
+$$\nabla f=\langle 2x-y,\ -x\rangle\qquad\nabla f(1,-2)=\langle2+2,\ -1\rangle=\langle4,\ -1\rangle$$
+@s (b) Unit vector, then dot product
+$\mathbf v=\langle1,1\rangle$ has length $\sqrt2$, so $\mathbf u=\dfrac{1}{\sqrt2}\langle1,1\rangle$.
+$$D_{\mathbf u}f=\frac{(4)(1)+(-1)(1)}{\sqrt2}=\frac{3}{\sqrt2}$$
+@s (c) Fastest increase and decrease
+Length of the gradient: $\sqrt{16+1}=\sqrt{17}$.
+
+Increase: $\dfrac{1}{\sqrt{17}}\langle4,-1\rangle$, derivative $\sqrt{17}$.
+
+Decrease: $-\dfrac{1}{\sqrt{17}}\langle4,-1\rangle$, derivative $-\sqrt{17}$.
+@s (d) Rate zero
+Swap and change one sign: $\langle4,-1\rangle\to\langle1,4\rangle$. Check: $4(1)+(-1)(4)=0$. Its length is $\sqrt{17}$:
+$$\frac{1}{\sqrt{17}}\langle1,4\rangle\quad\text{and}\quad\frac{1}{\sqrt{17}}\langle-1,-4\rangle$$
+@s (e) Can the rate be 4?
+The biggest rate is $\sqrt{17}$. Compare squares: $4=\sqrt{16}<\sqrt{17}$. So $4$ is inside the range $-\sqrt{17}$ to $\sqrt{17}$.
+@a (a) $\langle4,-1\rangle$. (b) $\tfrac{3}{\sqrt2}$. (c) Increases most rapidly along $\tfrac{1}{\sqrt{17}}\langle4,-1\rangle$, derivative $\sqrt{17}$. Decreases most rapidly along $-\tfrac{1}{\sqrt{17}}\langle4,-1\rangle$, derivative $-\sqrt{17}$. (d) $\tfrac{1}{\sqrt{17}}\langle1,4\rangle$ and $\tfrac{1}{\sqrt{17}}\langle-1,-4\rangle$. (e) Yes: $4\le\sqrt{17}$.
+
 @@topic dr-o1 | Left side first | Second order ODE (Q6b) · about 4 min
 @learn
 Every Question 6(b) starts the same way: solve the left side with the right side set to $0$. That answer is called $y_h$.
